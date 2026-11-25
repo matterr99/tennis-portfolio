@@ -280,8 +280,8 @@ export const AcademyManagerTool: React.FC = () => {
       {/* View 2: Student Directory */}
       {subTab === 'roster' && (
         <div className="p-6">
-          <div className="rounded-xl border border-black/10 overflow-hidden">
-            <table className="w-full text-left border-collapse text-xs">
+          <div className="rounded-xl border border-black/10 overflow-x-auto">
+            <table className="w-full min-w-[600px] text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-[#F4F4F0] border-b border-black/10 text-[#525866] font-semibold">
                   <th className="p-3 pl-4">Athlete Name</th>

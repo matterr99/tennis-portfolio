@@ -1,6 +1,7 @@
-import React from 'react';
-import { ArticleData, Language, UI_TEXT } from '../data/articlesData';
-import { ArrowLeft } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ARTICLES, ArticleData, Language, UI_TEXT } from '../data/articlesData';
+import { ArrowLeft, ArrowRight, Check, Clock, Link2 } from 'lucide-react';
+import { ScrollReveal } from './ScrollReveal';
 
 interface ArticleReaderProps {
   article: ArticleData;
@@ -18,27 +19,102 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
   const t = UI_TEXT[lang];
   const isEs = lang === 'es';
 
-  return (
-    <div className="w-full max-w-[760px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      <div className="bg-white rounded-[28px] border border-[#e8e8ed] shadow-[0_20px_40px_rgba(0,0,0,0.04)] p-6 sm:p-10 md:p-12">
-        {/* Back Link */}
-        <button
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-[#0071e3] hover:underline font-medium text-sm sm:text-base mb-8 transition-transform hover:-translate-x-1 cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>{isEs ? 'Volver al Blog' : 'Back to Blog'}</span>
-        </button>
+  const [readProgress, setReadProgress] = useState(0);
+  const [copied, setCopied] = useState(false);
 
-        {/* Article Header */}
-        <header className="mb-8 sm:mb-10">
-          <div className="text-[#86868b] text-sm sm:text-[0.95rem] mb-2 font-medium">
-            {article.authorLine[lang]}
+  const currentIndex = ARTICLES.findIndex((a) => a.id === article.id);
+  const prevArticle = currentIndex > 0 ? ARTICLES[currentIndex - 1] : null;
+  const nextArticle =
+    currentIndex >= 0 && currentIndex < ARTICLES.length - 1
+      ? ARTICLES[currentIndex + 1]
+      : null;
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        setReadProgress(0);
+        return;
+      }
+      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      setReadProgress(pct);
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    return () => window.removeEventListener('scroll', updateProgress);
+  }, [article.id]);
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API may be unavailable in non-HTTPS contexts
+    }
+  };
+
+  return (
+    <div className="w-full relative">
+      {/* Sticky Reading Progress Bar */}
+      <div className="fixed top-14 sm:top-16 left-0 right-0 h-[3px] bg-[#E2E2DC]/60 z-30 pointer-events-none">
+        <div
+          className="h-full bg-[#0051FF] transition-[width] duration-100 ease-out"
+          style={{ width: `${readProgress}%` }}
+        />
+      </div>
+
+      <div className="w-full max-w-[780px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <div className="bg-white border border-[#E2E2DC] shadow-[0_20px_40px_rgba(0,0,0,0.04)] p-6 sm:p-10 md:p-12">
+          {/* Top Bar: Back Link & Copy Link */}
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <button
+              onClick={onBack}
+              className="inline-flex items-center gap-1.5 text-[#0051FF] hover:underline font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold transition-transform hover:-translate-x-0.5 cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>{isEs ? 'Volver al Blog' : 'Back to Blog'}</span>
+            </button>
+
+            <button
+              onClick={handleCopyLink}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#E2E2DC] hover:border-[#0051FF] text-xs font-mono uppercase tracking-wider text-[#5A6065] hover:text-[#0051FF] transition-colors cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-[#059669]" />
+                  <span className="text-[#059669]">{t.linkCopied}</span>
+                </>
+              ) : (
+                <>
+                  <Link2 className="w-3.5 h-3.5" />
+                  <span>{t.copyLink}</span>
+                </>
+              )}
+            </button>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-[2.6rem] font-bold tracking-tight text-[#1d1d1f] leading-[1.18] text-balance">
-            {article.title[lang]}
-          </h1>
-        </header>
+
+          {/* Article Header */}
+          <header className="mb-8 sm:mb-10 pb-6 border-b border-[#F0F0EC]">
+            <div className="flex flex-wrap items-center gap-2.5 mb-3">
+              <span className="px-2.5 py-0.5 bg-[#0051FF]/10 text-[#0051FF] font-mono text-[11px] uppercase tracking-wider font-semibold">
+                {article.categoryLabel[lang]}
+              </span>
+              <span className="inline-flex items-center gap-1 font-mono text-xs text-[#5A6065]">
+                <Clock className="w-3.5 h-3.5" />
+                {article.readTimeMinutes} {t.readTimeSuffix}
+              </span>
+            </div>
+            <div className="text-[#5A6065] text-xs sm:text-sm font-mono mb-3">
+              {article.authorLine[lang]}
+            </div>
+            <h1 className="font-display text-3xl sm:text-4xl md:text-[2.5rem] font-bold tracking-tight text-[#111315] leading-[1.15] text-balance">
+              {article.title[lang]}
+            </h1>
+          </header>
 
         {/* Article Content */}
         <section className="space-y-6 text-[1.05rem] sm:text-[1.12rem] leading-[1.8] text-[#1d1d1f]">
@@ -1069,10 +1145,54 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
             </ul>
           </footer>
 
-          <footer className="mt-12 text-center pt-5 border-t border-[#d2d2d7] text-[#86868b] text-xs sm:text-sm">
-            <p className="m-0">{t.copyright}</p>
-          </footer>
+          {/* Previous / Next Article Navigation */}
+          {(prevArticle || nextArticle) && (
+            <ScrollReveal duration={900}>
+              <nav
+                aria-label={t.continueReading}
+                className="mt-12 pt-8 border-t border-[#E2E2DC]"
+              >
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#5A6065] mb-4">
+                  {t.continueReading}
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {prevArticle ? (
+                    <button
+                      onClick={() => onSelectArticle(prevArticle.id)}
+                      className="group text-left p-4 bg-[#F4F4F0] hover:bg-white border border-[#E2E2DC] hover:border-[#0051FF] transition-all cursor-pointer"
+                    >
+                      <div className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[#0051FF] mb-1.5">
+                        <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+                        <span>{t.previousArticle}</span>
+                      </div>
+                      <div className="font-serif text-base text-[#111315] group-hover:text-[#0051FF] transition-colors leading-snug">
+                        {prevArticle.title[lang]}
+                      </div>
+                    </button>
+                  ) : (
+                    <div className="hidden sm:block" />
+                  )}
+
+                  {nextArticle && (
+                    <button
+                      onClick={() => onSelectArticle(nextArticle.id)}
+                      className="group text-left sm:text-right p-4 bg-[#F4F4F0] hover:bg-white border border-[#E2E2DC] hover:border-[#0051FF] transition-all cursor-pointer"
+                    >
+                      <div className="inline-flex items-center sm:justify-end gap-1 font-mono text-[11px] uppercase tracking-wider text-[#0051FF] mb-1.5">
+                        <span>{t.nextArticle}</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                      </div>
+                      <div className="font-serif text-base text-[#111315] group-hover:text-[#0051FF] transition-colors leading-snug">
+                        {nextArticle.title[lang]}
+                      </div>
+                    </button>
+                  )}
+                </div>
+              </nav>
+            </ScrollReveal>
+          )}
         </section>
+      </div>
       </div>
     </div>
   );

@@ -260,7 +260,8 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
         nextServer = getNextServer(currentServer);
 
         const maxGames = matchFormat === 'short' ? 4 : matchFormat === 'pro' ? 8 : 6;
-        if (nextT1.games === maxGames && nextT2.games === maxGames) {
+        const tiebreakThreshold = matchFormat === 'short' ? 3 : maxGames;
+        if (nextT1.games === tiebreakThreshold && nextT2.games === tiebreakThreshold) {
           nextIsTiebreak = true;
         } else if (scorer.games >= maxGames && scorer.games - opponent.games >= 2) {
           scorer.sets += 1;
@@ -449,23 +450,23 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.strokeStyle = '#1d1d1f';
+    ctx.strokeStyle = '#111315';
     ctx.lineWidth = 2;
     ctx.moveTo(axisX, 0);
     ctx.lineTo(axisX, h);
     ctx.stroke();
 
-    ctx.fillStyle = '#0071e3';
-    ctx.font = 'bold 11px -apple-system, sans-serif';
+    ctx.fillStyle = '#0051FF';
+    ctx.font = 'bold 11px "IBM Plex Mono", monospace';
     ctx.textAlign = 'left';
     ctx.fillText(getTeamLabel(1).slice(0, 14), 10, centerY - 40);
 
-    ctx.fillStyle = '#ff3b30';
+    ctx.fillStyle = '#DC2626';
     ctx.fillText(getTeamLabel(2).slice(0, 14), 10, centerY + 45);
 
     if (momentumTimeline.length === 0) {
-      ctx.fillStyle = '#86868b';
-      ctx.font = 'italic 12px -apple-system, sans-serif';
+      ctx.fillStyle = '#5A6065';
+      ctx.font = 'italic 12px "IBM Plex Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(
         isEs ? 'Aún no hay puntos registrados.' : 'No match points recorded yet.',
@@ -486,7 +487,7 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
 
     ctx.beginPath();
     ctx.lineWidth = 3;
-    ctx.strokeStyle = '#1d1d1f';
+    ctx.strokeStyle = '#111315';
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
     ctx.moveTo(axisX, centerY);
@@ -504,19 +505,19 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
 
       if (pt.milestone === 'Set') {
         ctx.beginPath();
-        ctx.strokeStyle = '#1d1d1f';
+        ctx.strokeStyle = '#111315';
         ctx.lineWidth = 2;
         ctx.moveTo(cx, 0);
         ctx.lineTo(cx, h);
         ctx.stroke();
 
-        ctx.fillStyle = '#1d1d1f';
-        ctx.font = 'bold 10px -apple-system, sans-serif';
+        ctx.fillStyle = '#111315';
+        ctx.font = 'bold 10px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
         ctx.fillText('SET', cx, h - 8);
       } else if (pt.milestone === 'Break') {
         ctx.beginPath();
-        ctx.strokeStyle = '#ff3b30';
+        ctx.strokeStyle = '#DC2626';
         ctx.lineWidth = 1.5;
         ctx.setLineDash([4, 4]);
         ctx.moveTo(cx, 0);
@@ -524,15 +525,15 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
         ctx.stroke();
         ctx.setLineDash([]);
 
-        ctx.fillStyle = '#1d1d1f';
-        ctx.font = 'bold 9px -apple-system, sans-serif';
+        ctx.fillStyle = '#111315';
+        ctx.font = 'bold 9px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
         ctx.fillText('BREAK', cx, cy - 11);
       }
 
       ctx.beginPath();
       ctx.arc(cx, cy, 4, 0, 2 * Math.PI);
-      ctx.fillStyle = pt.winnerTeam === 1 ? '#0071e3' : '#ff3b30';
+      ctx.fillStyle = pt.winnerTeam === 1 ? '#0051FF' : '#DC2626';
       ctx.fill();
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 1.5;
@@ -588,6 +589,7 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const formattedScores = formatScoreDisplay(t1, t2, isTiebreak);
@@ -598,48 +600,69 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
   const t2ServePct = t2.totalServes > 0 ? Math.round((t2.serveIn / t2.totalServes) * 100) + '%' : '0%';
 
   return (
-    <div className="w-full max-w-[950px] mx-auto px-3 sm:px-6 py-6 sm:py-10">
-      <div className="bg-white rounded-[28px] border border-[#e8e8ed] shadow-[0_20px_40px_rgba(0,0,0,0.04)] overflow-hidden relative flex flex-col">
-        {/* Top App Header */}
-        <div className="bg-[#0071e3] px-5 py-3.5 text-white flex flex-wrap items-center justify-between gap-2 text-sm font-semibold">
-          <button
-            onClick={onBack}
-            className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{isEs ? 'Volver a Herramientas' : 'Back to Tools'}</span>
-          </button>
-          <span className="truncate">
-            {isComplex
-              ? isEs ? 'Scorekeeper Pro · Estadísticas Avanzadas' : 'Scorekeeper Pro · Advanced Stats'
-              : isEs ? 'Scorekeeper Pro · MVP Simple' : 'Scorekeeper Pro · Simple MVP'}
-          </span>
-          <span className="text-xs opacity-90 font-mono-tabular">
-            {isEs ? 'Activo' : 'Active'}
-          </span>
-        </div>
+    <div className="max-w-4xl mx-auto">
+      {/* Top Bar (Matches Simple MVP) */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <button
+          onClick={onBack}
+          className="inline-flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-[#111315] text-[#111315] hover:text-white border border-[#111315] text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>{isEs ? 'Volver a Herramientas' : 'Back to Tools'}</span>
+        </button>
 
+        <span className="font-mono text-xs uppercase tracking-widest px-3 py-1.5 bg-[#0051FF]/10 text-[#0051FF] border border-[#0051FF]/30 font-semibold">
+          {isComplex
+            ? isEs
+              ? '🎾 Scorekeeper Pro · Estadísticas Avanzadas'
+              : '🎾 Scorekeeper Pro · Advanced Stats'
+            : isEs
+            ? '🎾 Scorekeeper Pro · MVP Simple'
+            : '🎾 Scorekeeper Pro · Simple MVP'}
+        </span>
+      </div>
+
+      {/* Main App Card (Matches Simple MVP) */}
+      <div className="bg-white border-2 border-[#111315] shadow-md overflow-hidden relative flex flex-col">
         {/* Match Type & Format Bar */}
-        <div className="bg-[#fafafa] p-3 sm:px-5 border-b border-[#e8e8ed] flex flex-wrap gap-2.5 items-center">
-          <button
-            onClick={() => {
-              setMatchMode('singles');
-              if (currentServer === 2 || currentServer === 4) setCurrentServer(1);
-            }}
-            className={`flex-1 min-w-[90px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-              matchMode === 'singles' ? 'bg-[#0071e3] text-white' : 'bg-[#e8e8ed] text-[#86868b]'
-            }`}
-          >
-            {isEs ? 'Individuales' : 'Singles'}
-          </button>
-          <button
-            onClick={() => setMatchMode('doubles')}
-            className={`flex-1 min-w-[90px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-              matchMode === 'doubles' ? 'bg-[#0071e3] text-white' : 'bg-[#e8e8ed] text-[#86868b]'
-            }`}
-          >
-            {isEs ? 'Dobles' : 'Doubles'}
-          </button>
+        <div className="p-3 sm:p-4 bg-[#F4F4F0] border-b border-[#E2E2DC] flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 flex-1 min-w-[200px]">
+            <button
+              onClick={() => {
+                setMatchMode('singles');
+                if (currentServer === 2 || currentServer === 4) setCurrentServer(1);
+              }}
+              className={`flex-1 py-2 px-3 text-xs font-mono uppercase tracking-wider font-semibold border transition-colors cursor-pointer ${
+                matchMode === 'singles'
+                  ? 'bg-[#0051FF] text-white border-[#0051FF]'
+                  : 'bg-white text-[#5A6065] border-[#E2E2DC] hover:text-[#111315]'
+              }`}
+            >
+              {isEs ? 'Individuales' : 'Singles'}
+            </button>
+            <button
+              onClick={() => setMatchMode('doubles')}
+              className={`flex-1 py-2 px-3 text-xs font-mono uppercase tracking-wider font-semibold border transition-colors cursor-pointer ${
+                matchMode === 'doubles'
+                  ? 'bg-[#0051FF] text-white border-[#0051FF]'
+                  : 'bg-white text-[#5A6065] border-[#E2E2DC] hover:text-[#111315]'
+              }`}
+            >
+              {isEs ? 'Dobles' : 'Doubles'}
+            </button>
+            {!isTiebreak && (
+              <button
+                onClick={() => setRuleNoAd((prev) => !prev)}
+                className={`flex-1 py-2 px-3 text-xs font-mono uppercase tracking-wider font-semibold border transition-colors cursor-pointer ${
+                  ruleNoAd
+                    ? 'bg-[#111315] text-[#D2F800] border-[#111315]'
+                    : 'bg-white text-[#111315] border-[#E2E2DC]'
+                }`}
+              >
+                {ruleNoAd ? (isEs ? 'Sin Ventaja' : 'No-Ad') : isEs ? 'Ventaja' : 'Advantage'}
+              </button>
+            )}
+          </div>
 
           <select
             value={matchFormat}
@@ -647,8 +670,15 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
               const fmt = e.target.value as typeof matchFormat;
               setMatchFormat(fmt);
               setIsTiebreak(fmt === 'tiebreak7' || fmt === 'tiebreak10');
+              setT1({ ...INITIAL_TEAM_STATS });
+              setT2({ ...INITIAL_TEAM_STATS });
+              setPointHistory([]);
+              setMomentumTimeline([]);
+              setCurrentServer(1);
+              setActiveServeType('First');
+              setLiveRallyCount(0);
             }}
-            className="flex-[1.5] min-w-[180px] bg-[#e8e8ed] text-[#1d1d1f] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold outline-none cursor-pointer text-center"
+            className="w-full sm:w-auto sm:flex-1 min-w-[200px] bg-white border border-[#E2E2DC] px-3 py-2 text-xs font-mono text-[#111315] font-semibold focus:outline-none focus:border-[#0051FF]"
           >
             <option value="standard">{isEs ? 'Set Estándar (6 Juegos)' : 'Standard Set (6 Games)'}</option>
             <option value="short">{isEs ? 'Set Corto (4 Juegos / Fast4)' : 'Short Set (4 Games / Fast4)'}</option>
@@ -658,178 +688,118 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
           </select>
         </div>
 
-        {/* No-Ad Scoring Setting */}
-        {!isTiebreak && (
-          <div className="px-5 py-3 border-b border-[#e8e8ed] flex items-center justify-between text-xs sm:text-sm font-semibold text-[#1d1d1f]">
-            <span>{isEs ? 'Punto de Oro (Sin Ventaja en Deuce)' : 'No-Ad Scoring (Sudden Death at Deuce)'}</span>
-            <input
-              type="checkbox"
-              checked={ruleNoAd}
-              onChange={(e) => setRuleNoAd(e.target.checked)}
-              className="w-5 h-5 accent-[#0071e3] rounded cursor-pointer"
-            />
-          </div>
-        )}
-
-        {/* Editable Players & Sets/Games Row */}
-        <div className="px-5 py-4 border-b border-[#e8e8ed] space-y-2.5 bg-white">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 flex-1 min-w-0">
-              <span className="w-6 h-6 rounded-full bg-[#0071e3] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">
-                1A
+        {/* Editable Players & Sets/Games Badges (Tap dot to change server — Matches Simple MVP) */}
+        <div className="p-4 sm:p-5 border-b border-[#E2E2DC] grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Team 1 */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#0051FF] font-bold">
+                {matchMode === 'singles' ? getPlayerName(1) : isEs ? 'Equipo 1' : 'Team 1'}
               </span>
+              <span className="font-mono text-xs font-bold px-2.5 py-1 bg-[#F4F4F0] border border-[#E2E2DC]">
+                {t1.sets} Sets ({t1.games} {isEs ? 'Juegos' : 'Games'})
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5 bg-[#F4F4F0]/60 p-2 border border-[#E2E2DC]">
+              <button
+                type="button"
+                onClick={() => setCurrentServer(1)}
+                title={isEs ? 'Asignar saque' : 'Set as server'}
+                className={`w-4 h-4 rounded-full border transition-all cursor-pointer shrink-0 ${
+                  currentServer === 1
+                    ? 'bg-[#D2F800] border-[#111315] ring-2 ring-[#D2F800]/60'
+                    : 'bg-[#E2E2DC] border-[#5A6065]/40'
+                }`}
+              />
               <input
                 type="text"
                 value={p1aName}
                 onChange={(e) => setP1aName(e.target.value)}
-                className="bg-transparent border-b border-dashed border-transparent focus:border-[#0071e3] text-sm sm:text-base font-semibold text-[#1d1d1f] outline-none w-full truncate"
+                className="w-full bg-transparent text-sm font-semibold text-[#111315] focus:outline-none border-b border-transparent focus:border-[#0051FF]"
               />
             </div>
-            <strong className="text-xs sm:text-sm font-mono-tabular text-[#1d1d1f] shrink-0">
-              {t1.sets} Sets ({t1.games} {isEs ? 'Juegos' : 'Games'})
-            </strong>
+
+            {matchMode === 'doubles' && (
+              <div className="flex items-center gap-2.5 bg-[#F4F4F0]/60 p-2 border border-[#E2E2DC]">
+                <button
+                  type="button"
+                  onClick={() => setCurrentServer(2)}
+                  title={isEs ? 'Asignar saque' : 'Set as server'}
+                  className={`w-4 h-4 rounded-full border transition-all cursor-pointer shrink-0 ${
+                    currentServer === 2
+                      ? 'bg-[#D2F800] border-[#111315] ring-2 ring-[#D2F800]/60'
+                      : 'bg-[#E2E2DC] border-[#5A6065]/40'
+                  }`}
+                />
+                <input
+                  type="text"
+                  value={p1bName}
+                  onChange={(e) => setP1bName(e.target.value)}
+                  className="w-full bg-transparent text-sm font-semibold text-[#111315] focus:outline-none border-b border-transparent focus:border-[#0051FF]"
+                />
+              </div>
+            )}
           </div>
 
-          {matchMode === 'doubles' && (
-            <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#0071e3] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">
-                1B
+          {/* Team 2 */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#5A6065] font-bold">
+                {matchMode === 'singles' ? getPlayerName(3) : isEs ? 'Equipo 2' : 'Team 2'}
               </span>
-              <input
-                type="text"
-                value={p1bName}
-                onChange={(e) => setP1bName(e.target.value)}
-                className="bg-transparent border-b border-dashed border-transparent focus:border-[#0071e3] text-sm sm:text-base font-semibold text-[#1d1d1f] outline-none w-full truncate"
-              />
+              <span className="font-mono text-xs font-bold px-2.5 py-1 bg-[#F4F4F0] border border-[#E2E2DC]">
+                {t2.sets} Sets ({t2.games} {isEs ? 'Juegos' : 'Games'})
+              </span>
             </div>
-          )}
 
-          <div className="flex items-center justify-between gap-2 pt-1">
-            <div className="flex items-center gap-2 flex-1 min-w-0">
-              <span className="w-6 h-6 rounded-full bg-[#0071e3] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">
-                2A
-              </span>
+            <div className="flex items-center gap-2.5 bg-[#F4F4F0]/60 p-2 border border-[#E2E2DC]">
+              <button
+                type="button"
+                onClick={() => setCurrentServer(3)}
+                title={isEs ? 'Asignar saque' : 'Set as server'}
+                className={`w-4 h-4 rounded-full border transition-all cursor-pointer shrink-0 ${
+                  currentServer === 3
+                    ? 'bg-[#D2F800] border-[#111315] ring-2 ring-[#D2F800]/60'
+                    : 'bg-[#E2E2DC] border-[#5A6065]/40'
+                }`}
+              />
               <input
                 type="text"
                 value={p2aName}
                 onChange={(e) => setP2aName(e.target.value)}
-                className="bg-transparent border-b border-dashed border-transparent focus:border-[#0071e3] text-sm sm:text-base font-semibold text-[#1d1d1f] outline-none w-full truncate"
+                className="w-full bg-transparent text-sm font-semibold text-[#111315] focus:outline-none border-b border-transparent focus:border-[#0051FF]"
               />
             </div>
-            <strong className="text-xs sm:text-sm font-mono-tabular text-[#1d1d1f] shrink-0">
-              {t2.sets} Sets ({t2.games} {isEs ? 'Juegos' : 'Games'})
-            </strong>
-          </div>
 
-          {matchMode === 'doubles' && (
-            <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#0071e3] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">
-                2B
-              </span>
-              <input
-                type="text"
-                value={p2bName}
-                onChange={(e) => setP2bName(e.target.value)}
-                className="bg-transparent border-b border-dashed border-transparent focus:border-[#0071e3] text-sm sm:text-base font-semibold text-[#1d1d1f] outline-none w-full truncate"
-              />
-            </div>
-          )}
+            {matchMode === 'doubles' && (
+              <div className="flex items-center gap-2.5 bg-[#F4F4F0]/60 p-2 border border-[#E2E2DC]">
+                <button
+                  type="button"
+                  onClick={() => setCurrentServer(4)}
+                  title={isEs ? 'Asignar saque' : 'Set as server'}
+                  className={`w-4 h-4 rounded-full border transition-all cursor-pointer shrink-0 ${
+                    currentServer === 4
+                      ? 'bg-[#D2F800] border-[#111315] ring-2 ring-[#D2F800]/60'
+                      : 'bg-[#E2E2DC] border-[#5A6065]/40'
+                  }`}
+                />
+                <input
+                  type="text"
+                  value={p2bName}
+                  onChange={(e) => setP2bName(e.target.value)}
+                  className="w-full bg-transparent text-sm font-semibold text-[#111315] focus:outline-none border-b border-transparent focus:border-[#0051FF]"
+                />
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* Main 3-Column Scoreboard Body */}
-        <div className="grid grid-cols-1 md:grid-cols-12 border-b border-[#e8e8ed]">
-          {/* Left Side Panel: Active Server & Serve Logging */}
-          <div className="md:col-span-4 p-5 border-b md:border-b-0 md:border-r border-[#e8e8ed] flex flex-col gap-3.5 order-2 md:order-1">
-            <div>
-              <div className="text-xs text-[#86868b] font-bold mb-2">
-                {isEs ? 'Posición de Saque Activa' : 'Active Serving Position'}
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  onClick={() => setCurrentServer(1)}
-                  className={`py-2.5 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer truncate ${
-                    currentServer === 1
-                      ? 'bg-[#ffcc00] text-[#1d1d1f] shadow-[0_0_6px_rgba(255,204,0,0.4)]'
-                      : 'bg-[#e8e8ed] text-[#1d1d1f]'
-                  }`}
-                >
-                  {getPlayerName(1)}
-                </button>
-                <button
-                  onClick={() => setCurrentServer(3)}
-                  className={`py-2.5 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer truncate ${
-                    currentServer === 3
-                      ? 'bg-[#ffcc00] text-[#1d1d1f] shadow-[0_0_6px_rgba(255,204,0,0.4)]'
-                      : 'bg-[#e8e8ed] text-[#1d1d1f]'
-                  }`}
-                >
-                  {getPlayerName(3)}
-                </button>
-                {matchMode === 'doubles' && (
-                  <>
-                    <button
-                      onClick={() => setCurrentServer(2)}
-                      className={`py-2.5 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer truncate ${
-                        currentServer === 2
-                          ? 'bg-[#ffcc00] text-[#1d1d1f] shadow-[0_0_6px_rgba(255,204,0,0.4)]'
-                          : 'bg-[#e8e8ed] text-[#1d1d1f]'
-                      }`}
-                    >
-                      {getPlayerName(2)}
-                    </button>
-                    <button
-                      onClick={() => setCurrentServer(4)}
-                      className={`py-2.5 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer truncate ${
-                        currentServer === 4
-                          ? 'bg-[#ffcc00] text-[#1d1d1f] shadow-[0_0_6px_rgba(255,204,0,0.4)]'
-                          : 'bg-[#e8e8ed] text-[#1d1d1f]'
-                      }`}
-                    >
-                      {getPlayerName(4)}
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-
-            <div className="flex gap-2">
-              <button
-                onClick={() => setActiveServeType('First')}
-                className={`flex-1 py-2.5 px-2 rounded-xl text-xs font-semibold cursor-pointer ${
-                  activeServeType === 'First' ? 'bg-[#1d1d1f] text-white' : 'bg-[#e8e8ed] text-[#86868b]'
-                }`}
-              >
-                {isEs ? '1er Saque' : 'First Serve'}
-              </button>
-              <button
-                onClick={() => setActiveServeType('Second')}
-                className={`flex-1 py-2.5 px-2 rounded-xl text-xs font-semibold cursor-pointer ${
-                  activeServeType === 'Second' ? 'bg-[#1d1d1f] text-white' : 'bg-[#e8e8ed] text-[#86868b]'
-                }`}
-              >
-                {isEs ? '2do Saque' : 'Second Serve'}
-              </button>
-            </div>
-
-            <div className="flex gap-2">
-              <button
-                onClick={() => handleFastServe('fault')}
-                className="flex-1 py-3 px-2 rounded-xl bg-[#ff3b30] hover:opacity-90 text-white text-xs font-semibold cursor-pointer"
-              >
-                {isEs ? 'Falta de Saque' : 'Serve Fault'}
-              </button>
-              <button
-                onClick={() => handleFastServe('ace')}
-                className="flex-1 py-3 px-2 rounded-xl bg-[#34c759] hover:opacity-90 text-white text-xs font-semibold cursor-pointer"
-              >
-                {isEs ? 'Ace de Saque' : 'Serve Ace'}
-              </button>
-            </div>
-          </div>
-
-          {/* Center Main Score Display */}
-          <div className="md:col-span-5 py-8 px-4 bg-[#fafafa] flex flex-col items-center justify-center order-1 md:order-2">
-            <div className="text-[11px] text-[#86868b] font-semibold mb-3 text-center">
+        {/* Main 3-Column Scoreboard Body (Mobile-first: Dark Scoreboard on top on mobile, center on desktop) */}
+        <div className="flex flex-col md:flex-row border-b border-[#E2E2DC]">
+          {/* Center Main Score Display (Dark Ink Panel — Matches Simple MVP) */}
+          <div className="order-1 md:order-2 flex-[1.2] bg-[#111315] text-white py-7 px-4 flex flex-col items-center justify-center">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-[#D2F800] mb-3 text-center">
               {isComplex
                 ? isEs
                   ? 'Toca el marcador para clasificar el punto'
@@ -838,67 +808,117 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
                 ? 'Toca el marcador para sumar punto directo'
                 : 'Tap score to award point directly'}
             </div>
-            <div className="flex justify-around items-center w-full">
+            <div className="flex items-center justify-around w-full">
               <button
                 onClick={() => handleScoreClick(1)}
-                className="text-center flex-1 py-3 px-2 rounded-2xl hover:bg-black/4 transition-colors cursor-pointer"
+                className="text-center flex-1 min-w-0 py-3 px-2 hover:bg-white/10 transition-colors cursor-pointer"
               >
-                <div className="text-sm sm:text-base text-[#86868b] font-semibold mb-1 truncate px-1">
+                <div className="font-mono text-xs uppercase tracking-wider text-white/70 truncate mb-2">
                   {getTeamLabel(1)}
                 </div>
-                <div className="text-6xl sm:text-7xl font-extrabold leading-none text-[#1d1d1f] font-mono-tabular">
+                <div className="font-mono text-6xl sm:text-7xl font-extrabold tabular-nums text-white leading-none">
                   {formattedScores.p1}
                 </div>
               </button>
 
-              <div className="h-14 w-[1px] bg-[#e8e8ed]" />
+              <div className="font-mono text-3xl text-white/30 px-2">:</div>
 
               <button
                 onClick={() => handleScoreClick(2)}
-                className="text-center flex-1 py-3 px-2 rounded-2xl hover:bg-black/4 transition-colors cursor-pointer"
+                className="text-center flex-1 min-w-0 py-3 px-2 hover:bg-white/10 transition-colors cursor-pointer"
               >
-                <div className="text-sm sm:text-base text-[#86868b] font-semibold mb-1 truncate px-1">
+                <div className="font-mono text-xs uppercase tracking-wider text-white/70 truncate mb-2">
                   {getTeamLabel(2)}
                 </div>
-                <div className="text-6xl sm:text-7xl font-extrabold leading-none text-[#1d1d1f] font-mono-tabular">
+                <div className="font-mono text-6xl sm:text-7xl font-extrabold tabular-nums text-white leading-none">
                   {formattedScores.p2}
                 </div>
               </button>
             </div>
           </div>
 
+          {/* Left Side Panel: Serve Controls */}
+          <div className="order-2 md:order-1 flex-1 p-4 sm:p-5 border-b md:border-b-0 md:border-r border-[#E2E2DC] flex flex-col justify-between gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs uppercase tracking-wider text-[#5A6065] font-bold">
+                {isEs ? 'Control de Saque' : 'Serve Controls'}
+              </span>
+              <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 bg-[#D2F800] text-[#111315] font-bold truncate max-w-[130px]">
+                {getPlayerName(currentServer)}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                onClick={() => setActiveServeType('First')}
+                className={`py-2 px-2 text-xs font-mono uppercase tracking-wider font-semibold border transition-colors cursor-pointer ${
+                  activeServeType === 'First'
+                    ? 'bg-[#111315] text-white border-[#111315]'
+                    : 'bg-[#F4F4F0] text-[#5A6065] border-[#E2E2DC] hover:text-[#111315]'
+                }`}
+              >
+                {isEs ? '1er Saque' : '1st Serve'}
+              </button>
+              <button
+                onClick={() => setActiveServeType('Second')}
+                className={`py-2 px-2 text-xs font-mono uppercase tracking-wider font-semibold border transition-colors cursor-pointer ${
+                  activeServeType === 'Second'
+                    ? 'bg-[#111315] text-white border-[#111315]'
+                    : 'bg-[#F4F4F0] text-[#5A6065] border-[#E2E2DC] hover:text-[#111315]'
+                }`}
+              >
+                {isEs ? '2do Saque' : '2nd Serve'}
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={() => handleFastServe('ace')}
+                className="py-2.5 px-2 bg-[#0051FF] hover:bg-[#0040CC] text-white font-mono text-xs uppercase font-bold transition-colors cursor-pointer"
+              >
+                {isEs ? 'Ace' : 'Serve Ace'}
+              </button>
+              <button
+                onClick={() => handleFastServe('fault')}
+                className="py-2.5 px-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-mono text-xs uppercase font-bold transition-colors cursor-pointer"
+              >
+                {isEs ? 'Falta' : 'Fault'}
+              </button>
+            </div>
+          </div>
+
           {/* Right Side Panel: Rally Parameters */}
-          <div className="md:col-span-3 p-5 border-t md:border-t-0 md:border-l border-[#e8e8ed] flex flex-col justify-between gap-3 order-3">
-            <div className="text-xs text-[#86868b] font-bold">
-              {isEs ? 'Parámetros de Peloteo' : 'Rally Parameters'}
+          <div className="order-3 flex-1 p-4 sm:p-5 md:border-l border-[#E2E2DC] flex flex-col justify-between gap-3">
+            <div className="font-mono text-xs uppercase tracking-wider text-[#5A6065] font-bold">
+              {isEs ? 'Parámetros de Peloteo' : 'Rally Counter'}
             </div>
             <div
               onClick={() => setLiveRallyCount((c) => c + 1)}
-              className="w-full bg-white border-2 border-[#0071e3] rounded-[14px] p-4 text-center cursor-pointer select-none hover:bg-[#0071e3]/4 transition-colors"
+              className="w-full bg-[#F4F4F0]/60 border-2 border-[#0051FF] p-3 text-center cursor-pointer select-none hover:bg-[#0051FF]/5 transition-colors"
             >
-              <div className="text-xs text-[#86868b] font-bold">
-                {isEs ? 'Toques (Toca para sumar)' : 'Rally Count (Tap to Add)'}
+              <div className="font-mono text-[10px] uppercase tracking-wider text-[#5A6065] font-bold">
+                {isEs ? 'Toques (Toca para sumar)' : 'Touches (Tap to Add)'}
               </div>
-              <div className="text-4xl font-extrabold text-[#1d1d1f] mt-1 font-mono-tabular">
+              <div className="text-4xl font-extrabold text-[#111315] mt-1 font-mono-tabular">
                 {liveRallyCount}
               </div>
             </div>
-            <div className="flex gap-1.5">
+            <div className="grid grid-cols-3 gap-1.5">
               <button
                 onClick={() => setLiveRallyCount((c) => Math.max(0, c - 1))}
-                className="flex-1 py-1.5 rounded-lg bg-[#f5f5f7] hover:bg-[#e8e8ed] text-xs font-semibold text-[#1d1d1f] flex items-center justify-center cursor-pointer"
+                className="py-1.5 border border-[#E2E2DC] bg-[#F4F4F0] hover:bg-[#E2E2DC] text-xs font-mono font-bold text-[#111315] flex items-center justify-center cursor-pointer"
               >
                 <Minus className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={() => setLiveRallyCount(0)}
-                className="flex-1 py-1.5 rounded-lg bg-[#f5f5f7] hover:bg-[#e8e8ed] text-xs font-semibold text-[#86868b] cursor-pointer"
+                className="py-1.5 border border-[#E2E2DC] bg-[#F4F4F0] hover:bg-[#E2E2DC] text-xs font-mono font-bold text-[#5A6065] cursor-pointer"
               >
                 0
               </button>
               <button
                 onClick={() => setLiveRallyCount((c) => c + 1)}
-                className="flex-1 py-1.5 rounded-lg bg-[#f5f5f7] hover:bg-[#e8e8ed] text-xs font-semibold text-[#1d1d1f] flex items-center justify-center cursor-pointer"
+                className="py-1.5 border border-[#E2E2DC] bg-[#F4F4F0] hover:bg-[#E2E2DC] text-xs font-mono font-bold text-[#111315] flex items-center justify-center cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
@@ -906,93 +926,146 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
           </div>
         </div>
 
+        {/* Section Tabs Bar (Sharp Swiss Editorial Style) */}
+        <div className="bg-[#F4F4F0] border-b border-[#E2E2DC] grid grid-cols-3">
+          <button
+            onClick={() => setActiveBottomTab('match-stats')}
+            className={`py-3 text-center text-xs font-mono uppercase tracking-wider font-bold border-b-2 transition-colors cursor-pointer ${
+              activeBottomTab === 'match-stats'
+                ? 'border-[#0051FF] bg-white text-[#0051FF]'
+                : 'border-transparent text-[#5A6065] hover:text-[#111315]'
+            }`}
+          >
+            {isEs ? 'Estadísticas' : 'Match Stats'}
+          </button>
+          <button
+            onClick={() => setActiveBottomTab('shot-stats')}
+            className={`py-3 text-center text-xs font-mono uppercase tracking-wider font-bold border-b-2 transition-colors cursor-pointer ${
+              activeBottomTab === 'shot-stats'
+                ? 'border-[#0051FF] bg-white text-[#0051FF]'
+                : 'border-transparent text-[#5A6065] hover:text-[#111315]'
+            }`}
+          >
+            {isEs ? 'Golpes' : 'Shot Stats'}
+          </button>
+          <button
+            onClick={() => setActiveBottomTab('match-log')}
+            className={`py-3 text-center text-xs font-mono uppercase tracking-wider font-bold border-b-2 transition-colors cursor-pointer ${
+              activeBottomTab === 'match-log'
+                ? 'border-[#0051FF] bg-white text-[#0051FF]'
+                : 'border-transparent text-[#5A6065] hover:text-[#111315]'
+            }`}
+          >
+            {isEs ? 'Registro' : 'Match Log'}
+          </button>
+        </div>
+
         {/* Statistics & Log Panel */}
-        <div className="p-5 min-h-[210px] max-h-[340px] overflow-y-auto bg-white border-b border-[#e8e8ed]">
+        <div className="p-4 sm:p-6 min-h-[210px] max-h-[340px] overflow-y-auto bg-[#F4F4F0]/40 border-b border-[#E2E2DC]">
           {activeBottomTab === 'match-stats' && (
-            <div>
-              <div className="text-xs sm:text-sm font-bold text-[#0071e3] mb-2.5">
+            <div className="bg-white border border-[#E2E2DC] p-4">
+              <div className="font-mono text-xs uppercase tracking-widest text-[#0051FF] font-bold mb-3">
                 {isEs ? 'Estadísticas Generales' : 'General Statistics'}
               </div>
-              <div className="divide-y divide-[#e8e8ed] text-sm font-mono-tabular">
+              <div className="divide-y divide-[#E2E2DC] text-sm font-mono-tabular">
                 <div className="flex justify-between items-center py-2.5">
-                  <span className="w-16 font-bold text-left text-[#1d1d1f]">{t1.totalWon}</span>
-                  <span className="text-[#86868b] text-center flex-1 font-sans-ui font-medium">
+                  <span className="w-16 font-bold text-left text-[#0051FF]">{t1.totalWon}</span>
+                  <span className="text-[#5A6065] text-center flex-1 font-sans-ui font-medium text-xs sm:text-sm">
                     {isEs ? 'Total de Puntos Ganados' : 'Total Points Won'}
                   </span>
-                  <span className="w-16 font-bold text-right text-[#1d1d1f]">{t2.totalWon}</span>
+                  <span className="w-16 font-bold text-right text-[#111315]">{t2.totalWon}</span>
                 </div>
                 <div className="flex justify-between items-center py-2.5">
-                  <span className="w-16 font-bold text-left text-[#1d1d1f]">{t1WinPct}</span>
-                  <span className="text-[#86868b] text-center flex-1 font-sans-ui font-medium">
+                  <span className="w-16 font-bold text-left text-[#0051FF]">{t1WinPct}</span>
+                  <span className="text-[#5A6065] text-center flex-1 font-sans-ui font-medium text-xs sm:text-sm">
                     {isEs ? '% de Puntos Ganados' : '% of Points Won'}
                   </span>
-                  <span className="w-16 font-bold text-right text-[#1d1d1f]">{t2WinPct}</span>
+                  <span className="w-16 font-bold text-right text-[#111315]">{t2WinPct}</span>
                 </div>
                 <div className="flex justify-between items-center py-2.5">
-                  <span className="w-16 font-bold text-left text-[#1d1d1f]">{t1ServePct}</span>
-                  <span className="text-[#86868b] text-center flex-1 font-sans-ui font-medium">
+                  <span className="w-16 font-bold text-left text-[#0051FF]">{t1ServePct}</span>
+                  <span className="text-[#5A6065] text-center flex-1 font-sans-ui font-medium text-xs sm:text-sm">
                     {isEs ? '% 1er Saque Adentro' : '1st Serve In %'}
                   </span>
-                  <span className="w-16 font-bold text-right text-[#1d1d1f]">{t2ServePct}</span>
+                  <span className="w-16 font-bold text-right text-[#111315]">{t2ServePct}</span>
                 </div>
                 <div className="flex justify-between items-center py-2.5">
-                  <span className="w-16 font-bold text-left text-[#1d1d1f]">{t1.r1}</span>
-                  <span className="text-[#86868b] text-center flex-1 font-sans-ui font-medium">
+                  <span className="w-16 font-bold text-left text-[#0051FF]">{t1.r1}</span>
+                  <span className="text-[#5A6065] text-center flex-1 font-sans-ui font-medium text-xs sm:text-sm">
                     {isEs ? '0-4 Toques' : '0-4 Touches'}
                   </span>
-                  <span className="w-16 font-bold text-right text-[#1d1d1f]">{t2.r1}</span>
+                  <span className="w-16 font-bold text-right text-[#111315]">{t2.r1}</span>
                 </div>
                 <div className="flex justify-between items-center py-2.5">
-                  <span className="w-16 font-bold text-left text-[#1d1d1f]">{t1.r2}</span>
-                  <span className="text-[#86868b] text-center flex-1 font-sans-ui font-medium">
+                  <span className="w-16 font-bold text-left text-[#0051FF]">{t1.r2}</span>
+                  <span className="text-[#5A6065] text-center flex-1 font-sans-ui font-medium text-xs sm:text-sm">
                     {isEs ? '5-8 Toques' : '5-8 Touches'}
                   </span>
-                  <span className="w-16 font-bold text-right text-[#1d1d1f]">{t2.r2}</span>
+                  <span className="w-16 font-bold text-right text-[#111315]">{t2.r2}</span>
+                </div>
+                <div className="flex justify-between items-center py-2.5">
+                  <span className="w-16 font-bold text-left text-[#0051FF]">{t1.r3}</span>
+                  <span className="text-[#5A6065] text-center flex-1 font-sans-ui font-medium text-xs sm:text-sm">
+                    {isEs ? '9+ Toques' : '9+ Touches'}
+                  </span>
+                  <span className="w-16 font-bold text-right text-[#111315]">{t2.r3}</span>
                 </div>
               </div>
             </div>
           )}
 
           {activeBottomTab === 'shot-stats' && (
-            <div>
-              <div className="text-xs sm:text-sm font-bold text-[#0071e3] mb-2.5">
+            <div className="bg-white border border-[#E2E2DC] p-4">
+              <div className="font-mono text-xs uppercase tracking-widest text-[#0051FF] font-bold mb-3">
                 {isEs ? 'Rendimiento de Métricas de Golpeo' : 'Shot Metric Performance'}
               </div>
-              <div className="divide-y divide-[#e8e8ed] text-sm font-mono-tabular">
+              <div className="divide-y divide-[#E2E2DC] text-sm font-mono-tabular">
                 <div className="flex justify-between items-center py-2.5">
-                  <span className="w-16 font-bold text-left text-[#1d1d1f]">{t1.winners}</span>
-                  <span className="text-[#86868b] text-center flex-1 font-sans-ui font-medium">Winners</span>
-                  <span className="w-16 font-bold text-right text-[#1d1d1f]">{t2.winners}</span>
+                  <span className="w-16 font-bold text-left text-[#0051FF]">{t1.winners}</span>
+                  <span className="text-[#5A6065] text-center flex-1 font-sans-ui font-medium text-xs sm:text-sm">Winners</span>
+                  <span className="w-16 font-bold text-right text-[#111315]">{t2.winners}</span>
                 </div>
                 <div className="flex justify-between items-center py-2.5">
-                  <span className="w-16 font-bold text-left text-[#1d1d1f]">{t1.unforced}</span>
-                  <span className="text-[#86868b] text-center flex-1 font-sans-ui font-medium">
+                  <span className="w-16 font-bold text-left text-[#DC2626]">{t1.unforced}</span>
+                  <span className="text-[#5A6065] text-center flex-1 font-sans-ui font-medium text-xs sm:text-sm">
                     {isEs ? 'Errores No Forzados' : 'Unforced Errors'}
                   </span>
-                  <span className="w-16 font-bold text-right text-[#1d1d1f]">{t2.unforced}</span>
+                  <span className="w-16 font-bold text-right text-[#DC2626]">{t2.unforced}</span>
+                </div>
+                <div className="flex justify-between items-center py-2.5">
+                  <span className="w-16 font-bold text-left text-[#0051FF]">{t1.aces}</span>
+                  <span className="text-[#5A6065] text-center flex-1 font-sans-ui font-medium text-xs sm:text-sm">Aces</span>
+                  <span className="w-16 font-bold text-right text-[#111315]">{t2.aces}</span>
+                </div>
+                <div className="flex justify-between items-center py-2.5">
+                  <span className="w-16 font-bold text-left text-[#DC2626]">{t1.doubleFaults}</span>
+                  <span className="text-[#5A6065] text-center flex-1 font-sans-ui font-medium text-xs sm:text-sm">
+                    {isEs ? 'Dobles Faltas' : 'Double Faults'}
+                  </span>
+                  <span className="w-16 font-bold text-right text-[#DC2626]">{t2.doubleFaults}</span>
                 </div>
               </div>
             </div>
           )}
 
           {activeBottomTab === 'match-log' && (
-            <div>
-              <div className="text-xs sm:text-sm font-bold text-[#0071e3] mb-2.5">
+            <div className="bg-white border border-[#E2E2DC] p-4">
+              <div className="font-mono text-xs uppercase tracking-widest text-[#0051FF] font-bold mb-3">
                 {isEs ? 'Historial de Puntos' : 'Point Ledger Chronicle'}
               </div>
-              <div className="divide-y divide-[#e8e8ed]">
+              <div className="divide-y divide-[#E2E2DC]">
                 {pointHistory.length === 0 ? (
-                  <p className="text-xs text-[#86868b] py-6 text-center">
+                  <p className="text-xs font-mono text-[#5A6065] py-6 text-center">
                     {isEs ? 'Aún no hay puntos registrados.' : 'No points logged yet.'}
                   </p>
                 ) : (
                   [...pointHistory].reverse().map((node, idx) => (
-                    <div key={idx} className="py-2.5 flex justify-between items-center text-xs sm:text-sm text-[#1d1d1f]">
-                      <span>{node.logText}</span>
+                    <div key={idx} className="py-2.5 flex justify-between items-center gap-3 text-xs sm:text-sm text-[#111315]">
+                      <span className="font-mono">{node.logText}</span>
                       {idx === 0 && (
                         <button
                           onClick={handleUndo}
-                          className="bg-[#ff3b30] text-white text-xs px-2.5 py-1 rounded-md font-semibold cursor-pointer"
+                          className="bg-[#DC2626] hover:bg-[#B91C1C] text-white font-mono text-[11px] uppercase px-2.5 py-1 font-bold cursor-pointer shrink-0"
                         >
                           {isEs ? 'Deshacer' : 'Undo'}
                         </button>
@@ -1005,20 +1078,20 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
           )}
         </div>
 
-        {/* Utility Action Buttons Bar */}
-        <div className="p-4 bg-white flex flex-wrap gap-2">
+        {/* Bottom Utility Buttons (Matches Simple MVP) */}
+        <div className="p-4 sm:p-5 bg-white flex flex-wrap items-center gap-3">
           <button
             onClick={handleUndo}
             disabled={pointHistory.length === 0}
-            className="flex-1 min-w-[120px] py-3 px-3 rounded-xl bg-[#ff9500] text-white text-xs sm:text-sm font-semibold disabled:opacity-40 cursor-pointer inline-flex items-center justify-center gap-1.5"
+            className="flex-1 min-w-[130px] py-3 px-4 border border-[#111315] bg-white hover:bg-[#F4F4F0] disabled:opacity-40 text-[#111315] font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
-            <RotateCcw className="w-4 h-4" />
-            <span>{isEs ? 'Deshacer Último Punto' : 'Undo Last Point'}</span>
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>{isEs ? 'Deshacer Punto' : 'Undo Point'}</span>
           </button>
 
           <button
             onClick={() => setShowReportModal(true)}
-            className="flex-1 min-w-[140px] py-3 px-3 rounded-xl bg-[#0071e3] text-white text-xs sm:text-sm font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
+            className="flex-1 min-w-[160px] py-3 px-4 bg-[#0051FF] hover:bg-[#0040CC] text-white font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <BarChart2 className="w-4 h-4" />
             <span>{isEs ? 'Ver Reporte Resumen' : 'View Summary Report'}</span>
@@ -1027,24 +1100,22 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
           {!showResetConfirm ? (
             <button
               onClick={() => setShowResetConfirm(true)}
-              className="flex-1 min-w-[110px] py-3 px-3 rounded-xl bg-[#ff3b30] text-white text-xs sm:text-sm font-semibold cursor-pointer"
+              className="flex-1 min-w-[130px] py-3 px-4 border border-[#DC2626] text-[#DC2626] hover:bg-[#DC2626] hover:text-white font-mono text-xs uppercase tracking-wider font-bold transition-colors cursor-pointer"
             >
               {isEs ? 'Reiniciar Partido' : 'Reset Match'}
             </button>
           ) : (
-            <div className="flex-1 min-w-[140px] flex items-center justify-center gap-2 bg-[#fff1f2] border border-[#ff3b30]/30 rounded-xl px-3 py-2">
-              <span className="text-xs font-bold text-[#ff3b30]">
-                {isEs ? '¿Confirmar?' : 'Confirm?'}
-              </span>
+            <div className="flex items-center gap-1.5">
               <button
                 onClick={handleResetConfirmed}
-                className="p-1 bg-[#ff3b30] text-white rounded-md cursor-pointer"
+                className="py-3 px-3 bg-[#DC2626] text-white font-mono text-xs uppercase font-bold flex items-center gap-1 cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5" />
+                <span>{isEs ? 'Confirmar' : 'Confirm'}</span>
               </button>
               <button
                 onClick={() => setShowResetConfirm(false)}
-                className="p-1 bg-[#e8e8ed] text-[#1d1d1f] rounded-md cursor-pointer"
+                className="py-3 px-3 bg-[#E2E2DC] text-[#111315] font-mono text-xs uppercase font-bold cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -1052,47 +1123,32 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
           )}
         </div>
 
-        {/* Bottom Tab Navigation */}
-        <div className="bg-[#fafafa] border-t border-[#e8e8ed] py-3 flex justify-around">
-          <button
-            onClick={() => setActiveBottomTab('match-stats')}
-            className={`flex-1 text-center text-xs font-semibold cursor-pointer ${
-              activeBottomTab === 'match-stats' ? 'text-[#0071e3]' : 'text-[#86868b]'
-            }`}
-          >
-            {isEs ? 'Estadísticas del Partido' : 'Match Stats'}
-          </button>
-          <button
-            onClick={() => setActiveBottomTab('shot-stats')}
-            className={`flex-1 text-center text-xs font-semibold cursor-pointer ${
-              activeBottomTab === 'shot-stats' ? 'text-[#0071e3]' : 'text-[#86868b]'
-            }`}
-          >
-            {isEs ? 'Estadísticas de Tiro' : 'Shot Stats'}
-          </button>
-          <button
-            onClick={() => setActiveBottomTab('match-log')}
-            className={`flex-1 text-center text-xs font-semibold cursor-pointer ${
-              activeBottomTab === 'match-log' ? 'text-[#0071e3]' : 'text-[#86868b]'
-            }`}
-          >
-            {isEs ? 'Registro del Partido' : 'Match Log'}
-          </button>
-        </div>
-
-        {/* Complex Point Classification Overlay (When mode === 'complex') */}
+        {/* Complex Point Classification Overlay (Sharp Swiss Editorial Style) */}
         {isComplex && pointModalSide !== null && (
-          <div className="absolute inset-0 bg-white z-50 p-6 flex flex-col overflow-y-auto">
-            <div className="text-center text-lg font-bold text-[#0071e3] mb-4">
-              {isEs ? `Punto ganado por: ${getTeamLabel(pointModalSide)}` : `Point won by: ${getTeamLabel(pointModalSide)}`}
+          <div className="absolute inset-0 bg-white z-50 p-5 sm:p-6 flex flex-col overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#E2E2DC] pb-3 mb-5">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-[#0051FF] font-bold">
+                  {isEs ? 'REGISTRO DE PUNTO' : 'POINT CLASSIFICATION'}
+                </div>
+                <h3 className="font-serif text-xl sm:text-2xl text-[#111315]">
+                  {isEs ? `Punto ganado por: ${getTeamLabel(pointModalSide)}` : `Point won by: ${getTeamLabel(pointModalSide)}`}
+                </h3>
+              </div>
+              <button
+                onClick={() => setPointModalSide(null)}
+                className="p-1.5 text-[#5A6065] hover:text-[#111315] cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
 
             <div className="space-y-4">
               <div>
-                <div className="text-center text-xs font-bold uppercase tracking-wide text-[#1d1d1f] mb-2.5">
+                <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#5A6065] mb-2">
                   {isEs ? '¿Cómo ganaron este punto?' : 'How did they win this point?'}
                 </div>
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-2">
                   {[
                     { val: 'Winner' as const, label: isEs ? 'Conectó un Winner' : 'Hit a Winner' },
                     { val: 'Unforced Error' as const, label: isEs ? 'Error No Forzado Rival' : 'Opponent Unforced Error' },
@@ -1101,11 +1157,20 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
                   ].map((item) => (
                     <button
                       key={item.val}
-                      onClick={() => setSelectedOutcome(item.val)}
-                      className={`py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                      onClick={() => {
+                        setSelectedOutcome(item.val);
+                        const defaultActorSide =
+                          item.val === 'Winner'
+                            ? pointModalSide
+                            : pointModalSide === 1
+                            ? 2
+                            : 1;
+                        setSelectedActor(defaultActorSide === 1 ? 1 : 3);
+                      }}
+                      className={`py-2.5 px-3 text-xs font-mono uppercase tracking-wider font-bold border transition-colors cursor-pointer ${
                         selectedOutcome === item.val
-                          ? 'bg-transparent border-2 border-[#0071e3] text-[#0071e3]'
-                          : 'bg-[#0071e3] border-[#0071e3] text-white'
+                          ? 'bg-[#0051FF] border-[#0051FF] text-white'
+                          : 'bg-[#F4F4F0] border-[#E2E2DC] text-[#111315] hover:border-[#0051FF]'
                       }`}
                     >
                       {item.label}
@@ -1118,12 +1183,12 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
                 <>
                   {matchMode === 'doubles' && (
                     <div>
-                      <div className="text-center text-xs font-bold uppercase tracking-wide text-[#1d1d1f] mb-2">
+                      <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#5A6065] mb-2">
                         {selectedOutcome === 'Winner'
                           ? isEs ? '¿Qué jugador conectó el winner?' : 'Which player hit the winner?'
                           : isEs ? '¿Qué rival cometió el error?' : 'Which opponent made the error?'}
                       </div>
-                      <div className="grid grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-2 gap-2">
                         {((selectedOutcome === 'Winner' ? pointModalSide : pointModalSide === 1 ? 2 : 1) === 1
                           ? ([1, 2] as const)
                           : ([3, 4] as const)
@@ -1131,10 +1196,10 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
                           <button
                             key={pNum}
                             onClick={() => setSelectedActor(pNum)}
-                            className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border cursor-pointer ${
+                            className={`py-2.5 px-3 text-xs font-mono uppercase tracking-wider font-bold border transition-colors cursor-pointer ${
                               selectedActor === pNum
-                                ? 'bg-transparent border-2 border-[#0071e3] text-[#0071e3]'
-                                : 'bg-[#0071e3] border-[#0071e3] text-white'
+                                ? 'bg-[#0051FF] border-[#0051FF] text-white'
+                                : 'bg-[#F4F4F0] border-[#E2E2DC] text-[#111315] hover:border-[#0051FF]'
                             }`}
                           >
                             {getPlayerName(pNum)}
@@ -1145,10 +1210,10 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
                   )}
 
                   <div>
-                    <div className="text-center text-xs font-bold uppercase tracking-wide text-[#1d1d1f] mb-2">
+                    <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#5A6065] mb-2">
                       {isEs ? '¿De qué lado fue el golpe?' : 'On what side was the shot?'}
                     </div>
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-2 gap-2">
                       {[
                         { val: 'Forehand' as const, label: isEs ? 'Derecha (Forehand)' : 'Forehand' },
                         { val: 'Backhand' as const, label: isEs ? 'Revés (Backhand)' : 'Backhand' }
@@ -1156,10 +1221,10 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
                         <button
                           key={s.val}
                           onClick={() => setSelectedSide(s.val)}
-                          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border cursor-pointer ${
+                          className={`py-2.5 px-3 text-xs font-mono uppercase tracking-wider font-bold border transition-colors cursor-pointer ${
                             selectedSide === s.val
-                              ? 'bg-transparent border-2 border-[#0071e3] text-[#0071e3]'
-                              : 'bg-[#0071e3] border-[#0071e3] text-white'
+                              ? 'bg-[#0051FF] border-[#0051FF] text-white'
+                              : 'bg-[#F4F4F0] border-[#E2E2DC] text-[#111315] hover:border-[#0051FF]'
                           }`}
                         >
                           {s.label}
@@ -1170,7 +1235,7 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
 
                   {selectedSide && (
                     <div>
-                      <div className="text-center text-xs font-bold uppercase tracking-wide text-[#1d1d1f] mb-2">
+                      <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#5A6065] mb-2">
                         {isEs ? '¿Qué tipo de golpe?' : 'What type of stroke?'}
                       </div>
                       <div className="grid grid-cols-3 gap-2">
@@ -1186,10 +1251,10 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
                           <button
                             key={st.val}
                             onClick={() => setSelectedStroke(st.val)}
-                            className={`py-2.5 px-2 rounded-xl text-xs font-semibold border cursor-pointer ${
+                            className={`py-2 px-2 text-xs font-mono uppercase tracking-wider font-bold border transition-colors cursor-pointer ${
                               selectedStroke === st.val
-                                ? 'bg-transparent border-2 border-[#0071e3] text-[#0071e3]'
-                                : 'bg-[#0071e3] border-[#0071e3] text-white'
+                                ? 'bg-[#0051FF] border-[#0051FF] text-white'
+                                : 'bg-[#F4F4F0] border-[#E2E2DC] text-[#111315] hover:border-[#0051FF]'
                             }`}
                           >
                             {st.label}
@@ -1201,7 +1266,7 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
 
                   {selectedStroke && (
                     <div>
-                      <div className="text-center text-xs font-bold uppercase tracking-wide text-[#1d1d1f] mb-2">
+                      <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#5A6065] mb-2">
                         {isEs ? '¿Dónde fue colocada la pelota?' : 'Where was the ball placed?'}
                       </div>
                       <div className="grid grid-cols-3 gap-2">
@@ -1213,10 +1278,10 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
                           <button
                             key={loc.val}
                             onClick={() => setSelectedLocation(loc.val)}
-                            className={`py-2.5 px-2 rounded-xl text-xs font-semibold border cursor-pointer ${
+                            className={`py-2 px-2 text-xs font-mono uppercase tracking-wider font-bold border transition-colors cursor-pointer ${
                               selectedLocation === loc.val
-                                ? 'bg-transparent border-2 border-[#0071e3] text-[#0071e3]'
-                                : 'bg-[#0071e3] border-[#0071e3] text-white'
+                                ? 'bg-[#0051FF] border-[#0051FF] text-white'
+                                : 'bg-[#F4F4F0] border-[#E2E2DC] text-[#111315] hover:border-[#0051FF]'
                             }`}
                           >
                             {loc.label}
@@ -1228,7 +1293,7 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
 
                   {selectedStroke && selectedOutcome !== 'Winner' && (
                     <div>
-                      <div className="text-center text-xs font-bold uppercase tracking-wide text-[#1d1d1f] mb-2">
+                      <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#5A6065] mb-2">
                         {isEs ? '¿Cómo falló el tiro?' : 'How did the error miss the court lines?'}
                       </div>
                       <div className="grid grid-cols-3 gap-2">
@@ -1240,10 +1305,10 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
                           <button
                             key={err.val}
                             onClick={() => setSelectedErrorDir(err.val)}
-                            className={`py-2.5 px-2 rounded-xl text-xs font-semibold border cursor-pointer ${
+                            className={`py-2 px-2 text-xs font-mono uppercase tracking-wider font-bold border transition-colors cursor-pointer ${
                               selectedErrorDir === err.val
-                                ? 'bg-transparent border-2 border-[#ff3b30] text-[#ff3b30]'
-                                : 'bg-[#ff3b30] border-[#ff3b30] text-white'
+                                ? 'bg-[#DC2626] border-[#DC2626] text-white'
+                                : 'bg-[#F4F4F0] border-[#E2E2DC] text-[#111315] hover:border-[#DC2626]'
                             }`}
                           >
                             {err.label}
@@ -1255,9 +1320,9 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
                 </>
               )}
 
-              <div className="flex items-center gap-3 pt-4 border-t border-dashed border-[#e8e8ed]">
-                <span className="font-semibold text-sm text-[#1d1d1f]">
-                  {isEs ? 'Longitud del Peloteo:' : 'Rally Length:'}
+              <div className="flex items-center gap-3 pt-4 border-t border-dashed border-[#E2E2DC]">
+                <span className="font-mono text-xs uppercase font-bold text-[#111315]">
+                  {isEs ? 'Peloteo:' : 'Rally Length:'}
                 </span>
                 <input
                   type="range"
@@ -1265,10 +1330,10 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
                   max={30}
                   value={liveRallyCount}
                   onChange={(e) => setLiveRallyCount(Number(e.target.value))}
-                  className="flex-1 accent-[#0071e3]"
+                  className="flex-1 accent-[#0051FF]"
                 />
-                <span className="font-bold text-sm text-[#0071e3] min-w-[32px] text-right font-mono-tabular">
-                  + {liveRallyCount}
+                <span className="font-bold text-sm text-[#0051FF] min-w-[36px] text-right font-mono-tabular">
+                  {liveRallyCount}
                 </span>
               </div>
             </div>
@@ -1276,14 +1341,14 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
             <div className="mt-auto pt-5 flex gap-3">
               <button
                 onClick={() => setPointModalSide(null)}
-                className="flex-1 py-3.5 rounded-xl bg-[#e8e8ed] text-[#1d1d1f] font-bold text-sm cursor-pointer"
+                className="flex-1 py-3 border border-[#111315] bg-white hover:bg-[#F4F4F0] text-[#111315] font-mono text-xs uppercase tracking-wider font-bold cursor-pointer"
               >
                 {isEs ? 'Cancelar' : 'Cancel'}
               </button>
               <button
                 onClick={handleCommitModalPoint}
                 disabled={!selectedOutcome}
-                className="flex-1 py-3.5 rounded-xl bg-[#0071e3] text-white font-bold text-sm disabled:opacity-40 cursor-pointer"
+                className="flex-1 py-3 bg-[#0051FF] hover:bg-[#0040CC] text-white font-mono text-xs uppercase tracking-wider font-bold disabled:opacity-40 cursor-pointer"
               >
                 {isEs ? 'Guardar Punto' : 'Save Point'}
               </button>
@@ -1292,40 +1357,54 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
         )}
       </div>
 
-      {/* Summary Report Modal */}
+      {/* Summary Report Modal (Matches Simple MVP) */}
       {showReportModal && (
-        <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[24px] max-w-[680px] w-full p-6 shadow-[0_30px_60px_rgba(0,0,0,0.15)] flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex justify-between items-center border-b border-[#e8e8ed] pb-3">
-              <div className="font-bold text-base sm:text-lg text-[#1d1d1f]">
-                {isEs ? 'Reporte Visual de Rendimiento y Momentum' : 'Visual Performance & Momentum Report'}
-              </div>
+        <div
+          className="fixed inset-0 z-50 bg-[#111315]/75 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setShowReportModal(false)}
+        >
+          <div
+            className="bg-white border-2 border-[#111315] max-w-2xl w-full p-5 sm:p-6 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#E2E2DC] pb-3 mb-4">
+              <h3 className="font-serif text-2xl text-[#111315]">
+                {isEs ? '📊 Reporte de Rendimiento y Momentum' : '📊 Performance & Momentum Report'}
+              </h3>
               <button
                 onClick={() => setShowReportModal(false)}
-                className="text-[#86868b] hover:text-[#1d1d1f] text-xl cursor-pointer"
+                className="p-1 text-[#5A6065] hover:text-[#111315] cursor-pointer"
               >
-                &times;
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-[#f5f5f7] p-3.5 rounded-[14px] border border-[#e8e8ed] text-xs sm:text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-[#F4F4F0] p-3.5 border border-[#E2E2DC] text-xs font-mono mb-4">
               <div className="flex justify-between">
-                <span className="text-[#86868b] font-semibold">{getTeamLabel(1)}:</span>
-                <strong className="text-[#1d1d1f] font-mono-tabular">
+                <span className="text-[#5A6065]">{isEs ? 'Modalidad:' : 'Mode:'}</span>
+                <strong className="uppercase">{matchMode}</strong>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#5A6065]">{isEs ? 'Regla:' : 'Protocol:'}</span>
+                <strong>{ruleNoAd ? 'No-Ad' : 'Advantage'}</strong>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#5A6065]">{getTeamLabel(1)}:</span>
+                <strong>
                   {t1.sets} Sets / {t1.games} {isEs ? 'Juegos' : 'Games'}
                 </strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#86868b] font-semibold">{getTeamLabel(2)}:</span>
-                <strong className="text-[#1d1d1f] font-mono-tabular">
+                <span className="text-[#5A6065]">{getTeamLabel(2)}:</span>
+                <strong>
                   {t2.sets} Sets / {t2.games} {isEs ? 'Juegos' : 'Games'}
                 </strong>
               </div>
             </div>
 
             {/* Comparative Bars */}
-            <div className="bg-[#fafafa] border border-[#e8e8ed] rounded-[16px] p-4 space-y-3">
-              <div className="text-xs font-bold uppercase text-[#1d1d1f]">
+            <div className="border border-[#E2E2DC] p-4 mb-4 space-y-3">
+              <div className="font-mono text-xs uppercase tracking-wider text-[#0051FF] font-bold">
                 {isEs ? 'Comparación de Totales Acumulados' : 'Accumulated Stat Totals Comparison'}
               </div>
               {[
@@ -1341,18 +1420,18 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
                 const w2 = Math.round((row.v2 / maxVal) * 100);
                 return (
                   <div key={i} className="space-y-1">
-                    <div className="text-[11px] text-[#86868b] font-bold uppercase text-center">
+                    <div className="text-[11px] font-mono text-[#5A6065] font-bold uppercase text-center">
                       {row.label}
                     </div>
-                    <div className="grid grid-cols-[45px_1fr_1fr_45px] gap-3 items-center font-mono-tabular text-xs">
-                      <span className="font-bold text-[#0071e3] text-left">{row.v1}</span>
-                      <div className="bg-[#e8e8ed] h-2.5 rounded-full overflow-hidden flex justify-end">
-                        <div className="bg-[#0071e3] h-full" style={{ width: `${w1}%` }} />
+                    <div className="grid grid-cols-[40px_1fr_1fr_40px] gap-2.5 items-center font-mono-tabular text-xs">
+                      <span className="font-bold text-[#0051FF] text-left">{row.v1}</span>
+                      <div className="bg-[#E2E2DC] h-2.5 overflow-hidden flex justify-end">
+                        <div className="bg-[#0051FF] h-full transition-all" style={{ width: `${w1}%` }} />
                       </div>
-                      <div className="bg-[#e8e8ed] h-2.5 rounded-full overflow-hidden">
-                        <div className="bg-[#ff3b30] h-full" style={{ width: `${w2}%` }} />
+                      <div className="bg-[#E2E2DC] h-2.5 overflow-hidden">
+                        <div className="bg-[#DC2626] h-full transition-all" style={{ width: `${w2}%` }} />
                       </div>
-                      <span className="font-bold text-[#1d1d1f] text-right">{row.v2}</span>
+                      <span className="font-bold text-[#111315] text-right">{row.v2}</span>
                     </div>
                   </div>
                 );
@@ -1360,16 +1439,16 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
             </div>
 
             {/* Momentum Graph */}
-            <div className="bg-[#fafafa] border border-[#e8e8ed] rounded-[16px] p-4">
-              <div className="text-xs font-bold uppercase text-[#1d1d1f] mb-1">
+            <div className="border border-[#E2E2DC] bg-[#F4F4F0]/50 p-4 mb-4">
+              <div className="font-mono text-xs uppercase tracking-wider text-[#0051FF] font-bold mb-1">
                 {isEs ? 'Gráfico de Flujo de Momentum del Partido' : 'Match Momentum Flow Chart'}
               </div>
-              <div className="text-[11px] text-[#86868b] font-semibold mb-2.5">
+              <div className="text-[11px] text-[#5A6065] mb-2.5">
                 {isEs
-                  ? 'La línea central indica empate. Hacia arriba favorece al Jugador 1 | Hacia abajo favorece al Jugador 2.'
+                  ? 'La línea central indica empate. Hacia arriba favorece al Equipo 1 | Hacia abajo favorece al Equipo 2.'
                   : 'Baseline indicates center tie. Upward tracking favors Side 1 | Downward tracking favors Side 2.'}
               </div>
-              <div className="bg-white border border-[#e8e8ed] rounded-xl p-2 overflow-hidden">
+              <div className="bg-white border border-[#E2E2DC] p-2 overflow-hidden">
                 <canvas
                   ref={modalCanvasRef}
                   width={600}
@@ -1379,19 +1458,19 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
               </div>
             </div>
 
-            <div className="flex gap-2.5 pt-2">
+            <div className="flex flex-wrap justify-end gap-2">
               <button
                 onClick={() => setShowReportModal(false)}
-                className="flex-1 py-3 rounded-xl border border-[#d2d2d7] bg-white text-[#1d1d1f] text-xs sm:text-sm font-semibold cursor-pointer"
+                className="px-4 py-2.5 border border-[#111315] text-xs font-mono uppercase font-bold cursor-pointer"
               >
-                {isEs ? 'Cerrar Vista Previa' : 'Close Preview'}
+                {isEs ? 'Cerrar' : 'Close Preview'}
               </button>
               <button
                 onClick={downloadHTMLReport}
-                className="flex-1 py-3 rounded-xl bg-[#0071e3] text-white text-xs sm:text-sm font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
+                className="px-4 py-2.5 bg-[#0051FF] hover:bg-[#0040CC] text-white text-xs font-mono uppercase font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Download className="w-4 h-4" />
-                <span>{isEs ? 'Descargar Reporte (.HTML)' : 'Download Visual Report (.HTML)'}</span>
+                <Download className="w-3.5 h-3.5" />
+                <span>{isEs ? 'Descargar Reporte (.HTML)' : 'Download Report (.HTML)'}</span>
               </button>
             </div>
           </div>

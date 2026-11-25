@@ -217,6 +217,11 @@ export const TournamentEngineTool: React.FC = () => {
     if (!selectedMatchId || !matches[selectedMatchId]) return;
     const m = matches[selectedMatchId];
 
+    if (m.winner) {
+      setFeedback({ type: 'error', text: `Match #${selectedMatchId} has already been certified.` });
+      return;
+    }
+
     if (pinInput.trim().toUpperCase() !== m.pin) {
       setFeedback({ type: 'error', text: `Invalid Match PIN. Expected ${m.pin}.` });
       return;
@@ -296,6 +301,16 @@ export const TournamentEngineTool: React.FC = () => {
     }
 
     setMatches(updatedMatches);
+    const nextReady = Object.values(updatedMatches).find(
+      (item) => !item.winner && item.p1 !== 'TBD' && item.p2 !== 'TBD' && item.p2 !== 'BYE'
+    );
+    if (nextReady) {
+      setSelectedMatchId(nextReady.id);
+      setPinInput(nextReady.pin);
+    } else {
+      setSelectedMatchId('');
+      setPinInput('');
+    }
     setFeedback({ type: 'success', text: `Match #${selectedMatchId} certified: ${winner} advances.` });
   };
 

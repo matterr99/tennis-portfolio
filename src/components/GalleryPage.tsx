@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Language, UI_TEXT } from '../data/articlesData';
-import { GalleryPhoto, GALLERY_PHOTOS } from '../data/galleryData';
+import { GalleryCategory, GalleryPhoto, GALLERY_PHOTOS } from '../data/galleryData';
 import { ResilientImage } from './ResilientImage';
+import { ScrollReveal } from './ScrollReveal';
 import {
   ArrowLeft,
   Calendar,
@@ -24,24 +25,36 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
   const isEs = lang === 'es';
   const t = UI_TEXT[lang];
 
+  const [category, setCategory] = useState<GalleryCategory>('all');
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
 
+  const visiblePhotos = useMemo(() => {
+    if (category === 'all') return GALLERY_PHOTOS;
+    return GALLERY_PHOTOS.filter((p) => p.category === category);
+  }, [category]);
+
   const activePhoto: GalleryPhoto | null =
-    activePhotoIndex !== null ? GALLERY_PHOTOS[activePhotoIndex] : null;
+    activePhotoIndex !== null && visiblePhotos[activePhotoIndex]
+      ? visiblePhotos[activePhotoIndex]
+      : null;
 
   const handleNext = () => {
-    if (activePhotoIndex !== null && GALLERY_PHOTOS.length > 1) {
-      setActivePhotoIndex((activePhotoIndex + 1) % GALLERY_PHOTOS.length);
+    if (activePhotoIndex !== null && visiblePhotos.length > 1) {
+      setActivePhotoIndex((activePhotoIndex + 1) % visiblePhotos.length);
     }
   };
 
   const handlePrev = () => {
-    if (activePhotoIndex !== null && GALLERY_PHOTOS.length > 1) {
+    if (activePhotoIndex !== null && visiblePhotos.length > 1) {
       setActivePhotoIndex(
-        (activePhotoIndex - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length
+        (activePhotoIndex - 1 + visiblePhotos.length) % visiblePhotos.length
       );
     }
   };
+
+  useEffect(() => {
+    setActivePhotoIndex(null);
+  }, [category]);
 
   // Keyboard navigation for Fullscreen View
   useEffect(() => {
@@ -54,68 +67,120 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activePhotoIndex]);
+  }, [activePhotoIndex, visiblePhotos.length]);
+
+  const stadiumsCount = GALLERY_PHOTOS.filter((p) => p.category === 'stadiums').length;
+  const legendsCount = GALLERY_PHOTOS.filter((p) => p.category === 'legends').length;
 
   return (
     <div className="flex-1 pb-16">
       {/* Gallery Page Header */}
-      <section className="bg-white border-b border-[#E2E2DC] py-6 sm:py-10">
+      <section className="bg-white border-b border-[#E2E2DC] py-8 sm:py-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0051FF] mb-1.5 font-semibold">
             {isEs ? 'REGISTRO VISUAL' : 'VISUAL ARCHIVE'}
           </p>
-          <h1 className="font-serif text-3xl sm:text-5xl text-[#111315] font-extrabold tracking-tight">
-            {isEs ? 'Galería' : 'Gallery'}
+          <h1 className="font-serif text-3xl sm:text-5xl text-[#111315] font-extrabold tracking-tight mb-3">
+            {t.galleryTitle}
           </h1>
+          <p className="text-[#5A6065] text-sm sm:text-base max-w-2xl leading-relaxed mb-6">
+            {t.gallerySubtitle}
+          </p>
+
+          {/* Category Filters */}
+          <div className="flex flex-wrap items-center gap-2">
+            {(
+              [
+                { id: 'all', label: `${t.allPhotos} (${GALLERY_PHOTOS.length})` },
+                { id: 'stadiums', label: `${isEs ? 'Estadios' : 'Stadiums'} (${stadiumsCount})` },
+                { id: 'legends', label: `${isEs ? 'Leyendas' : 'Legends'} (${legendsCount})` }
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setCategory(tab.id)}
+                className={`px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer ${
+                  category === tab.id
+                    ? 'bg-[#111315] text-white'
+                    : 'bg-[#F4F4F0] text-[#5A6065] hover:text-[#111315] hover:bg-[#E2E2DC]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Individual Photo Display */}
+      {/* Photo Grid */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
-        <div className={GALLERY_PHOTOS.length === 1 ? 'max-w-3xl mx-auto' : 'grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8'}>
-          {GALLERY_PHOTOS.map((photo, index) => (
-            <div
+        <div
+          className={
+            visiblePhotos.length === 1
+              ? 'max-w-3xl mx-auto'
+              : 'grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8'
+          }
+        >
+          {visiblePhotos.map((photo, index) => (
+            <ScrollReveal
               key={photo.id}
-              onClick={() => setActivePhotoIndex(index)}
-              className="group bg-white border border-[#E2E2DC] hover:border-[#0051FF] p-3 sm:p-5 transition-all shadow-xs hover:shadow-md cursor-pointer flex flex-col"
+              delay={(index % 2) * 160}
+              duration={950}
+              className="h-full"
             >
-              {/* Photo */}
-              <div className="relative aspect-[16/10] sm:aspect-[16/9] bg-[#111315] overflow-hidden">
-                <ResilientImage
-                  src={photo.src}
-                  alt={photo.alt}
-                  className="w-full h-full object-cover group-hover:scale-[1.015] transition-transform duration-300"
-                  fallbackLabel={photo.alt}
-                />
-                <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white p-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Maximize2 className="w-4 h-4" />
-                </div>
-              </div>
+              <div
+                onClick={() => setActivePhotoIndex(index)}
+                className="h-full group bg-white border border-[#E2E2DC] hover:border-[#0051FF] p-3 sm:p-5 transition-all shadow-xs hover:shadow-md cursor-pointer flex flex-col justify-between"
+              >
+                <div>
+                  {/* Photo */}
+                  <div className="relative aspect-[16/10] bg-[#111315] overflow-hidden">
+                    <ResilientImage
+                      src={photo.src}
+                      alt={photo.alt}
+                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                      fallbackLabel={photo.alt}
+                    />
+                    <div className="absolute top-3 right-3 bg-black/65 backdrop-blur-md text-white p-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Maximize2 className="w-4 h-4" />
+                    </div>
+                  </div>
 
-              {/* Small Date, Location, and Copyright Notice */}
-              <div className="pt-3.5 flex flex-col gap-1.5 text-xs font-mono text-[#5A6065]">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="flex items-center gap-1.5 text-[#111315] font-medium text-xs sm:text-sm">
-                    <MapPin className="w-3.5 h-3.5 text-[#0051FF] shrink-0" />
-                    <span>{photo.location[lang]}</span>
-                  </span>
-                  <span className="flex items-center gap-1.5 shrink-0 text-[#71777D]">
-                    <Calendar className="w-3.5 h-3.5 text-[#5A6065]" />
-                    <span>{photo.date[lang]}</span>
-                  </span>
+                  {/* Title & Caption */}
+                  <div className="pt-4">
+                    <h2 className="font-serif text-xl text-[#111315] group-hover:text-[#0051FF] transition-colors mb-1.5">
+                      {photo.title[lang]}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#4A5056] leading-relaxed mb-3">
+                      {photo.caption[lang]}
+                    </p>
+                  </div>
                 </div>
 
-                {/* Copyright Notice */}
-                {photo.copyright && (
-                  <div className="text-[11px] text-[#8C9298] italic pt-1.5 border-t border-[#F0F0EC] mt-1 flex items-center justify-between">
-                    <span>{photo.copyright}</span>
-                    <span className="not-italic text-[#0051FF] text-[10px] uppercase font-semibold">
-                      {isEs ? 'Ampliar Imagen' : 'Expand Photo'}
+                {/* Date, Location, and Copyright Notice */}
+                <div className="pt-3 border-t border-[#F0F0EC] flex flex-col gap-1.5 text-xs font-mono text-[#5A6065]">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="flex items-center gap-1.5 text-[#111315] font-medium text-xs">
+                      <MapPin className="w-3.5 h-3.5 text-[#0051FF] shrink-0" />
+                      <span>{photo.location[lang]}</span>
+                    </span>
+                    <span className="flex items-center gap-1.5 shrink-0 text-[#71777D]">
+                      <Calendar className="w-3.5 h-3.5 text-[#5A6065]" />
+                      <span>{photo.date[lang]}</span>
                     </span>
                   </div>
-                )}
+
+                  {photo.copyright && (
+                    <div className="text-[11px] text-[#8C9298] italic pt-1.5 flex items-center justify-between">
+                      <span>{photo.copyright}</span>
+                      <span className="not-italic text-[#0051FF] text-[10px] uppercase font-semibold">
+                        {isEs ? 'Ampliar Imagen' : 'Expand Photo'}
+                      </span>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
 
@@ -139,17 +204,22 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
         >
           {/* Top Close / Title Bar */}
           <div
-            className="flex items-center justify-between text-white pb-3 border-b border-white/15 max-w-6xl mx-auto w-full"
+            className="flex items-center justify-between text-white pb-3 border-b border-white/15 max-w-6xl mx-auto w-full gap-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <span className="font-mono text-xs text-white/70">
-              {activePhoto.alt}
-            </span>
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="px-2 py-0.5 bg-white/10 font-mono text-xs text-[#D2F800] shrink-0">
+                {activePhotoIndex + 1} / {visiblePhotos.length}
+              </span>
+              <span className="font-mono text-xs text-white/85 truncate">
+                {activePhoto.title[lang]}
+              </span>
+            </div>
 
             <button
               onClick={() => setActivePhotoIndex(null)}
-              className="p-1.5 text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-              title={isEs ? 'Cerrar' : 'Close'}
+              className="p-1.5 text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+              title={isEs ? 'Cerrar (Esc)' : 'Close (Esc)'}
             >
               <X className="w-6 h-6" />
             </button>
@@ -157,7 +227,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
 
           {/* Fullscreen Image */}
           <div
-            className="relative flex-1 flex items-center justify-center my-3 max-h-[75vh] overflow-hidden"
+            className="relative flex-1 flex items-center justify-center my-3 max-h-[72vh] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <ResilientImage
@@ -167,8 +237,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
               fallbackLabel={activePhoto.alt}
             />
 
-            {/* Prev / Next Buttons (Only if multiple photos) */}
-            {GALLERY_PHOTOS.length > 1 && (
+            {visiblePhotos.length > 1 && (
               <>
                 <button
                   onClick={(e) => {
@@ -195,23 +264,28 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
             )}
           </div>
 
-          {/* Small Details Bar */}
+          {/* Details Bar */}
           <div
-            className="max-w-2xl mx-auto w-full bg-[#111315]/90 border border-white/15 px-4 py-3 text-white text-xs font-mono flex flex-wrap items-center justify-between gap-2"
+            className="max-w-3xl mx-auto w-full bg-[#111315]/90 border border-white/15 px-4 py-3 text-white text-xs space-y-1.5"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#0051FF] shrink-0" />
-              <span>{activePhoto.location[lang]}</span>
-            </div>
+            <p className="text-white/85 text-xs sm:text-sm leading-relaxed">
+              {activePhoto.caption[lang]}
+            </p>
+            <div className="font-mono flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-white/10">
+              <div className="flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#0051FF] shrink-0" />
+                <span>{activePhoto.location[lang]}</span>
+              </div>
 
-            <div className="flex items-center gap-3">
-              <span className="text-white/70">{activePhoto.date[lang]}</span>
-              {activePhoto.copyright && (
-                <span className="text-white/50 italic border-l border-white/20 pl-2">
-                  {activePhoto.copyright}
-                </span>
-              )}
+              <div className="flex items-center gap-3">
+                <span className="text-white/70">{activePhoto.date[lang]}</span>
+                {activePhoto.copyright && (
+                  <span className="text-white/50 italic border-l border-white/20 pl-2">
+                    {activePhoto.copyright}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
         </div>

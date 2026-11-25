@@ -99,6 +99,12 @@ export const SimpleScorekeeper: React.FC<SimpleScorekeeperProps> = ({ lang, onBa
       t1: { points: 0, games: 0, sets: 0 },
       t2: { points: 0, games: 0, sets: 0 }
     });
+    setStats({
+      1: { winners: 0, errors: 0 },
+      2: { winners: 0, errors: 0 },
+      3: { winners: 0, errors: 0 },
+      4: { winners: 0, errors: 0 }
+    });
     setCurrentServer(1);
     setHistory([]);
     setMomentumTimeline([]);
@@ -357,6 +363,7 @@ export const SimpleScorekeeper: React.FC<SimpleScorekeeperProps> = ({ lang, onBa
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (
