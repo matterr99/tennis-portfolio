@@ -15,7 +15,7 @@ import { SimpleScorekeeper } from './components/SimpleScorekeeper';
 import { TournamentEngineTool } from './components/TournamentEngineTool';
 import { AcademyManagerTool } from './components/AcademyManagerTool';
 import { GalleryPage } from './components/GalleryPage';
-import { ScrollReveal } from './components/ScrollReveal';
+import { ScrollReveal, ScrollRevealGroup } from './components/ScrollReveal';
 import {
   Activity,
   ArrowDown,
@@ -411,8 +411,11 @@ export default function App() {
 
             {/* Key Metrics Strip */}
             <section id="portfolio-overview" className="bg-[#111315] text-white border-b border-white/10">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
-                <ScrollReveal delay={0} duration={850}>
+              <ScrollRevealGroup
+                staggerMs={140}
+                className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6"
+              >
+                <ScrollReveal step={0} duration={850}>
                   <div className="border-l-2 border-[#0051FF] pl-4">
                     <div className="font-mono-tabular text-2xl sm:text-3xl font-bold text-white">0{ARTICLES.length}</div>
                     <div className="font-mono text-[11px] uppercase tracking-wider text-white/65 mt-0.5">
@@ -420,7 +423,7 @@ export default function App() {
                     </div>
                   </div>
                 </ScrollReveal>
-                <ScrollReveal delay={120} duration={850}>
+                <ScrollReveal step={1} duration={850}>
                   <div className="border-l-2 border-[#D2F800] pl-4">
                     <div className="font-mono-tabular text-2xl sm:text-3xl font-bold text-white">04</div>
                     <div className="font-mono text-[11px] uppercase tracking-wider text-white/65 mt-0.5">
@@ -428,7 +431,7 @@ export default function App() {
                     </div>
                   </div>
                 </ScrollReveal>
-                <ScrollReveal delay={240} duration={850}>
+                <ScrollReveal step={2} duration={850}>
                   <div className="border-l-2 border-white/30 pl-4">
                     <div className="font-mono-tabular text-2xl sm:text-3xl font-bold text-white">EN / ES</div>
                     <div className="font-mono text-[11px] uppercase tracking-wider text-white/65 mt-0.5">
@@ -436,7 +439,7 @@ export default function App() {
                     </div>
                   </div>
                 </ScrollReveal>
-                <ScrollReveal delay={360} duration={850}>
+                <ScrollReveal step={3} duration={850}>
                   <div className="border-l-2 border-white/30 pl-4">
                     <div className="font-mono-tabular text-2xl sm:text-3xl font-bold text-white">ITF · ITPA</div>
                     <div className="font-mono text-[11px] uppercase tracking-wider text-white/65 mt-0.5">
@@ -444,13 +447,16 @@ export default function App() {
                     </div>
                   </div>
                 </ScrollReveal>
-              </div>
+              </ScrollRevealGroup>
             </section>
 
             {/* About & Core Pillars Section */}
             <section className="py-14 sm:py-20 border-b border-[#E2E2DC]">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                <ScrollReveal className="lg:col-span-5" duration={950}>
+              <ScrollRevealGroup
+                staggerMs={160}
+                className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
+              >
+                <ScrollReveal step={0} className="lg:col-span-5" duration={950}>
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0051FF] font-semibold mb-2.5">
                     {t.aboutKicker}
                   </p>
@@ -472,7 +478,7 @@ export default function App() {
                 </ScrollReveal>
 
                 <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <ScrollReveal delay={100} duration={950} className="h-full">
+                  <ScrollReveal step={1} duration={950} className="h-full">
                     <div className="h-full bg-white border border-[#E2E2DC] p-5 flex flex-col justify-between">
                       <div className="w-9 h-9 bg-[#0051FF]/10 text-[#0051FF] flex items-center justify-center mb-4">
                         <Activity className="w-5 h-5" />
@@ -490,7 +496,7 @@ export default function App() {
                     </div>
                   </ScrollReveal>
 
-                  <ScrollReveal delay={240} duration={950} className="h-full">
+                  <ScrollReveal step={2} duration={950} className="h-full">
                     <div className="h-full bg-white border border-[#E2E2DC] p-5 flex flex-col justify-between">
                       <div className="w-9 h-9 bg-[#D2F800]/40 text-[#111315] flex items-center justify-center mb-4">
                         <Target className="w-5 h-5" />
@@ -508,7 +514,7 @@ export default function App() {
                     </div>
                   </ScrollReveal>
 
-                  <ScrollReveal delay={380} duration={950} className="h-full">
+                  <ScrollReveal step={3} duration={950} className="h-full">
                     <div className="h-full bg-white border border-[#E2E2DC] p-5 flex flex-col justify-between">
                       <div className="w-9 h-9 bg-[#111315] text-white flex items-center justify-center mb-4">
                         <Cpu className="w-5 h-5" />
@@ -526,13 +532,13 @@ export default function App() {
                     </div>
                   </ScrollReveal>
                 </div>
-              </div>
+              </ScrollRevealGroup>
             </section>
 
             {/* Featured Research Preview */}
             <section className="py-14 sm:py-20 border-b border-[#E2E2DC] bg-white/60">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <ScrollReveal duration={900}>
+              <ScrollRevealGroup staggerMs={160} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <ScrollReveal step={0} duration={900}>
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
                     <div>
                       <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0051FF] font-semibold mb-2">
@@ -554,7 +560,7 @@ export default function App() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {ARTICLES.slice(0, 3).map((article, idx) => (
-                    <ScrollReveal key={article.id} delay={idx * 150} duration={950} className="h-full">
+                    <ScrollReveal key={article.id} step={idx + 1} duration={950} className="h-full">
                       <article
                         onClick={() => handleOpenArticle(article)}
                         className="h-full group bg-white border border-[#E2E2DC] hover:border-[#0051FF] p-6 flex flex-col justify-between transition-all shadow-xs hover:shadow-md cursor-pointer"
@@ -587,13 +593,13 @@ export default function App() {
                     </ScrollReveal>
                   ))}
                 </div>
-              </div>
+              </ScrollRevealGroup>
             </section>
 
             {/* Interactive Suite Preview */}
             <section className="py-14 sm:py-20">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <ScrollReveal duration={900}>
+              <ScrollRevealGroup staggerMs={160} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <ScrollReveal step={0} duration={900}>
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
                     <div>
                       <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0051FF] font-semibold mb-2">
@@ -614,7 +620,7 @@ export default function App() {
                 </ScrollReveal>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <ScrollReveal delay={0} duration={950} className="h-full">
+                  <ScrollReveal step={1} duration={950} className="h-full">
                     <div className="h-full bg-white border-2 border-[#111315] p-6 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between mb-4">
@@ -645,7 +651,7 @@ export default function App() {
                     </div>
                   </ScrollReveal>
 
-                  <ScrollReveal delay={150} duration={950} className="h-full">
+                  <ScrollReveal step={2} duration={950} className="h-full">
                     <div className="h-full bg-white border border-[#E2E2DC] hover:border-[#0051FF] transition-colors p-6 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between mb-4">
@@ -668,7 +674,7 @@ export default function App() {
                     </div>
                   </ScrollReveal>
 
-                  <ScrollReveal delay={300} duration={950} className="h-full">
+                  <ScrollReveal step={3} duration={950} className="h-full">
                     <div className="h-full bg-white border border-[#E2E2DC] hover:border-[#0051FF] transition-colors p-6 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between mb-4">
@@ -691,7 +697,7 @@ export default function App() {
                     </div>
                   </ScrollReveal>
                 </div>
-              </div>
+              </ScrollRevealGroup>
             </section>
           </div>
         )}
@@ -786,10 +792,10 @@ export default function App() {
                 </div>
               ) : (
                 <div className="space-y-5 sm:space-y-6">
-                  {filteredArticles.map((article, idx) => {
+                  {filteredArticles.map((article) => {
                     const globalIndex = ARTICLES.findIndex((a) => a.id === article.id);
                     return (
-                      <ScrollReveal key={article.id} delay={Math.min(idx, 2) * 120} duration={900}>
+                      <ScrollReveal key={article.id} delay={0} duration={900}>
                         <article
                           onClick={() => handleOpenArticle(article)}
                           className="group bg-white border border-[#E2E2DC] hover:border-[#0051FF] p-5 sm:p-8 transition-all shadow-xs hover:shadow-md cursor-pointer"
@@ -865,24 +871,26 @@ export default function App() {
         {/* ================= TENNIS TOOLS HUB ================= */}
         {activePage === 'tools' && (
           <div className="flex-1 py-8 sm:py-16">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <ScrollRevealGroup staggerMs={160} className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               {/* Header */}
-              <div className="border-b border-[#E2E2DC] pb-6 sm:pb-8 mb-8 sm:mb-10">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0051FF] font-semibold mb-2">
-                  {isEs ? 'SUITE INTERACTIVA DE CANCHA' : 'ON-COURT INTERACTIVE SUITE'}
-                </p>
-                <h1 className="font-serif text-3xl sm:text-5xl text-[#111315] tracking-tight mb-3">
-                  {t.toolsTitle}
-                </h1>
-                <p className="text-[#5A6065] text-sm sm:text-lg max-w-2xl leading-relaxed">
-                  {t.toolsSubtitle}
-                </p>
-              </div>
+              <ScrollReveal step={0} duration={900}>
+                <div className="border-b border-[#E2E2DC] pb-6 sm:pb-8 mb-8 sm:mb-10">
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0051FF] font-semibold mb-2">
+                    {isEs ? 'SUITE INTERACTIVA DE CANCHA' : 'ON-COURT INTERACTIVE SUITE'}
+                  </p>
+                  <h1 className="font-serif text-3xl sm:text-5xl text-[#111315] tracking-tight mb-3">
+                    {t.toolsTitle}
+                  </h1>
+                  <p className="text-[#5A6065] text-sm sm:text-lg max-w-2xl leading-relaxed">
+                    {t.toolsSubtitle}
+                  </p>
+                </div>
+              </ScrollReveal>
 
               {/* 3-Card Grid — All Tools Active */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
                 {/* Card 1: Scorekeeper Pro */}
-                <ScrollReveal delay={0} duration={950} className="h-full">
+                <ScrollReveal step={1} duration={950} className="h-full">
                   <div className="h-full bg-white border-2 border-[#111315] p-6 sm:p-8 flex flex-col justify-between shadow-sm">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-5">
@@ -942,7 +950,7 @@ export default function App() {
                 </ScrollReveal>
 
                 {/* Card 2: League & Tournament Engine (Live!) */}
-                <ScrollReveal delay={160} duration={950} className="h-full">
+                <ScrollReveal step={2} duration={950} className="h-full">
                   <div className="h-full bg-white border border-[#E2E2DC] hover:border-[#0051FF] transition-colors p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:shadow-md">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-5">
@@ -995,7 +1003,7 @@ export default function App() {
                 </ScrollReveal>
 
                 {/* Card 3: Academy Operations Manager (Live!) */}
-                <ScrollReveal delay={320} duration={950} className="h-full">
+                <ScrollReveal step={3} duration={950} className="h-full">
                   <div className="h-full bg-white border border-[#E2E2DC] hover:border-[#0051FF] transition-colors p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:shadow-md">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-5">
@@ -1058,7 +1066,7 @@ export default function App() {
                   <span>{t.returnToPortfolio}</span>
                 </button>
               </div>
-            </div>
+            </ScrollRevealGroup>
           </div>
         )}
 

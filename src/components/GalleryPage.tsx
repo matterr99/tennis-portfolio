@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Language, UI_TEXT } from '../data/articlesData';
 import { GalleryCategory, GalleryPhoto, GALLERY_PHOTOS } from '../data/galleryData';
 import { ResilientImage } from './ResilientImage';
-import { ScrollReveal } from './ScrollReveal';
+import { ScrollReveal, ScrollRevealGroup } from './ScrollReveal';
 import {
   ArrowLeft,
   Calendar,
@@ -114,7 +114,9 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
 
       {/* Photo Grid */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
-        <div
+        <ScrollRevealGroup
+          key={category}
+          staggerMs={160}
           className={
             visiblePhotos.length === 1
               ? 'max-w-3xl mx-auto'
@@ -124,7 +126,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
           {visiblePhotos.map((photo, index) => (
             <ScrollReveal
               key={photo.id}
-              delay={(index % 2) * 160}
+              step={index}
               duration={950}
               className="h-full"
             >
@@ -182,7 +184,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
               </div>
             </ScrollReveal>
           ))}
-        </div>
+        </ScrollRevealGroup>
 
         {/* Bottom Return Button */}
         <div className="mt-12 sm:mt-16 text-center">
