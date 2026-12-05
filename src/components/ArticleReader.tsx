@@ -123,72 +123,72 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
             <>
               <p>
                 {isEs
-                  ? 'Durante décadas, los entrenadores de tenis han confiado en un ancla rítmica de oro para enseñar el seguimiento visual y la sincronización: el ejercicio "Bote-Golpe" (Bounce-Hit). Popularizado a finales del siglo XX y pilar de la enseñanza a principios de los años 2000, el ejercicio es hermosamente simple: dices "Bote" cuando la pelota aterriza en tu lado y "Golpe" cuando haces contacto.'
-                  : 'For decades, tennis coaches have relied on a golden rhythmic anchor to teach tracking and timing: the "Bounce-Hit" drill. Popularized in the late 20th century and a staple of early 2000s tennis, the drill is beautifully simple. You call out "Bounce" when the ball lands on your side, and "Hit" when you make contact.'}
+                  ? 'Durante décadas, muchos entrenadores han usado un ejercicio muy simple para enseñar ritmo y seguimiento visual: el "Bote-Golpe" (Bounce-Hit). Dices "Bote" cuando la pelota pica de tu lado y "Golpe" cuando haces contacto.'
+                  : 'For decades, coaches have used a simple drill to teach tracking and timing: "Bounce-Hit." You say "Bounce" when the ball lands on your side, and "Hit" when you make contact.'}
               </p>
               <p>
                 {isEs
-                  ? 'Crea una cadencia limpia e hipnótica. Calma la mente y pone los pies en movimiento. Pero a medida que las velocidades de pelota desde la línea de fondo se han disparado, la ciencia del deporte ha revelado una dura verdad: tratar el juego como un metrónomo constante podría estar frenando tu juego de pies.'
-                  : 'It creates a clean, hypnotic cadence. It calms the mind and gets the feet moving. But as baseline ball speeds have skyrocketed, sport science has revealed a hard truth: treating the game like a steady metronome might actually be holding your footwork back.'}
+                  ? 'Da un ritmo claro, ayuda a concentrarse y mantiene los pies activos. Pero con lo rápido que se juega hoy desde el fondo, la ciencia del deporte muestra algo importante: moverte como un metrónomo fijo puede hacerte llegar tarde a la pelota.'
+                  : 'It creates an easy rhythm, calms the mind, and keeps your feet moving. But with how fast baseline rallies are today, sport science shows that treating footwork like a steady metronome can actually slow you down.'}
               </p>
               <p>
                 {isEs
-                  ? 'Para entender por qué, tenemos que mirar al otro lado de la red en el momento exacto en que ocurre el "Golpe".'
-                  : 'To understand why, we have to look across the net at the exact moment when "Hit" occurs.'}
-              </p>
-
-              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
-                {isEs ? 'La Ilusión del "Golpe" Neutral' : 'The Illusion of the Neutral "Hit"'}
-              </h2>
-              <p>
-                {isEs
-                  ? 'En la aplicación tradicional del ejercicio, la palabra "Golpe" al otro lado de la red sirve como un disparo de salida universal. Los manuales clásicos de entrenamiento enseñaban que cuando el oponente golpea la pelota, el jugador que recibe debe ejecutar un split-step perfectamente sincronizado y simétrico: aterrizando plano sobre ambos pies, completamente neutral, listo para reaccionar a la izquierda o a la derecha.'
-                  : 'In the traditional application of the drill, the word "Hit" across the net serves as a universal starting gun. Classic coaching manuals taught that as the opponent strikes the ball, the receiving player should execute a perfectly timed, symmetrical split step—landing flat on both feet, completely neutral, ready to react left or right.'}
-              </p>
-              <p>
-                {isEs
-                  ? 'Este enfoque asume un lujo que el tenis moderno rara vez permite: tiempo.'
-                  : 'This approach assumes a luxury that modern tennis rarely affords: time.'}
-              </p>
-              <p>
-                {isEs
-                  ? 'Cuando los jugadores intercambian golpes de fondo pesados y cargados de topspin a velocidades de élite, esperar a que la pelota sea golpeada antes de iniciar un aterrizaje neutral te deja en una desventaja estructural masiva. Si aterrizas perfectamente plano después de que se golpea la pelota, ya llegas demasiado tarde.'
-                  : 'When players are trading heavy, topspin-laden groundstrokes at elite speeds, waiting for the ball to be struck before initiating a neutral landing leaves you at a massive structural disadvantage. If you land perfectly flat-footed after the ball is hit, you are already too late.'}
+                  ? 'Para ver por qué, basta con mirar al otro lado de la red en el momento exacto del "Golpe".'
+                  : 'To see why, look across the net at the exact moment your opponent hits the ball.'}
               </p>
 
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
-                {isEs ? 'La Realidad en el Aire del Juego de Pies Moderno' : 'The Mid-Air Reality of Modern Footwork'}
+                {isEs ? 'El Problema del Aterrizaje Neutral' : 'The Problem with a Neutral Landing'}
               </h2>
               <p>
                 {isEs
-                  ? 'Aquí es donde el ritmo tradicional choca con la biomecánica moderna. Según el manual de Entrenador de Rendimiento de Tenis (TPT) de la ITPA, la comprensión clásica del split-step queda expuesta como un concepto erróneo generalizado. El análisis de video de alta velocidad de jugadores de élite revela que el split-step no es un reinicio pasivo y neutral; es una secuencia de lanzamiento activa y predictiva.'
-                  : 'This is where traditional rhythm clashes with modern biomechanics. According to the ITPA Tennis Performance Trainer (TPT) manual, the classic understanding of the split step is exposed as a widespread misconception. High-speed video analysis of elite players reveals that the split step is not a passive, neutral reset; it is an active, predictive launch sequence.'}
+                  ? 'En la versión clásica del ejercicio, el "Golpe" del rival funciona como la señal de salida. Antes se enseñaba que, justo cuando el oponente golpea, tú debes hacer un split-step simétrico: caer parejo sobre ambos pies, totalmente neutral, listo para salir a la izquierda o a la derecha.'
+                  : 'In the classic version of the drill, the opponent’s "Hit" acts like a starting gun. Old coaching manuals taught that as the opponent strikes the ball, you should do a symmetrical split step—landing evenly on both feet, completely neutral, ready to move left or right.'}
               </p>
               <p>
                 {isEs
-                  ? 'El manual TPT de la ITPA destaca que los atletas de élite no esperan a aterrizar planos en la cancha antes de decidir hacia dónde moverse. En cambio, reaccionan activamente en el aire durante la fase del split-step.'
-                  : 'The ITPA TPT manual highlights that elite athletes do not wait to land flat on the court before deciding where to move. Instead, they actively react in the air during the split step phase.'}
+                  ? 'El problema es que esa idea supone algo que casi no existe en el tenis moderno: tiempo de sobra.'
+                  : 'That idea assumes you have something modern tennis rarely gives you: extra time.'}
               </p>
               <p>
                 {isEs
-                  ? 'Antes de que sus pies toquen el suelo, un jugador moderno ya ha leído la trayectoria de la pelota entrante. Si un jugador diestro se da cuenta de que necesita moverse hacia su lado de derecha:'
-                  : 'Before their feet even touch the ground, a modern player has already read the trajectory of the incoming ball. If a right-handed player realizes they need to move to their forehand side:'}
+                  ? 'Cuando el rival tira bolas rápidas y con mucho topspin, esperar a que golpee para recién caer plano te deja un paso atrás. Si aterrizas totalmente neutral después del impacto, ya vas tarde.'
+                  : 'When players trade fast, heavy topspin shots, waiting for contact before landing flat-footed puts you behind right away. If you land completely neutral after the ball is hit, you are already late.'}
+              </p>
+
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
+                {isEs ? 'Qué Pasa Realmente en el Aire' : 'What Actually Happens in Mid-Air'}
+              </h2>
+              <p>
+                {isEs
+                  ? 'Aquí es donde el ritmo clásico choca con la biomecánica moderna. Según el manual de Entrenador de Rendimiento de Tenis (TPT) de la ITPA, la idea tradicional del split-step es un mito muy extendido. El video en cámara lenta de jugadores profesionales muestra que el split-step no es una pausa neutral, sino un arranque activo.'
+                  : 'This is where old-school rhythm runs into modern biomechanics. According to the ITPA Tennis Performance Trainer (TPT) manual, the classic idea of the split step is a common myth. Slow-motion video of pro players shows the split step is not a neutral pause—it is an active launch.'}
+              </p>
+              <p>
+                {isEs
+                  ? 'El manual de la ITPA señala que los profesionales no esperan a tocar el suelo para decidir hacia dónde correr. Reaccionan mientras todavía están en el aire.'
+                  : 'The ITPA TPT manual points out that pro players do not wait until their feet hit the ground to decide where to go. They start reacting while they are still in the air.'}
+              </p>
+              <p>
+                {isEs
+                  ? 'Antes de aterrizar, el jugador ya leyó hacia dónde va la pelota. Por ejemplo, si un jugador diestro ve que tiene que ir hacia su derecha:'
+                  : 'Before their feet even touch the court, they have already read the incoming ball. If a right-handed player sees they need to move to their forehand:'}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
                   {isEs
-                    ? 'Rota sutilmente su cadera externamente mientras aún está en el aire.'
-                    : 'They subtly rotate their hip externally while still airborne.'}
+                    ? 'Gira ligeramente la cadera hacia afuera mientras aún está en el aire.'
+                    : 'They turn their hip slightly outward while still in the air.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Aterriza de forma asimétrica, plantando el pie más alejado de su objetivo previsto una fracción de segundo antes que el otro pie (en este caso, cargando primero la pierna izquierda para explotar hacia la derecha).'
-                    : 'They land asymmetrically, planting the foot furthest from their intended target a split-second ahead of the other foot (in this case, loading the left leg first to explode to the right).'}
+                    ? 'Cae de forma asimétrica, apoyando primero el pie más alejado de la pelota (en este caso, carga primero la pierna izquierda para impulsarse hacia la derecha).'
+                    : 'They land asymmetrically, putting the outside foot down a fraction of a second first (loading the left leg to push off to the right).'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Su pie derecho aterriza apuntando hacia afuera, cargando instantáneamente los músculos de la pierna como un resorte comprimido para explotar hacia la pelota.'
-                    : 'Their right foot lands pointing outwards, instantly loading the leg muscles like a coiled spring to explode toward the ball.'}
+                    ? 'El pie derecho aterriza apuntando hacia la pelota, cargando las piernas como un resorte para salir con fuerza.'
+                    : 'Their right foot lands pointing toward the ball, loading the legs like a spring for a faster first step.'}
                 </li>
               </ul>
 
@@ -202,47 +202,47 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
               </div>
 
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
-                {isEs ? 'La Prueba Biomecánica: El Ciclo de Estiramiento-Acortamiento' : 'The Biomechanical Proof: The Stretch-Shortening Cycle'}
+                {isEs ? 'La Ciencia Detrás: El Ciclo de Estiramiento-Acortamiento' : 'The Science Behind It: The Stretch-Shortening Cycle'}
               </h2>
               <p>
                 {isEs
-                  ? 'Para respaldar los datos observacionales de las guías de la ITPA, los científicos del deporte han analizado profundamente las variables neuromusculares de este movimiento exacto. Un estudio fundamental de Nieminen et al. (European Journal of Sports Science) evaluó las ventajas cinéticas del split-step.'
-                  : 'To back up the observational data found in the ITPA guidelines, sports scientists have looked deeply into the neuromuscular variables of this exact movement. A landmark study by Nieminen et al. (European Journal of Sports Science) evaluated the kinetic advantages of the split step.'}
+                  ? 'Para respaldar lo que explica la ITPA, los investigadores también han medido este movimiento en laboratorio. Un estudio de Nieminen et al. (European Journal of Sports Science) analizó por qué un buen split-step acelera tanto la salida.'
+                  : 'To back up what the ITPA teaches, researchers have measured this movement closely. A study by Nieminen et al. (European Journal of Sports Science) looked at why a well-timed split step speeds up your first move.'}
               </p>
               <p>
                 {isEs
-                  ? 'Los investigadores descubrieron que un split-step correctamente sincronizado provoca un pico masivo en las Fuerzas de Reacción del Suelo (GRF) y depende en gran medida del Ciclo de Estiramiento-Acortamiento (SSC). El estudio destacó que los jugadores de élite muestran una "pre-activación" sustancial de los músculos de la pierna y el tobillo antes de tocar el suelo.'
-                  : 'The researchers discovered that a properly timed split step triggers a massive spike in Ground Reaction Forces (GRF) and relies heavily on the Stretch-Shortening Cycle (SSC). The study highlighted that elite players exhibit substantial "pre-activation" of the leg and ankle muscles before they ever hit the ground.'}
+                  ? 'Encontraron que un split-step bien sincronizado aumenta las fuerzas de reacción del suelo (GRF) y aprovecha el ciclo de estiramiento-acortamiento (SSC). Los jugadores avanzados activan los músculos de las piernas y los tobillos justo antes de tocar la cancha.'
+                  : 'They found that a well-timed split step increases ground reaction forces (GRF) and taps into the stretch-shortening cycle (SSC). High-level players pre-activate their leg and ankle muscles before they even touch the court.'}
               </p>
               <p>
                 {isEs
-                  ? 'Al leer la pelota en el aire y pre-activar los músculos, el atleta regula la rigidez de la pierna en el descenso. Cuando ese primer pie asimétrico golpea la cancha, la energía elástica potencial no se absorbe ni se pierde; actúa como un resorte impulsado, proyectando instantáneamente al jugador hacia la pelota. Si utilizas una cadencia estricta de la vieja escuela de "Bote-Golpe", pierdes por completo esta ventana en el aire de pre-activación muscular.'
-                  : "By reading the ball mid-air and pre-activating the muscles, the athlete regulates leg stiffness on descent. When that first asymmetrical foot strikes the court, the potential elastic energy isn't absorbed or lost; it acts like a jolted spring, instantly rocketing the player toward the ball. If you use a strict, old-school \"Bounce-Hit\" cadence, you completely miss this mid-air window of muscle pre-activation."}
+                  ? 'Al leer la pelota en el aire y tensar las piernas antes de caer, la energía elástica no se pierde al aterrizar: funciona como un resorte que te empuja de inmediato hacia la bola. Si usas un "Bote-Golpe" rígido de la vieja escuela, pierdes justo esa ventana en el aire.'
+                  : 'By reading the ball mid-air and bracing the legs on the way down, that stored energy isn’t wasted when you land. It works like a spring and pushes you toward the ball faster. A strict, old-school "Bounce-Hit" rhythm makes you miss that window.'}
               </p>
 
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
-                {isEs ? 'Integrando el Ritmo Clásico con la Explosividad Moderna' : 'Integrating Old-School Rhythm with New-School Explosiveness'}
+                {isEs ? 'Cómo Actualizar el Ejercicio' : 'How to Update the Drill'}
               </h2>
               <p>
                 {isEs
-                  ? '¿Significa esto que el ejercicio "Bote-Golpe" está obsoleto? No del todo.'
-                  : 'Does this mean the "Bounce-Hit" drill is obsolete? Not entirely.'}
+                  ? '¿Significa esto que el "Bote-Golpe" ya no sirve? Para nada.'
+                  : 'Does this mean "Bounce-Hit" is useless? Not at all.'}
               </p>
               <p>
                 {isEs
-                  ? 'El ejercicio sigue siendo una herramienta excepcional para jugadores principiantes e intermedios que luchan con el seguimiento visual básico, la ansiedad en la cancha o los pies estáticos. Construye las vías neuronales fundamentales necesarias para conectar los ojos con el tiempo de golpeo.'
-                  : 'The drill remains an exceptional tool for beginners and intermediate players who struggle with basic tracking, anxiety on court, or lazy feet. It builds the foundational neural pathways required to connect your eyes to your timing.'}
+                  ? 'Sigue siendo muy útil para principiantes e intermedios a los que les cuesta seguir la pelota, se ponen nerviosos o se quedan quietos. Ayuda a conectar la vista con el momento del impacto.'
+                  : 'It is still a great drill for beginners and intermediate players who struggle with tracking the ball, nerves, or flat feet. It builds the basic link between your eyes and your timing.'}
               </p>
               <p>
                 {isEs
-                  ? 'Sin embargo, para sobrevivir al juego moderno, el ejercicio necesita una actualización conceptual. Los entrenadores y jugadores deben dejar de ver el primer "Golpe" al otro lado de la red como un punto de aterrizaje estático y equilibrado. En su lugar, ese momento debe tratarse como el punto máximo de tu lectura en el aire: la fracción de segundo exacta en que tus caderas rotan para dominar el caos antes de que tus pies toquen el suelo.'
-                  : 'However, to survive the modern game, the drill needs a conceptual upgrade. Coaches and players must stop viewing the first "Hit" across the net as a static, balanced landing point. Instead, that moment should be treated as the peak of your airborne read—the exact split-second your hips rotate to conquer chaos before your feet ever touch the ground.'}
+                  ? 'Pero para el tenis actual, solo necesita un pequeño cambio de enfoque. En lugar de ver el "Golpe" del rival como el momento para caer quieto y parejo, úsalo como el punto en el que ya estás en el aire leyendo la bola y girando la cadera antes de pisar la cancha.'
+                  : 'For today’s game, though, it needs a small update. Stop treating the opponent’s "Hit" as a cue to land flat and balanced. Treat it as the moment you are already in the air, reading the shot and turning your hips before your feet touch the ground.'}
               </p>
 
               <div className="bg-[#0071e3]/6 p-6 rounded-2xl text-center font-semibold text-base sm:text-lg mt-10 border border-[#0071e3]/15 text-[#1d1d1f]">
                 {isEs
-                  ? 'El primer "Golpe" es una señal para aterrizar y también es tu ventana para rotar, cargar y conquistar el caos antes de pisar la cancha.'
-                  : 'The first "Hit" is a cue to land and it is also your window to rotate, load, and conquer chaos before hitting the court.'}
+                  ? 'El "Golpe" del rival no es solo una señal para aterrizar: es tu momento para leer, girar y cargar las piernas antes de pisar la cancha.'
+                  : 'The opponent’s "Hit" isn’t just a cue to land—it’s your window to read, turn, and load your legs before your feet hit the court.'}
               </div>
             </>
           )}
@@ -252,165 +252,165 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
             <>
               <p>
                 {isEs
-                  ? 'Camina por casi cualquier instalación de tenis en el mundo y encontrarás pelotas de baja compresión —Rojas, Naranjas y de Punto Verde— cuidadosamente apiladas en los cestos de los programas juveniles. Debido a esto, se ha cristalizado un desafortunado estigma psicológico: los jugadores adultos a menudo miran una pelota modificada y piensan: "Esos son juguetes para niños pequeños... Necesito entrenar con pelotas amarillas estándar reales".'
-                  : 'Walk onto almost any tennis facility worldwide, and you will find low-compression tennis balls—Red, Orange, and Green Dot—neatly stacked in youth program bins. Because of this, an unfortunate psychological stigma has crystallized: adult players often look at a modified ball and think, "Those are toys for toddlers... I need to be training with real, standard yellow balls."'}
+                  ? 'Entra a casi cualquier club de tenis y verás pelotas de baja compresión —rojas, naranjas y de punto verde— guardadas en las canastas de los programas infantiles. Por eso existe un prejuicio muy común: muchos adultos ven una de estas pelotas y piensan "eso es para niños, yo necesito entrenar con pelotas amarillas de verdad".'
+                  : 'Walk onto almost any tennis club and you will see low-compression balls—Red, Orange, and Green Dot—sitting in the kids’ bins. Because of that, a common myth stuck: adult players look at a slower ball and think, "Those are for kids. I need to practice with real yellow balls."'}
               </p>
               <p>
                 {isEs
-                  ? 'Este es uno de los conceptos erróneos más dañinos en el desarrollo del tenis moderno. Las pelotas de tenis de menor compresión no son una métrica de edad; son instrumentos de escalado biomecánico altamente especializados.'
-                  : 'This is one of the single most damaging misconceptions in modern tennis development. Lower-compression tennis balls are not an age metric; they are highly specialized biomechanical scaling instruments.'}
+                  ? 'Ese es uno de los mayores errores en la enseñanza del tenis. Las pelotas más lentas no tienen nada que ver con la edad: son una herramienta para aprender mejor a cualquier nivel.'
+                  : 'That is one of the biggest myths in tennis coaching. Slower balls aren’t about age—they are a tool to make the game easier to learn at any level.'}
               </p>
               <p>
                 {isEs
-                  ? 'Ya sea que un atleta tenga 12, 35 o 60 años, si está luchando por dominar la mecánica desde el fondo o por optimizar la conciencia espacial táctica, reducir la compresión de la pelota puede transformar fundamentalmente su ritmo de mejora. Analicemos la ciencia del deporte detrás de por qué las pelotas más lentas construyen mejores jugadores.'
-                  : "Whether an athlete is 12, 35, or 60 years old, if they are fighting to master baseline mechanics or optimize tactical spatial awareness, dropping the ball compression can fundamentally transform their rate of improvement. Let's dissect the sports science behind why slower balls build superior players."}
+                  ? 'Tengas 12, 35 o 60 años, si estás trabajando en tus golpes de fondo o en tu toma de decisiones, bajar la velocidad de la pelota puede acelerar mucho tu progreso. Veamos por qué funcionan tan bien.'
+                  : 'Whether you are 12, 35, or 60, if you are working on your groundstrokes or court awareness, using a slower ball can speed up your progress a lot. Here is why they work so well.'}
               </p>
 
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
                 {isEs
-                  ? '1. Superando la Penalización Biomecánica de las Pelotas Amarillas'
-                  : '1. Overcoming the Biomechanical Penalty of Yellow Balls'}
+                  ? '1. Evitar los Malos Hábitos de la Pelota Amarilla'
+                  : '1. Avoiding the Bad Habits of Yellow Balls'}
               </h2>
               <p>
                 {isEs
-                  ? 'Cuando un jugador adulto principiante o intermedio se ve obligado a entrenar exclusivamente con pelotas amarillas estándar, sufre una enorme penalización biomecánica. Las pelotas de tenis estándar viajan a velocidades rápidas y rebotan alto fuera de la zona de golpeo natural de un principiante. Esto obliga al sistema nervioso central a entrar en un estado continuo de supervivencia, provocando errores mecánicos críticos:'
-                  : "When an introductory or intermediate adult player is forced to train exclusively with standard yellow balls, they are hit with a massive biomechanical penalty. Standard tennis balls travel at rapid velocities and bounce high out of a beginner's natural strike zone. This forces the central nervous system into a continuous state of survival, causing critical mechanical errors:"}
+                  ? 'Cuando un adulto principiante o intermedio entrena solo con pelotas amarillas, suele verse superado por la velocidad. La pelota viaja rápido y pica demasiado alto para su zona cómoda de golpeo. En vez de construir buena técnica, entra en modo de defensa y aparecen tres problemas clásicos:'
+                  : 'When a beginner or intermediate adult trains only with standard yellow balls, the ball moves too fast and bounces too high for their comfort zone. Instead of building clean strokes, they just try to get the ball back, which leads to three common habits:'}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
-                  <strong>{isEs ? 'Trayectorias de Swing Abreviadas:' : 'Abbreviated Swing Paths:'}</strong>{' '}
+                  <strong>{isEs ? 'Swings Cortos:' : 'Short Swings:'}</strong>{' '}
                   {isEs
-                    ? 'Los jugadores acortan su terminación y frenan sus movimientos por miedo a tirar la pelota larga.'
-                    : 'Players shorten their follow-through and jerk their motions out of fear of hitting long.'}
+                    ? 'Frenan la terminación por miedo a mandar la pelota larga.'
+                    : 'Players cut off their follow-through because they are afraid of hitting the ball out.'}
                 </li>
                 <li>
-                  <strong>{isEs ? 'Puntos de Contacto Tardíos:' : 'Late Contact Points:'}</strong>{' '}
+                  <strong>{isEs ? 'Impactos Tardíos:' : 'Late Contact:'}</strong>{' '}
                   {isEs
-                    ? 'La pelota impacta la raqueta detrás de las caderas, rompiendo por completo la cadena cinética.'
-                    : 'The ball catches the racket behind the hips, completely breaking the kinetic chain.'}
+                    ? 'Golpean detrás del cuerpo, perdiendo control y potencia.'
+                    : 'The ball gets past their hips before they swing, breaking down their control and power.'}
                 </li>
                 <li>
-                  <strong>{isEs ? 'Juego de Pies Estático:' : 'Static Footwork:'}</strong>{' '}
+                  <strong>{isEs ? 'Pies Quietos:' : 'Stiff Footwork:'}</strong>{' '}
                   {isEs
-                    ? 'El pánico ante la velocidad entrante hace que los pies se congelen, obligando a los jugadores a estirarse fuera de equilibrio.'
-                    : 'The sheer panic of incoming velocity causes the feet to freeze, causing players to reach off-balance.'}
+                    ? 'La velocidad los apura, los pies se traban y terminan estirándose fuera de equilibrio.'
+                    : 'The speed rushes them, their feet freeze, and they end up reaching off-balance.'}
                 </li>
               </ul>
               <p>
                 {isEs
-                  ? 'Al reducir la velocidad y regular la altura del bote, las pelotas de menor compresión otorgan a los jugadores la ventana de tiempo crítica necesaria para prepararse limpiamente, establecer una base sólida en el tren inferior y ejecutar un swing cinético completo y relajado.'
-                  : 'By slowing down the velocity and regulating the bounce height, lower-compression balls grant players the critical time window needed to set up cleanly, establish a loaded lower-body foundation, and execute a relaxed, full kinetic swing.'}
+                  ? 'Al bajar la velocidad y controlar el bote, las pelotas más lentas te dan el tiempo necesario para acomodarte, apoyar bien las piernas y hacer un swing completo y relajado.'
+                  : 'By slowing the ball down and keeping the bounce lower, low-compression balls give you time to set your feet, stay balanced, and take a full, relaxed swing.'}
               </p>
 
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
                 {isEs
-                  ? '2. Ampliando el Ancho de Banda Cognitivo para la Lectura Táctica'
-                  : '2. Expanding Cognitive Bandwidth for Tactical Literacy'}
+                  ? '2. Más Espacio Mental para Pensar en Táctica'
+                  : '2. More Room to Think About Tactics'}
               </h2>
               <p>
                 {isEs
-                  ? 'El tenis no es un deporte de golpeo; es un deporte de toma de decisiones espaciales a alta velocidad. Sin embargo, la verdadera ejecución táctica requiere ancho de banda cognitivo. Si el 100% del enfoque mental de un jugador se agota simplemente intentando coordinar el contacto ojo-mano con una pelota amarilla de alta velocidad, sufre de ceguera táctica.'
-                  : "Tennis is not a hitting sport; it is a rapid-fire spatial decision-making sport. However, true tactical execution requires cognitive bandwidth. If 100% of a player's mental focus is drained simply trying to coordinate hand-eye contact with a high-velocity yellow ball, they suffer from tactical blindness."}
+                  ? 'El tenis no es solo pegarle a la pelota; es tomar decisiones rápidas en la cancha. Pero para pensar en táctica necesitas margen mental. Si toda tu atención se va en intentar hacer contacto con una bola demasiado rápida, no puedes leer el punto.'
+                  : 'Tennis is not just about hitting the ball—it is about making smart decisions on court. If all your focus is spent just trying to make contact with a fast yellow ball, there is no mental room left for tactics.'}
               </p>
               <p>
                 {isEs
-                  ? 'Las pelotas de menor compresión desaceleran el juego, alejando el enfoque cognitivo de la supervivencia básica y abriendo espacio mental para la geometría avanzada de la cancha:'
-                  : 'Lower-compression balls decelerate the game, shifting the cognitive focus away from basic survival and opening up mental space for advanced court geometry:'}
+                  ? 'Las pelotas más lentas bajan el ritmo del juego y te permiten empezar a ver la cancha con claridad:'
+                  : 'Slower balls calm the pace of the rally so you can actually start playing smart tennis:'}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
                   {isEs
-                    ? 'Reconocer proactivamente la posición en cancha del oponente antes de seleccionar el destino del golpe.'
-                    : 'Proactively recognizing the opponent’s court position before selecting a shot destination.'}
+                    ? 'Mirar dónde está parado el rival antes de elegir hacia dónde tirar.'
+                    : 'Noticing where your opponent is standing before you pick a target.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Elegir deliberadamente cuándo jugar una pelota cruzada defensiva de alto margen frente a un tiro agresivo paralelo.'
-                    : 'Deliberately choosing when to play a high-margin defensive crosscourt ball versus an aggressive line shot.'}
+                    ? 'Decidir cuándo jugar una bola cruzada segura y cuándo atacar paralelo.'
+                    : 'Choosing when to hit a safe crosscourt ball versus going down the line.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Desarrollar orientación espacial para reconocer pelotas cortas temprano y avanzar hacia la red.'
-                    : 'Developing spatial orientation to recognize short balls early and move toward the net.'}
-                </li>
-              </ul>
-
-              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
-                {isEs
-                  ? '3. La Matemática de la Maestría: Densidad de Volumen de Contacto'
-                  : '3. The Math of Mastery: Density of Touch Volume'}
-              </h2>
-              <p>
-                {isEs
-                  ? 'La automaticidad neuromuscular está impulsada enteramente por la repetición limpia y de alto volumen. Con pelotas amarillas estándar, los peloteos de adultos principiantes rara vez duran más de 1 o 2 tiros caóticos antes de que ocurra un error. Esto resulta en sesiones de práctica fragmentadas y frustrantes con muy pocas horas de contacto significativo.'
-                  : 'Neuromuscular automaticity is driven entirely by high-volume, clean repetition. With standard yellow balls, introductory adult rallies rarely last beyond 1 or 2 chaotic shots before an error occurs. This results in highly fractured, frustrating practice sessions with very few meaningful contact hours.'}
-              </p>
-              <p>
-                {isEs
-                  ? 'Cambiar a una pelota escalada transforma por completo la matemática del desarrollo. La menor compresión permite que los peloteos se extiendan consistentemente más allá de 6, 8 o 10 tiros. Los beneficios inmediatos incluyen:'
-                  : 'Switching to a scaled ball completely flips the developmental math. Lower compression allows rallies to consistently extend past 6, 8, or 10 shots. The immediate developmental dividends include:'}
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>
-                  {isEs
-                    ? 'Mayor densidad de contacto por hora de entrenamiento, acelerando la memoria muscular.'
-                    : 'Significantly higher contact density per training hour, accelerating muscle memory.'}
-                </li>
-                <li>
-                  {isEs
-                    ? 'Mejor acondicionamiento anaeróbico a través de movimientos dinámicos y sostenidos en el peloteo.'
-                    : 'Improved anaerobic conditioning through sustained, dynamic rally movement.'}
-                </li>
-                <li>
-                  {isEs
-                    ? 'Una reducción masiva de la ansiedad por el rendimiento, reemplazando la frustración con fluidez estructural.'
-                    : 'A massive reduction in performance anxiety, replacing frustration with structural flow.'}
+                    ? 'Reconocer temprano una pelota corta para subir a la red.'
+                    : 'Spotting short balls early and moving forward to the net.'}
                 </li>
               </ul>
 
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
                 {isEs
-                  ? '4. Utilidad de Alto Rendimiento: Por Qué los Jugadores de Élite Bajan la Compresión'
-                  : '4. High-Performance Utility: Why Elite Players Drop Compression'}
+                  ? '3. Más Golpes Limpios por Hora de Práctica'
+                  : '3. More Clean Reps Per Practice'}
               </h2>
               <p>
                 {isEs
-                  ? 'Ver las pelotas escaladas estrictamente como "equipo para principiantes" ignora cómo las utilizan los profesionales del circuito. Los mejores entrenadores introducen frecuentemente pelotas de baja compresión a jugadores avanzados y competitivos para eliminar variables de velocidad al afinar componentes delicados de su juego:'
-                  : 'To view scaled balls as strictly "beginner equipment" ignores how elite touring professionals utilize them. Top coaches frequently introduce low-compression balls to advanced and competitive players to strip away velocity variables when fine-tuning delicate components of their game:'}
+                  ? 'La técnica mejora a base de buenas repeticiones. Con pelotas amarillas, los peloteos de adultos principiantes suelen durar 1 o 2 golpes antes del error. Eso termina en prácticas cortadas y frustrantes donde casi no se juega.'
+                  : 'Clean strokes come from hitting lots of good balls. With yellow balls, beginner adult rallies often end after one or two rushed shots. That makes practice choppy and frustrating.'}
+              </p>
+              <p>
+                {isEs
+                  ? 'Cambiar a una pelota más lenta cambia todo. De pronto los peloteos pasan fácilmente de 6, 8 o 10 golpes. Eso trae tres ventajas claras:'
+                  : 'Switching to a slower ball changes that right away. Rallies easily stretch to 6, 8, or 10 shots, which gives you three big benefits:'}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
                   {isEs
-                    ? 'Aislar ajustes técnicos complejos, como rediseñar el retraso estructural de la muñeca (wrist lag) o el patrón de preparación de la derecha.'
-                    : "Isolating complex technical adjustments, such as reworking a player's structural wrist lag or forehand takeback pattern."}
+                    ? 'Muchos más impactos de calidad por hora, lo que acelera la memoria muscular.'
+                    : 'Far more clean contacts per hour, building muscle memory much faster.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Patrones de alta intensidad enfocados en ángulos de recuperación defensiva de juego de pies, donde la consistencia de seguimiento es primordial.'
-                    : 'High-intensity patterns focused on defensive footwork recovery angles, where tracking consistency is paramount.'}
+                    ? 'Mejor trabajo físico al moverte en peloteos más largos y reales.'
+                    : 'Better cardio and footwork from playing longer, continuous rallies.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Desarrollar aceleración pura en la cabeza de la raqueta golpeando a máxima potencia sin preocuparse de que la pelota vuele más allá de la línea de fondo.'
-                    : 'Developing raw racket-head acceleration by swinging at maximum force without worrying about the ball sailing past the baseline.'}
+                    ? 'Menos frustración y mucho más disfrute al sentir ritmo real en cancha.'
+                    : 'Less frustration and more confidence once you feel real rhythm on court.'}
+                </li>
+              </ul>
+
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
+                {isEs
+                  ? '4. Por Qué Incluso los Profesionales las Usan'
+                  : '4. Why Even Pro Players Use Them'}
+              </h2>
+              <p>
+                {isEs
+                  ? 'Pensar que estas pelotas son solo para principiantes ignora cómo entrenan los jugadores avanzados. Muchos entrenadores usan pelotas de menor compresión con jugadores competitivos cuando quieren pulir detalles específicos sin preocuparse por la velocidad:'
+                  : 'Calling slower balls "beginner gear" ignores how pro coaches actually use them. Plenty of top coaches bring out lower-compression balls with advanced players when they want to fine-tune a detail without fighting extra speed:'}
+              </p>
+              <ul className="list-disc pl-6 space-y-2">
+                <li>
+                  {isEs
+                    ? 'Corregir cambios técnicos delicados, como la preparación de la derecha o la soltura de la muñeca.'
+                    : 'Working on small technique changes, like a new forehand takeback or a looser wrist.'}
+                </li>
+                <li>
+                  {isEs
+                    ? 'Drills intensos de juego de pies y recuperación defensiva donde importa sostener el peloteo.'
+                    : 'Tough footwork and defensive recovery drills where keeping the rally going matters most.'}
+                </li>
+                <li>
+                  {isEs
+                    ? 'Practicar aceleración de raqueta pegando fuerte sin miedo a que la bola se vaya larga.'
+                    : 'Building racket-head speed by swinging freely without worrying about sailing the ball long.'}
                 </li>
               </ul>
 
               <div className="bg-[#f5f5f7] p-7 rounded-2xl my-9 border-l-4 border-[#1d1d1f]">
                 <h3 className="text-lg font-semibold text-[#1d1d1f] mt-0 mb-2">
-                  {isEs ? 'La Regla del Escalado de Equipamiento' : 'The Equipment Scaling Rule'}
+                  {isEs ? 'La Regla de la Pelota Adecuada' : 'Match the Ball to Your Game'}
                 </h3>
                 <p className="m-0 text-base text-[#1d1d1f]">
                   {isEs
-                    ? 'En el golf, no empiezas con un driver en cada golpe; escalas tus palos. En el tenis, escalas tu pelota. La pelota es tu maestro principal. Si la pelota se mueve demasiado rápido para que tu mecánica se adapte, no estás entrenando: simplemente estás adivinando.'
-                    : "In golf, you don't start with a driver on every single shot; you scale your clubs. In tennis, you scale your ball. The ball is your primary teacher. If the ball is moving too fast for your mechanics to adapt, you aren't training—you are simply guessing."}
+                    ? 'En el golf no usas el driver para todos los tiros; eliges el palo según la situación. En el tenis pasa lo mismo con la pelota. Si la pelota viaja demasiado rápido para tu técnica actual, no estás entrenando: solo estás reaccionando como puedes.'
+                    : "In golf, you don't hit every shot with a driver—you pick the right club. Tennis is the same with the ball. If the ball is moving too fast for your technique to keep up, you aren't really practicing—you're just guessing."}
                 </p>
               </div>
 
               <div className="bg-[#0071e3]/6 p-6 rounded-2xl text-center font-semibold text-base sm:text-lg mt-10 border border-[#0071e3]/15 text-[#1d1d1f]">
                 {isEs
-                  ? 'El objetivo es construir estrategas pensantes con una mecánica impecable, no golpeadores en pánico tratando de sobrevivir a la velocidad.'
-                  : 'The objective is to build thinking tacticians with flawless mechanics, not panicking hitters trying to survive the speed.'}
+                  ? 'La meta es formar jugadores con buena técnica que puedan pensar el punto, no jugadores apurados tratando de sobrevivir a la velocidad.'
+                  : 'The goal is to build players with clean strokes who can think through a point—not rushed hitters just trying to keep up with the speed.'}
               </div>
             </>
           )}
@@ -420,174 +420,174 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
             <>
               <p>
                 {isEs
-                  ? 'Uno de los errores más persistentes en el desarrollo moderno de jugadores es apresurar a los atletas a través de la vía de compresión de pelotas basándose únicamente en la edad cronológica. Padres y jugadores a menudo ven la transición de pelotas Rojas a Naranjas, Punto Verde y finalmente Amarillas estándar como una carrera contra el calendario.'
-                  : 'One of the most persistent flaws in modern player development is rushing athletes through the ball-compression pathway based entirely on chronological age. Parents and players often view transitioning from Red to Orange, Green Dot, and finally Yellow standard balls as a race against the calendar.'}
+                  ? 'Uno de los errores más comunes en el desarrollo de jugadores es apurarlos para pasar de pelota roja a naranja, verde y amarilla solo por la edad. Muchos padres y jugadores ven ese camino como una carrera contra el calendario.'
+                  : 'One of the most common mistakes in player development is rushing players from Red to Orange, Green, and Yellow balls just because of their age. Parents and players often treat moving up like a race against the calendar.'}
               </p>
               <p>
                 {isEs
-                  ? 'Sin embargo, la ciencia del deporte de élite cuenta una historia muy diferente. Organismos rectores como la Federación Internacional de Tenis (ITF), la USTA y el Professional Tennis Registry (PTR) enfatizan que la progresión debe basarse estrictamente en el rendimiento. Pasar a un jugador a una pelota de mayor velocidad antes de que posea la mecánica técnica para manejarla estancará inmediatamente su desarrollo, cimentando malos hábitos que se vuelven increíblemente difíciles de corregir más adelante.'
-                  : 'However, elite sports science tells a vastly different story. Governing bodies like the International Tennis Federation (ITF), USTA, and the Professional Tennis Registry (PTR) emphasize that progression must be strictly performance-based. Moving a player to a higher-velocity ball before they possess the technical mechanics to handle it will immediately stagnate their development, cementing bad habits that become incredibly difficult to break later on.'}
+                  ? 'Pero organizaciones como la ITF, la USTA y el PTR coinciden en lo mismo: el cambio debe depender del nivel de juego, no del cumpleaños. Pasar a una pelota más rápida antes de tener el control necesario frena el progreso y crea malos hábitos difíciles de corregir después.'
+                  : 'Organizations like the ITF, USTA, and PTR all say the same thing: moving up should be based on skill, not age. Switching to a faster ball before a player can handle it slows down their progress and creates habits that are hard to fix later.'}
               </p>
               <p>
                 {isEs
-                  ? 'Para asegurar que un jugador esté verdaderamente equipado estructural y mentalmente para una pelota más rápida, los entrenadores deben buscar cuatro indicadores biomecánicos y tácticos definitivos:'
-                  : 'To ensure a player is truly structurally and mentally equipped for a faster ball, coaches must look for four definitive biomechanical and tactical indicators:'}
-              </p>
-
-              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
-                {isEs
-                  ? '1. Sostenibilidad Técnica en Peloteos Extendidos'
-                  : '1. Technical Sustainability in Extended Rallies'}
-              </h2>
-              <p>
-                {isEs
-                  ? 'La verdadera preparación se define por la consistencia de la mecánica de golpeo de un jugador bajo presión. Un atleta solo está listo para graduarse a una mayor compresión de pelota cuando puede ejecutar sin esfuerzo peloteos extendidos sin colapso técnico. Las métricas clave incluyen:'
-                  : "True readiness is defined by the consistency of a player's stroke mechanics under pressure. An athlete is only ready to graduate to a higher ball compression when they can effortlessly execute extended rallies without technical breakdown. Key metrics include:"}
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>
-                  {isEs
-                    ? 'Sostener consistentemente peloteos controlados de 5 a 10 pelotas profundas en la cancha.'
-                    : 'Consistently sustaining controlled 5–10 ball rallies deep into the court.'}
-                </li>
-                <li>
-                  {isEs
-                    ? 'Mantener una preparación, punto de impacto y extensión repetibles en cada tiro.'
-                    : 'Maintaining a repeatable backswing, strike point, and extension on every shot.'}
-                </li>
-                <li>
-                  {isEs
-                    ? 'Dictar la profundidad y altura de la pelota con topspin o slice intencional.'
-                    : 'Dictating the depth and height of the ball with intentional topspin or slice.'}
-                </li>
-              </ul>
-              <p>
-                {isEs
-                  ? 'Si los patrones de golpeo de un jugador comienzan a colapsar, fracturarse o acortarse después de solo tres o cuatro tiros, la velocidad base de la pelota ya es demasiado rápida para que su sistema nervioso actual la gestione.'
-                  : "If a player's stroke patterns begin to collapse, fracture, or shorten after just three or four shots, the baseline ball velocity is already too fast for their current nervous system to manage."}
+                  ? 'Para saber si un jugador está realmente listo para una pelota más rápida, vale la pena fijarse en cuatro señales claras:'
+                  : 'To tell if a player is truly ready for a faster ball, look for four clear signs:'}
               </p>
 
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
                 {isEs
-                  ? '2. Equilibrio Dinámico y Recuperación del Centro de Masa'
-                  : '2. Dynamic Balance and Center of Mass Recovery'}
+                  ? '1. Mantener Buena Técnica en Peloteos Largos'
+                  : '1. Clean Strokes in Longer Rallies'}
               </h2>
               <p>
                 {isEs
-                  ? 'Una pelota de tenis más rápida exige velocidades de procesamiento significativamente aceleradas y un juego de pies explosivo. Un jugador no está preparado para una pelota más rápida si constantemente golpea estirado, apoyado en el pie trasero o cayéndose hacia los lados. Los jugadores listos muestran signos claros de eficiencia cinética:'
-                  : 'A faster tennis ball demands significantly accelerated processing speeds and explosive footwork. A player is unequipped for a faster ball if they are constantly striking it on the stretch, off their back foot, or while falling over sideways. Ready players display clear signs of kinetic efficiency:'}
+                  ? 'Un jugador está listo para subir de pelota cuando su técnica se mantiene limpia incluso en peloteos exigentes. Algunas señales claras:'
+                  : 'A player is ready to move up when their strokes hold together during real rallies, not just hand-fed drills. Look for:'}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
                   {isEs
-                    ? 'Correr hacia el bote temprano para establecer una base estable y cargada antes de iniciar el swing.'
-                    : 'Sprinting to the bounce early to establish a stable, loaded foundation before initiating the swing.'}
+                    ? 'Sostener peloteos controlados de 5 a 10 bolas profundas con regularidad.'
+                    : 'Consistently keeping 5 to 10 controlled shots going deep in the court.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Mantener una posición de cabeza estable y un centro de masa controlado durante toda la fase rotacional del impacto.'
-                    : 'Maintaining a stable head position and controlled center of mass through the entire rotational phase of the strike.'}
+                    ? 'Repetir la misma preparación, punto de contacto y terminación en cada golpe.'
+                    : 'Using a repeatable backswing, contact point, and follow-through on most shots.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Ejecutar pasos de recuperación inmediatos y eficientes (como un split-step o paso cruzado) para reiniciarse ante el siguiente tiro.'
-                    : 'Executing immediate, efficient recovery steps (such as a split step or crossover) to reset for the incoming shot.'}
+                    ? 'Controlar la altura y profundidad de la pelota usando topspin o slice a propósito.'
+                    : 'Controlling depth and height on purpose with topspin or slice.'}
                 </li>
               </ul>
               <p>
                 {isEs
-                  ? 'Cuando un atleta luce perpetuamente apresurado, se lanza sin control o golpea con alta tensión muscular, significa que su sistema de seguimiento no puede mantener el ritmo de la velocidad actual de la pelota.'
-                  : 'When an athlete looks perpetually rushed, lunges wildly, or hits with high muscle tension, it means their tracking system cannot keep pace with the current ball velocity.'}
+                  ? 'Si sus golpes empiezan a desarmarse o acortarse después de tres o cuatro pelotas, la velocidad actual todavía es suficiente reto.'
+                  : 'If their swing starts to break down or get rushed after three or four shots, the current ball is already fast enough for now.'}
               </p>
 
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
                 {isEs
-                  ? '3. Cambio Cognitivo de Reacción a Estrategia Intencional'
-                  : '3. Cognitive Shift from Reactionary to Intentional Strategy'}
+                  ? '2. Buen Equilibrio y Recuperación'
+                  : '2. Good Balance and Footwork Recovery'}
               </h2>
               <p>
                 {isEs
-                  ? 'Cuando una pelota se mueve demasiado rápido para el nivel de habilidad de un jugador, el 100% de su ancho de banda cognitivo se consume simplemente tratando de hacer contacto con las cuerdas. La táctica desaparece. La verdadera preparación se manifiesta cuando el golpeo se vuelve automático, liberando espacio mental para la resolución de problemas en tiempo real:'
-                  : "When a ball moves too fast for a player's skill level, 100% of their cognitive bandwidth is consumed merely trying to make contact with the strings. Tactics vanish. True readiness manifests when striking becomes automatic, freeing up mental space for real-time problem solving:"}
+                  ? 'Una pelota más rápida exige leer antes y moverse mejor. Si un jugador golpea casi siempre estirado, cayéndose hacia atrás o fuera de balance, todavía no conviene acelerar la pelota. Los jugadores listos muestran:'
+                  : 'A faster ball requires quicker reactions and better footwork. A player isn’t ready if they are constantly reaching, hitting off their back foot, or falling sideways. Ready players:'}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
                   {isEs
-                    ? 'Apuntar intencionalmente a espacios abiertos en la cancha en lugar de devolver al centro.'
-                    : 'Intentionally targeting open spaces on the court rather than hitting back to the center.'}
+                    ? 'Llegan temprano al bote y se plantan bien antes de hacer el swing.'
+                    : 'Get to the ball early and set a stable base before swinging.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Construir patrones básicos, como golpear pelotas cruzadas consecutivas para abrir la cancha.'
-                    : 'Constructing basic patterns, such as hitting consecutive crosscourt balls to build an opening.'}
+                    ? 'Mantienen la cabeza quieta y el centro de masa estable al golpear.'
+                    : 'Keep their head still and center of mass balanced through contact.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Leer proactivamente la pelota corta para hacer la transición hacia adelante a la red.'
-                    : 'Proactively reading the short ball to transition forward to the net.'}
+                    ? 'Recuperan rápido hacia el centro con un split-step o paso cruzado para el siguiente golpe.'
+                    : 'Recover right away with a split step or crossover step for the next ball.'}
                 </li>
               </ul>
               <p>
                 {isEs
-                  ? 'Si la colocación de los tiros de un atleta parece completamente aleatoria o en pánico, aún se requieren pelotas de menor compresión para mantener manejable su carga cognitiva.'
-                  : "If an athlete's shot placement looks completely random or panicked, lower-compression balls are still required to keep their cognitive load manageable."}
+                  ? 'Si el jugador se ve siempre apurado o muy tenso, es señal de que todavía necesita más tiempo en su etapa actual.'
+                  : 'If a player always looks rushed or tight, they still need more time with the slower ball.'}
               </p>
 
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
                 {isEs
-                  ? '4. Fluidez Cinestésica y Ausencia de Respuestas de Estrés'
-                  : '4. Kinesthetic Fluency and Absence of Stress Responses'}
+                  ? '3. Jugar con Intención, No Solo Devolver'
+                  : '3. Playing with Intention, Not Just Reacting'}
               </h2>
               <p>
                 {isEs
-                  ? 'La eficiencia biomecánica se ve suave, relajada y rítmica. Al observar jugar a un atleta, su postura física y fluidez de movimiento te dicen todo lo que necesitas saber sobre su zona de confort:'
-                  : 'Biomechanical efficiency looks smooth, relaxed, and rhythmic. When observing an athlete play, their physical posture and movement fluidness tell you everything you need to know about their comfort zone:'}
+                  ? 'Cuando la pelota va demasiado rápido, toda la atención se va en lograr pegarle y la táctica desaparece. Cuando el golpe ya sale natural, el jugador empieza a resolver el punto:'
+                  : 'When the ball moves too fast, all a player can do is try to make contact—tactics disappear. Once their strokes feel comfortable, they start making real decisions:'}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
                   {isEs
-                    ? 'Hacer el swing con una muñeca suelta y relajada y una aceleración fluida de la cadena cinética.'
-                    : 'Swinging with a loose, relaxed wrist and fluid kinetic chain acceleration.'}
+                    ? 'Apuntar a espacios abiertos en vez de devolver todo al centro.'
+                    : 'Aiming for open court instead of hitting everything back down the middle.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Mostrar un lenguaje corporal tranquilo y analítico entre puntos en lugar de frustración frenética.'
-                    : 'Exhibiting calm, analytical body language between points rather than frantic frustration.'}
+                    ? 'Armar jugadas simples, como pegar dos o tres pelotas cruzadas seguidas para abrir ángulo.'
+                    : 'Building simple patterns, like hitting crosscourt to open up the other side.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Demostrar confianza en su seguimiento espacial, sabiendo exactamente dónde picará la pelota.'
-                    : 'Displaying confidence in their spatial tracking, knowing exactly where the ball will bounce.'}
+                    ? 'Leer temprano la pelota corta para atacar y subir a la red.'
+                    : 'Recognizing short balls early and moving forward to finish at the net.'}
                 </li>
               </ul>
               <p>
                 {isEs
-                  ? 'La tensión muscular excesiva, apretar demasiado la empuñadura o los fallos de alta varianza son indicadores fisiológicos de que la velocidad entrante de la pelota está induciendo una respuesta de estrés subconsciente.'
-                  : "Excessive muscle tightness, over-gripping the racket, or high-variance misses are physiological indicators that the ball's incoming speed is inducing a subconscious stress response."}
+                  ? 'Si sus tiros parecen al azar o en apuro, seguir con una pelota de menor compresión le ayudará mucho más.'
+                  : 'If their shot choices still look rushed or random, staying with a slower ball will help them learn faster.'}
+              </p>
+
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
+                {isEs
+                  ? '4. Soltura y Confianza en Cancha'
+                  : '4. Relaxed Movement and Composure'}
+              </h2>
+              <p>
+                {isEs
+                  ? 'Cuando un jugador está cómodo con la velocidad de la pelota, se nota enseguida en su postura y su ritmo:'
+                  : 'When a player is comfortable with the pace of the ball, you can see it right away in how they move:'}
+              </p>
+              <ul className="list-disc pl-6 space-y-2">
+                <li>
+                  {isEs
+                    ? 'Hace el swing con la muñeca suelta y un movimiento fluido.'
+                    : 'Swings with a loose wrist and smooth acceleration.'}
+                </li>
+                <li>
+                  {isEs
+                    ? 'Mantiene la calma entre puntos en lugar de frustrarse por cada fallo.'
+                    : 'Stays calm between points instead of getting frustrated on every miss.'}
+                </li>
+                <li>
+                  {isEs
+                    ? 'Lee bien el bote y sabe dónde va a picar la pelota antes de llegar.'
+                    : 'Reads the bounce cleanly and knows where the ball is going to land.'}
+                </li>
+              </ul>
+              <p>
+                {isEs
+                  ? 'Apretar demasiado la raqueta, tensar los hombros o fallar muy seguido por mucho margen suele indicar que la pelota está yendo demasiado rápido.'
+                  : 'Squeezing the grip too hard, tight shoulders, or wild misses usually mean the ball is still coming in too fast.'}
               </p>
 
               <div className="bg-[#f5f5f7] p-7 rounded-2xl my-9 border-l-4 border-[#1d1d1f]">
                 <h3 className="text-lg font-semibold text-[#1d1d1f] mt-0 mb-2">
-                  {isEs ? 'El Marco Estándar de Oro' : 'The Gold Standard Framework'}
+                  {isEs ? 'Una Regla Sencilla' : 'A Simple Rule of Thumb'}
                 </h3>
                 <ol className="list-decimal pl-6 space-y-2 text-base text-[#1d1d1f]">
                   <li>
                     {isEs
-                      ? 'Si el jugador dicta y controla la trayectoria de la pelota, avanza la compresión.'
-                      : "If the player dictates and controls the ball's path, advance the compression."}
+                      ? 'Si el jugador controla la pelota y decide hacia dónde va, está listo para subir de etapa.'
+                      : 'If the player controls the ball and directs the rally, move up.'}
                   </li>
                   <li>
                     {isEs
-                      ? 'Si la velocidad entrante de la pelota dicta y controla la mecánica del jugador, mantén la compresión actual.'
-                      : "If the incoming ball velocity dictates and controls the player's mechanics, retain the current compression."}
+                      ? 'Si la velocidad de la pelota controla al jugador y desarma su técnica, conviene quedarse en la etapa actual.'
+                      : 'If the speed of the ball controls the player and breaks down their swing, stay where you are.'}
                   </li>
                 </ol>
               </div>
 
               <div className="bg-[#0071e3]/6 p-6 rounded-2xl text-center font-semibold text-base sm:text-lg mt-10 border border-[#0071e3]/15 text-[#1d1d1f]">
                 {isEs
-                  ? 'El objetivo absoluto del desarrollo de jugadores no es avanzar más rápido, sino desarrollar una mecánica más limpia y mejorar con integridad estructural.'
-                  : 'The absolute goal of player development is not to move faster — it is to develop cleaner mechanics and improve with structural integrity.'}
+                  ? 'La meta no es cambiar de pelota lo antes posible, sino construir golpes limpios y avanzar con bases firmes.'
+                  : 'The goal isn’t to move up as fast as possible—it’s to build clean technique and progress with solid fundamentals.'}
               </div>
             </>
           )}
@@ -597,146 +597,146 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
             <>
               <p>
                 {isEs
-                  ? 'La repetición es uno de los elementos más importantes de la mejora, tanto en el deporte como en el ámbito académico. Es a través de la repetición de acciones que ocurre el verdadero progreso.'
-                  : 'Repetition is one of the most important elements of improvement, both in sports and in academics. It is through repeating actions that true progress happens.'}
+                  ? 'La repetición es una de las bases para mejorar, tanto en el deporte como en los estudios. Es a través de repetir bien las cosas que realmente se avanza.'
+                  : 'Repetition is one of the main ways people improve, both in sports and in school. Real progress comes from doing the right things over and over.'}
               </p>
               <p>
                 {isEs
-                  ? 'Muchas personas creen que el éxito depende enteramente del talento natural. Pero la verdad es que el crecimiento real está impulsado por la dedicación a la práctica constante y sostenida hasta que una habilidad se convierte en segunda naturaleza. Ya sea que estés dominando una fórmula matemática compleja o intentando perfeccionar un golpe de tenis, las claves fundamentales del crecimiento son idénticas.'
-                  : 'Many people believe that success comes entirely down to natural talent. But the truth is, real growth is driven by dedication to steady, consistent practice until a skill becomes second nature. Whether you are mastering a complex mathematical formula or trying to perfect a tennis swing, the foundational keys to growth are identical.'}
+                  ? 'Mucha gente cree que el éxito depende casi solo del talento natural. Pero la realidad es que mejorar requiere práctica constante hasta que una habilidad se vuelve natural. Ya sea aprender una fórmula de matemáticas o pulir un golpe de tenis, el proceso es el mismo.'
+                  : 'A lot of people think success comes down to natural talent. In reality, steady practice is what turns a new skill into second nature. Whether you are learning a math formula or working on a tennis swing, it works the same way.'}
               </p>
               <p>
                 {isEs
-                  ? 'Aquí hay cuatro razones fundamentales por las que la repetición es el motor definitivo de la maestría:'
-                  : 'Here are four core reasons why repetition is the ultimate driver of mastery:'}
+                  ? 'Estas son cuatro razones por las que la repetición marca tanta diferencia:'
+                  : 'Here are four reasons repetition matters so much:'}
               </p>
 
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
-                {isEs ? '1. Construye una "Memoria Muscular" Confiable' : '1. It Builds Reliable "Muscle Memory"'}
+                {isEs ? '1. Construye "Memoria Muscular"' : '1. It Builds Muscle Memory'}
               </h2>
               <p>
                 {isEs
-                  ? 'Cuando intentas por primera vez un nuevo movimiento o estudias un nuevo concepto, requiere un enfoque consciente intenso porque el cerebro está construyendo una vía completamente nueva. A través de la repetición enfocada, un proceso biológico llamado neuroplasticidad toma el control:'
-                  : 'When you first try a new movement or study a new concept, it requires intense conscious focus because the brain is building a brand-new pathway. Through focused repetition, a biological process called neuroplasticity takes over:'}
+                  ? 'Cuando pruebas un movimiento nuevo o estudias un tema por primera vez, tienes que concentrarte mucho porque tu cerebro está creando una conexión nueva. Con la repetición enfocada ocurre lo que se llama neuroplasticidad:'
+                  : 'When you first try a new movement or study a new topic, it takes a lot of focus because your brain is building a new connection. With focused repetition, a process called neuroplasticity kicks in:'}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
                   {isEs
-                    ? 'Las conexiones entre neuronas se vuelven físicamente más fuertes.'
-                    : 'Connections between neurons grow physically stronger.'}
+                    ? 'Las conexiones entre neuronas se hacen más fuertes.'
+                    : 'The connections between neurons grow stronger.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Las vías activas desarrollan una capa protectora llamada mielina, acelerando la transmisión de señales.'
-                    : 'Active pathways develop a protective layer called myelin, speeding up signal transmission.'}
+                    ? 'Esas rutas desarrollan una capa protectora llamada mielina, que hace que las señales viajen más rápido.'
+                    : 'Those pathways build a protective coating called myelin, helping signals travel faster.'}
                 </li>
               </ul>
               <p>
                 {isEs
-                  ? 'Esto recablea la habilidad tan profundamente que pasa de ser un esfuerzo forzado y consciente a una ejecución automática.'
-                  : 'This rewires the skill so deeply that it transitions from a forced, conscious effort into automatic execution.'}
+                  ? 'Con el tiempo, el movimiento deja de sentirse forzado y empieza a salir en automático.'
+                  : 'Over time, the skill stops feeling forced and starts happening naturally.'}
               </p>
 
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
-                {isEs ? '2. Libera Capacidad Mental para la Estrategia' : '2. It Frees Up Mental Capacity for Strategy'}
+                {isEs ? '2. Libera la Mente para Pensar en Estrategia' : '2. It Frees Your Mind for Strategy'}
               </h2>
               <p>
                 {isEs
-                  ? 'Cuando tu mecánica es automática, tu mente queda libre para pensar en el panorama general. Un jugador que ha conectado miles de golpes de fondo repetibles no tiene que pensar en el ángulo de su raqueta; en cambio, puede concentrarse en:'
-                  : "When your mechanics are automatic, your mind is free to think about the bigger picture. A player who has hit thousands of repeatable groundstrokes doesn't have to think about their racket angle; instead, they can focus on:"}
+                  ? 'Cuando tus golpes salen solos, puedes concentrarte en el partido. Un jugador que ha repetido miles de veces su derecha no está pensando en el ángulo de la raqueta; puede enfocarse en:'
+                  : "When your strokes feel automatic, you can focus on the match itself. A player who has hit thousands of groundstrokes doesn't have to think about their racket angle—they can focus on:"}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
                   {isEs
-                    ? 'Leer el posicionamiento del oponente al otro lado de la red.'
-                    : "Reading the opponent's positioning across the net."}
+                    ? 'Ver dónde está parado el rival al otro lado de la red.'
+                    : "Watching where their opponent is standing across the net."}
                 </li>
                 <li>
                   {isEs
-                    ? 'Formular estrategias de cancha y encontrar espacios abiertos.'
-                    : 'Formulating court strategy and finding open spaces.'}
+                    ? 'Buscar espacios abiertos y armar el punto.'
+                    : 'Finding open spaces and setting up the point.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Tomar decisiones tácticas rápidas y precisas bajo presión.'
-                    : 'Making fast, sharp tactical decisions under pressure.'}
+                    ? 'Tomar mejores decisiones cuando el marcador está apretado.'
+                    : 'Making smarter decisions when the score gets tight.'}
                 </li>
               </ul>
 
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
-                {isEs ? '3. El Verdadero Progreso Ocurre Fuera de la Clase' : '3. True Progress Happens Outside the Lesson'}
+                {isEs ? '3. El Verdadero Progreso Ocurre Fuera de la Clase' : '3. Real Progress Happens Outside the Lesson'}
               </h2>
               <p>
                 {isEs
-                  ? 'Si bien una hora de entrenamiento formal y enfocado con un entrenador tiene un valor increíble, la mejora real y duradera proviene de la consistencia independiente. El crecimiento requiere:'
-                  : 'While a single hour of formal, focused training with a coach has incredible value, real lasting improvement comes from independent consistency. Growth requires:'}
+                  ? 'Una hora de clase con un entrenador ayuda mucho, pero la mejora duradera viene de lo que haces por tu cuenta. Avanzar de verdad requiere:'
+                  : 'An hour with a coach is valuable, but lasting improvement comes from what you do on your own. Real growth takes:'}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
                   {isEs
-                    ? 'Llevar los ejercicios a casa y practicar por cuenta propia.'
-                    : 'Taking the drills home and practicing on your own time.'}
+                    ? 'Llevar los ejercicios fuera de la clase y practicarlos solo.'
+                    : 'Taking the drills from your lesson and practicing them on your own.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Comprometerse con repeticiones diarias y constantes fuera de las clases formales.'
-                    : 'Committing to steady, daily repetitions away from formal lessons.'}
+                    ? 'Dedicarle repeticiones constantes durante la semana.'
+                    : 'Putting in steady reps throughout the week.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Invertir las horas silenciosas donde los hábitos realmente se consolidan.'
-                    : 'Putting in the quiet hours where habits truly stick.'}
+                    ? 'Sumar horas tranquilas de práctica, que es donde los hábitos realmente se quedan.'
+                    : 'Spending quiet time practicing—that is where habits actually stick.'}
                 </li>
               </ul>
 
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
-                {isEs ? '4. Genera una Confianza Inquebrantable' : '4. It Breeds Unshakable Confidence'}
+                {isEs ? '4. Construye Confianza Real' : '4. It Builds Real Confidence'}
               </h2>
               <p>
                 {isEs
-                  ? 'La ansiedad en la cancha o durante un examen suele provenir de la incertidumbre. La repetición reemplaza la duda con familiaridad. Cuando una habilidad se ha repetido con éxito miles de veces:'
-                  : 'Anxiety on the court or during an exam usually comes from uncertainty. Repetition replaces doubt with familiarity. When a skill has been repeated successfully thousands of times:'}
+                  ? 'Los nervios en un partido o en un examen suelen venir de la duda. La repetición cambia la duda por familiaridad. Cuando ya hiciste algo bien miles de veces:'
+                  : 'Nerves in a match or an exam usually come from doubt. Repetition replaces doubt with familiarity. When you have done something well thousands of times:'}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
                   {isEs
-                    ? 'Confías en que tu cuerpo responderá bajo presión.'
-                    : 'You trust your body to perform under pressure.'}
+                    ? 'Confías en que tu cuerpo va a responder bajo presión.'
+                    : 'You trust your body to come through under pressure.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Te sientes completamente relajado y en control.'
-                    : 'You feel completely relaxed and in control.'}
+                    ? 'Te sientes más relajado y en control.'
+                    : 'You feel calmer and more in control.'}
                 </li>
                 <li>
                   {isEs
-                    ? 'Tu confianza crece porque la acción se ha convertido en segunda naturaleza.'
-                    : 'Your confidence grows because the action has become second nature.'}
+                    ? 'Tu confianza crece porque sabes que ya lo has hecho antes.'
+                    : 'Your confidence grows because you know you have done it before.'}
                 </li>
               </ul>
 
               <div className="bg-[#f5f5f7] p-7 rounded-2xl my-9 border-l-4 border-[#1d1d1f]">
                 <h3 className="text-lg font-semibold text-[#1d1d1f] mt-0 mb-2">
-                  {isEs ? 'La Regla de la Repetición de Calidad' : 'The Quality Repetition Rule'}
+                  {isEs ? 'La Regla de la Buena Repetición' : 'Quality Still Matters'}
                 </h3>
                 <ol className="list-decimal pl-6 space-y-2 text-base text-[#1d1d1f]">
                   <li>
                     {isEs
-                      ? 'La repetición sin atención puede grabar accidentalmente malos hábitos técnicos.'
-                      : 'Mindless repetition can accidentally engrain bad technical habits.'}
+                      ? 'Repetir sin prestar atención puede fijar malos hábitos.'
+                      : 'Repeating a bad habit without paying attention just locks in the mistake.'}
                   </li>
                   <li>
                     {isEs
-                      ? 'La práctica deliberada —combinando alta repetición con enfoque activo y retroalimentación— es el único camino hacia la verdadera maestría.'
-                      : 'Deliberate practice—combining high repetition with active focus and feedback—is the only path to true expertise.'}
+                      ? 'La práctica deliberada —repetir con enfoque y corregir detalles— es lo que realmente te hace mejorar.'
+                      : 'Deliberate practice—combining lots of reps with focus and feedback—is what actually builds skill.'}
                   </li>
                 </ol>
               </div>
 
               <div className="bg-[#0071e3]/6 p-6 rounded-2xl text-center font-semibold text-base sm:text-lg mt-10 border border-[#0071e3]/15 text-[#1d1d1f]">
                 {isEs
-                  ? 'No practicamos hasta que nos sale bien — practicamos hasta que no nos puede salir mal.'
-                  : 'We do not practice until we get it right — We practice until we cannot get it wrong.'}
+                  ? 'No practicamos hasta que nos sale bien; practicamos hasta que nos cuesta hacerlo mal.'
+                  : "Don't practice until you get it right—practice until you can't get it wrong."}
               </div>
             </>
           )}
@@ -746,68 +746,68 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
             <>
               <p>
                 {isEs
-                  ? 'Para el ojo no entrenado, observar torneos de tenis juvenil o de desarrollo parece un festival caótico y multicolor. En una cancha, los niños corren por un espacio abreviado con pelotas gigantes de espuma. En otra, utilizan una cancha de tamaño estándar pero intercambian pelotas con pequeñas marcas verdes.'
-                  : 'To the untrained eye, watching youth or developmental tennis tournaments looks like a chaotic, multi-colored festival. On one court, kids are scrambling across an abbreviated space with giant, squishy foam balls. On another, they are using a standard-sized court but trading balls bearing small green markings.'}
+                  ? 'Si nunca has visto un torneo juvenil de cerca, puede parecer un poco confuso. En una cancha los niños juegan en un espacio pequeño con pelotas grandes de espuma; en otra usan la cancha completa con pelotas que llevan un punto verde.'
+                  : 'If you have never watched a junior tournament up close, it can look a bit confusing. On one court, kids are playing on a short court with big foam balls. On the next court, they are on a full court using balls with a green dot.'}
               </p>
               <p>
                 {isEs
-                  ? 'Esta estratificación estructural suele llamarse el marco de progresión juvenil. Sin embargo, persiste un gran mito entre los padres competitivos: la creencia de que estas etapas son una cuenta regresiva de cumpleaños. Muchos creen que tan pronto como un niño alcanza cierta edad, debe avanzar a una pelota de mayor velocidad.'
-                  : 'This structural stratification is often called the youth progression framework. However, a major misconception persists within competitive parenting: the belief that these stages are a countdown of birthdays. Many believe that as soon as a child hits a specific age bracket, they must advance to a higher-speed ball.'}
+                  ? 'A este sistema se le conoce como progresión por colores. El error más común entre padres es pensar que estas etapas son una cuenta regresiva por edad: creer que apenas un niño cumple ciertos años, ya tiene que pasar a una pelota más rápida.'
+                  : 'This system is known as the youth progression pathway. A common mistake among parents is treating these stages like a birthday countdown—assuming that as soon as a kid hits a certain age, they have to move up to a faster ball.'}
               </p>
               <p>
                 {isEs ? (
                   <>
-                    Como analizamos previamente en nuestro artículo sobre{' '}
+                    Como comentamos en{' '}
                     <button
                       onClick={() => onSelectArticle('slower-tennis-balls')}
-                      className="text-[#0071e3] font-medium hover:underline cursor-pointer inline"
+                      className="text-[#0051FF] font-medium hover:underline cursor-pointer inline"
                     >
                       Por Qué las Pelotas de Tenis Más Lentas No Son Solo para Niños
                     </button>
-                    , el escalado de equipamiento es una cuestión de ejecución funcional de habilidades, no de fechas del calendario. Pasar a un atleta a un entorno más rápido antes de que sus sistemas de seguimiento y movimiento se hayan automatizado destruirá su fluidez táctica e integridad mecánica.
+                    , el tamaño de la cancha y la velocidad de la pelota deben depender del nivel del jugador, no del calendario. Apurar el cambio antes de que el jugador tenga control solo desarma su técnica y su confianza.
                   </>
                 ) : (
                   <>
-                    As previously analyzed in our breakdown on{' '}
+                    As we covered in{' '}
                     <button
                       onClick={() => onSelectArticle('slower-tennis-balls')}
-                      className="text-[#0071e3] font-medium hover:underline cursor-pointer inline"
+                      className="text-[#0051FF] font-medium hover:underline cursor-pointer inline"
                     >
                       Why Slower Tennis Balls Are Not Just for Kids
                     </button>
-                    , equipment scaling is a question of functional skill execution, not calendar dates. Moving an athlete up to a faster environment before their tracking and movement systems have fully automated will destroy their tactical fluency and mechanical integrity.
+                    , court size and ball speed should match a player’s skill, not their age. Moving a player up before they are ready breaks down both their strokes and their decision-making.
                   </>
                 )}
               </p>
               <p>
                 {isEs
-                  ? 'Para comprender cómo se ve realmente una competición de desarrollo correcta, debemos desglosar la biomecánica, la matemática espacial y la ejecución visual a través de las tres etapas principales codificadas por colores del deporte.'
-                  : 'To understand what correct developmental competition actually looks like, we must break down the biomechanics, spatial mathematics, and visual execution across the three primary color-coded stages of the sport.'}
+                  ? 'Así es como funcionan las tres etapas principales —Roja, Naranja y Verde— y qué desarrolla cada una:'
+                  : 'Here is how the three main color stages—Red, Orange, and Green—actually work and what each one teaches:'}
               </p>
 
               {/* Red Stage */}
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
                 {isEs
-                  ? '1. La Etapa Roja: Construyendo las Bases del Seguimiento Visual'
-                  : '1. The Red Stage: Building the Foundations of Tracking'}
+                  ? '1. Etapa Roja: Aprender a Seguir la Pelota'
+                  : '1. The Red Stage: Learning to Track the Ball'}
               </h2>
               <p>
                 {isEs
-                  ? 'El viaje comienza en la Cancha Roja. En este nivel introductorio, todo el entorno se reduce para adaptarse a estaturas más pequeñas y extremidades más cortas. El objetivo técnico es enseñar orientación espacial, recuperación fundamental del juego de pies y ángulos de contacto limpios sin forzar un instinto defensivo de supervivencia.'
-                  : 'The journey begins on the Red Court. At this introductory tier, the entire environment is downsized to accommodate smaller statures and shorter limb lengths. The technical goal is to teach spatial orientation, foundational footwork recovery, and clean contact angles without forcing a defensive survival instinct.'}
+                  ? 'Todo empieza en la cancha roja. Aquí todo está reducido para jugadores más pequeños o principiantes. La idea es aprender a leer el bote, moverse con control y hacer buen contacto sin sentirse superado por la velocidad.'
+                  : 'Everything starts on the Red Court. The space and equipment are scaled down for smaller players and beginners. The goal is to build ball tracking, basic footwork, and clean contact without feeling rushed.'}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
-                  <strong>{isEs ? 'Escala Espacial de la Cancha:' : 'Court Spatial Scale:'}</strong>{' '}
+                  <strong>{isEs ? 'Tamaño de la Cancha:' : 'Court Size:'}</strong>{' '}
                   {isEs
-                    ? 'Instalada a lo ancho de una cancha reglamentaria, mide exactamente 36 pies de largo por 18 pies de ancho. La red se baja a unos accesibles 33 pulgadas (2 pies, 9 pulgadas) en el centro.'
-                    : 'Set up across the width of a regulation court, measuring precisely 36 feet long by 18 feet wide. The net is lowered to an accessible 33 inches (2 feet, 9 inches) at the center.'}
+                    ? 'Se arma a lo ancho de una cancha normal y mide 36 pies de largo por 18 pies de ancho. La red se baja a 33 pulgadas (2 pies, 9 pulgadas) en el centro.'
+                    : 'Set up across the width of a regular court, measuring 36 feet long by 18 feet wide, with the net lowered to 33 inches (2 feet, 9 inches) in the middle.'}
                 </li>
                 <li>
-                  <strong>{isEs ? 'Dinámica y Física de la Pelota:' : 'Ball Dynamics & Physics:'}</strong>{' '}
+                  <strong>{isEs ? 'La Pelota:' : 'The Ball:'}</strong>{' '}
                   {isEs
-                    ? 'Las pelotas rojas son notablemente más grandes y están compuestas de fieltro de baja densidad o espuma. Viajan aproximadamente un 75% más lento que una pelota amarilla estándar y presentan una altura de rebote drásticamente restringida, manteniendo la pelota estrictamente dentro de la zona física de impacto del estudiante.'
-                    : "Red balls are noticeably oversized and composed of low-density felt or foam. They travel roughly 75% slower than a standard yellow ball and feature a dramatically restricted rebound height, keeping the ball strictly within the student's physical strike zone."}
+                    ? 'Las pelotas rojas son más grandes y están hechas de espuma o fieltro suave. Viajan alrededor de un 75% más lento que una amarilla y pican mucho más bajo, justo en la zona cómoda de golpeo.'
+                    : 'Red balls are larger and made of foam or low-compression felt. They travel about 75% slower than a yellow ball and bounce much lower, keeping the ball in a comfortable strike zone.'}
                 </li>
               </ul>
 
@@ -835,26 +835,26 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
               {/* Orange Stage */}
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
                 {isEs
-                  ? '2. La Etapa Naranja: Expandiendo los Límites Espaciales'
-                  : '2. The Orange Stage: Expanding Spatial Boundaries'}
+                  ? '2. Etapa Naranja: Más Cancha y Más Movimiento'
+                  : '2. The Orange Stage: More Space and Movement'}
               </h2>
               <p>
                 {isEs
-                  ? 'Una vez que un atleta puede dictar consistentemente la profundidad del peloteo y moverse dinámicamente sin perder su centro de masa, pasa a la Etapa Naranja. Este entorno sirve como puente, poniendo a prueba la resistencia de movimiento lateral del jugador y obligándolo a evaluar la geometría de la cancha.'
-                  : "Once an athlete can consistently dictate rally depth and move dynamically without losing their center of mass, they transition to the Orange Stage. This environment serves as a bridge, testing the player's lateral movement stamina and forcing them to start evaluating court geometry."}
+                  ? 'Cuando el jugador ya puede sostener peloteos profundos y moverse con equilibrio, pasa a la cancha naranja. Esta etapa sirve de puente: exige cubrir más terreno hacia los lados y empezar a usar ángulos.'
+                  : 'Once a player can hold steady rallies and move with balance, they move up to Orange. This stage is a bridge—it asks players to cover more side-to-side court and start using angles.'}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
-                  <strong>{isEs ? 'Escala Espacial de la Cancha:' : 'Court Spatial Scale:'}</strong>{' '}
+                  <strong>{isEs ? 'Tamaño de la Cancha:' : 'Court Size:'}</strong>{' '}
                   {isEs
-                    ? 'El espacio se expande significativamente a 60 pies de largo por 21 pies de ancho para individuales (extendiéndose a 27 pies para dobles). La red asciende a la altura reglamentaria de 36 pulgadas (3 pies) en la cinta central.'
-                    : 'The space expands significantly to 60 feet long by 21 feet wide for singles (extending to 27 feet for doubles play). The net ascends to the regulation height of 36 inches (3 feet) at the center strap.'}
+                    ? 'Crece a 60 pies de largo por 21 pies de ancho en individuales (27 pies en dobles). La red ya está a la altura reglamentaria de 3 pies en el centro.'
+                    : 'Expands to 60 feet long by 21 feet wide for singles (27 feet for doubles). The net is now at the standard 3-foot height in the center.'}
                 </li>
                 <li>
-                  <strong>{isEs ? 'Dinámica y Física de la Pelota:' : 'Ball Dynamics & Physics:'}</strong>{' '}
+                  <strong>{isEs ? 'La Pelota:' : 'The Ball:'}</strong>{' '}
                   {isEs
-                    ? 'La pelota naranja coincide con las dimensiones estructurales de una pelota amarilla, pero está comprimida para viajar un 50% más lento. Su bote es más rápido y largo que el de una pelota roja, exigiendo mayor anticipación y una pre-activación más rápida del juego de pies.'
-                    : 'The orange ball matches the structural dimensions of a yellow ball but is compressed to travel 50% slower. Its bounce is faster and longer than a red ball, demanding heightened anticipation and faster footwork pre-activation.'}
+                    ? 'Tiene el mismo tamaño que una pelota amarilla, pero viaja un 50% más lento. Su bote es más vivo que el de la roja, así que obliga a anticipar antes y mover los pies más rápido.'
+                    : 'Same size as a yellow ball, but 50% slower. It bounces faster and longer than a red ball, so players have to read the shot earlier and move quicker.'}
                 </li>
               </ul>
 
@@ -871,39 +871,39 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
               {/* Green Stage */}
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
                 {isEs
-                  ? '3. La Etapa Verde: Transición a la Cuadrícula Completa'
-                  : '3. The Green Stage: Transitioning to the Full Grid'}
+                  ? '3. Etapa Verde: Cancha Completa, Ritmo Controlado'
+                  : '3. The Green Stage: Full Court, Controlled Pace'}
               </h2>
               <p>
                 {isEs
-                  ? 'La etapa de Punto Verde es el último escalón antes del juego estándar con pelota amarilla. Este nivel se desarrolla en la cancha adulta completa, pero conserva una matriz de pelota ligeramente escalada para garantizar que el procesamiento estratégico permanezca intacto durante intercambios de alta velocidad.'
-                  : 'The Green Dot stage is the final stepping stone before standard yellow match play. This tier takes place on the complete adult court grid, but retains a slightly scaled ball matrix to ensure strategic processing remains intact during high-velocity exchanges.'}
+                  ? 'La pelota de punto verde es el último paso antes de la amarilla estándar. Ya se juega en la cancha completa de adultos, pero con una pelota un poco más lenta para que el jugador siga jugando con intención y buena técnica.'
+                  : 'Green Dot is the last step before standard yellow balls. Players are now on the full adult court, but the slightly slower ball lets them keep playing smart, aggressive tennis.'}
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
-                  <strong>{isEs ? 'Escala Espacial de la Cancha:' : 'Court Spatial Scale:'}</strong>{' '}
+                  <strong>{isEs ? 'Tamaño de la Cancha:' : 'Court Size:'}</strong>{' '}
                   {isEs
-                    ? 'Se juega en la cancha reglamentaria completa oficial: 78 pies de largo por 27 pies de ancho (individuales) o 36 pies de ancho (dobles), con una red estándar de 3 pies.'
-                    : 'Played on the official regulation full-sized court: 78 feet long by 27 feet wide (singles) or 36 feet wide (doubles), with a standard 3-foot net line.'}
+                    ? 'Cancha reglamentaria completa: 78 pies de largo por 27 pies de ancho en individuales (36 pies en dobles), con red estándar de 3 pies.'
+                    : 'Full regulation court: 78 feet long by 27 feet wide for singles (36 feet for doubles), with a standard 3-foot net.'}
                 </li>
                 <li>
-                  <strong>{isEs ? 'Dinámica y Física de la Pelota:' : 'Ball Dynamics & Physics:'}</strong>{' '}
+                  <strong>{isEs ? 'La Pelota:' : 'The Ball:'}</strong>{' '}
                   {isEs
-                    ? 'Las pelotas de punto verde son proyectiles de fieltro de tamaño estándar presurizados aproximadamente al 75% de la capacidad de una pelota amarilla, lo que hace que viajen un 25% más lento. La menor compresión evita que la pelota bote descontroladamente por encima de la línea de los hombros de un jugador en desarrollo, permitiéndole entrar a la cancha y tomar pelotas al subir (on the rise).'
-                    : "Green dot balls are standard-sized felt projectiles pressurized at roughly 75% of a yellow ball's capacity, causing them to travel 25% slower. The lower compression prevents the ball from bouncing wildly over a developing player's shoulder line, allowing them to step in and take balls on the rise."}
+                    ? 'Tiene el mismo tamaño que la amarilla pero cerca del 75% de su presión, por lo que viaja un 25% más lento. Eso evita que la pelota pique demasiado alto sobre los hombros y permite entrar a golpear al subir.'
+                    : 'Standard size with about 75% of the pressure of a yellow ball, making it roughly 25% slower. That keeps the bounce out of shoulder height so developing players can step in and take the ball on the rise.'}
                 </li>
               </ul>
 
               {/* DIAGRAM 1: PLAY GRID BOUNDARIES (Exact Original 3-Column Chart) */}
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
                 {isEs
-                  ? 'Visualizando los Límites de la Cuadrícula de Juego y el Escalado'
-                  : 'Visualizing Play Grid Boundaries and Scaling'}
+                  ? 'Comparación de Tamaños de Cancha'
+                  : 'Comparing Court Sizes'}
               </h2>
               <p>
                 {isEs
-                  ? 'Para comprender con precisión cuánto territorio espacial debe proteger un atleta en cada etapa, analiza la siguiente comparación espacial inspirada en el marco oficial de la ITF:'
-                  : 'To accurately understand how much spatial territory an athlete is responsible for protecting across distinct segments, analyze the complete multi-stage spatial comparison below inspired by the official ITF blueprint framework:'}
+                  ? 'Para ver cuánta cancha cubre un jugador en cada etapa, aquí tienes la comparación basada en las medidas oficiales de la ITF:'
+                  : 'To see how much court a player has to cover at each stage, here is a side-by-side comparison based on official ITF measurements:'}
               </p>
 
               <div className="bg-[#f5f5f7] border border-[#e5e5e7] rounded-[20px] p-5 sm:p-6 my-9">
@@ -1037,19 +1037,19 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
 
                 <div className="text-center text-xs sm:text-sm text-[#6e6e73] mt-4 font-medium leading-relaxed">
                   {isEs
-                    ? 'Figura 1.0: Gráfico de alineación estructural que mapea los límites de juego escalados sobre las dimensiones estándar. Nota que Punto Verde y Amarilla Estándar utilizan exactamente la misma huella de línea de fondo.'
-                    : 'Figure 1.0: Structural alignment chart mapping scaled playing boundaries over standard dimensions. Note that Green Dot and Standard Yellow utilize the exact same physical baseline footprint layout.'}
+                    ? 'Figura 1.0: Comparación de las tres etapas sobre una cancha reglamentaria. Punto Verde y Amarilla usan exactamente la misma cancha completa.'
+                    : 'Figure 1.0: How each stage fits on a standard court. Green Dot and Standard Yellow use the exact same full-court lines.'}
                 </div>
               </div>
 
               {/* DIAGRAM 2: BALL BOUNCE CHART (Exact Original Rebound Arcs & Nodes) */}
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] pt-4">
-                {isEs ? 'Visualizando la Mecánica de Rebote de la Pelota' : 'Visualizing Ball Rebound Mechanics'}
+                {isEs ? 'Cómo Cambia la Altura del Bote' : 'How Bounce Height Changes'}
               </h2>
               <p>
                 {isEs
-                  ? 'Ralentizar la pelota no se trata solo de la velocidad en el aire: cambia la altura del bote, permitiendo a los jugadores practicar una mecánica óptima de impacto en lugar de golpear por encima de la cabeza:'
-                  : "Slowing down the ball isn't just about speed through the air—it changes the height of the bounce, allowing players to practice optimal strike mechanics rather than reaching overhead:"}
+                  ? 'Una pelota más lenta no solo viaja más despacio: también pica más bajo, lo que permite golpear en la zona ideal en vez de alcanzar pelotas por encima del hombro:'
+                  : "A slower ball doesn't just travel slower—it also bounces lower, so players can hit in a comfortable strike zone instead of reaching over their shoulders:"}
               </p>
 
               <div className="my-8 bg-[#f5f5f7] border border-[#e5e5e7] rounded-[20px] p-5 sm:p-6">
@@ -1105,26 +1105,26 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
 
                 <div className="text-center text-xs sm:text-sm text-[#6e6e73] mt-4 font-medium leading-relaxed">
                   {isEs
-                    ? 'Figura 2.0: Métricas de rebote lineal que indican el mantenimiento estructural de la zona de impacto en relación con los parámetros de la pelota Amarilla estándar.'
-                    : 'Figure 2.0: Linear rebound metrics indicating structural strike-zone maintenance relative to standard Yellow ball baseline parameters.'}
+                    ? 'Figura 2.0: Altura aproximada de bote de cada pelota en comparación con la pelota amarilla estándar.'
+                    : 'Figure 2.0: Approximate bounce height of each ball compared to a standard yellow ball.'}
                 </div>
               </div>
 
               <div className="bg-[#f5f5f7] p-7 rounded-2xl my-9 border-l-4 border-[#1d1d1f]">
                 <h3 className="text-lg font-semibold text-[#1d1d1f] mt-0 mb-2">
-                  {isEs ? 'La Regla Universal del Desarrollo' : 'The Universal Development Rule'}
+                  {isEs ? 'La Regla Principal' : 'The Main Takeaway'}
                 </h3>
                 <p className="m-0 text-base text-[#1d1d1f]">
                   {isEs
-                    ? 'Si pasas a un atleta a una cancha más grande o a una pelota de mayor velocidad demasiado rápido, desencadenas un estado fisiológico de supervivencia. Su trayectoria de swing se acortará, su mecánica de seguimiento se fracturará y su capacidad de pensar tácticamente caerá a cero. El avance debe ganarse mediante fluidez cinestésica y control estructural, nunca por la edad cronológica.'
-                    : 'If you move an athlete to a larger court grid or a higher-velocity ball too quickly, you trigger a physiological survival state. Their swing path will shorten, their tracking mechanics will fracture, and their capacity to think tactically will drop to zero. Advancement must be earned through kinesthetic fluency and structural control, never by chronological age.'}
+                    ? 'Si pasas a un jugador demasiado pronto a una cancha más grande o a una pelota más rápida, empieza a jugar apurado: acorta el swing, pierde el ritmo y deja de pensar en táctica. Subir de etapa debe ganarse con control y comodidad, nunca solo por la edad.'
+                    : 'Move a player up to a bigger court or faster ball too soon and they start rushing—their swing gets shorter, their timing slips, and tactics go out the window. Moving up should be earned through control, not age.'}
                 </p>
               </div>
 
               <div className="bg-[#0071e3]/6 p-6 rounded-2xl text-center font-semibold text-base sm:text-lg mt-10 border border-[#0071e3]/15 text-[#1d1d1f]">
                 {isEs
-                  ? 'El objetivo absoluto del escalado es construir estrategas creativos en movimiento, no golpeadores estáticos en pánico por la velocidad entrante.'
-                  : 'The absolute goal of scaling is to build creative, moving tacticians—not stationary strikers panicked by incoming speed.'}
+                  ? 'El objetivo de estas etapas es formar jugadores que se muevan bien y piensen el punto, no jugadores apurados tratando de alcanzar la pelota.'
+                  : 'The point of these stages is to build players who move well and think through points—not rushed hitters chasing the ball.'}
               </div>
             </>
           )}

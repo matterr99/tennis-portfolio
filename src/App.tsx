@@ -419,7 +419,7 @@ export default function App() {
                   <div className="border-l-2 border-[#0051FF] pl-4">
                     <div className="font-mono-tabular text-2xl sm:text-3xl font-bold text-white">0{ARTICLES.length}</div>
                     <div className="font-mono text-[11px] uppercase tracking-wider text-white/65 mt-0.5">
-                      {isEs ? 'Artículos con Referencias' : 'Peer-Referenced Essays'}
+                      {isEs ? 'Artículos de Tenis' : 'Coaching Articles'}
                     </div>
                   </div>
                 </ScrollReveal>
@@ -427,7 +427,7 @@ export default function App() {
                   <div className="border-l-2 border-[#D2F800] pl-4">
                     <div className="font-mono-tabular text-2xl sm:text-3xl font-bold text-white">04</div>
                     <div className="font-mono text-[11px] uppercase tracking-wider text-white/65 mt-0.5">
-                      {isEs ? 'Herramientas Interactivas' : 'Live On-Court Tools'}
+                      {isEs ? 'Herramientas Web' : 'Live Web Tools'}
                     </div>
                   </div>
                 </ScrollReveal>
@@ -435,7 +435,7 @@ export default function App() {
                   <div className="border-l-2 border-white/30 pl-4">
                     <div className="font-mono-tabular text-2xl sm:text-3xl font-bold text-white">EN / ES</div>
                     <div className="font-mono text-[11px] uppercase tracking-wider text-white/65 mt-0.5">
-                      {isEs ? 'Contenido Bilingüe' : 'Full Bilingual Archive'}
+                      {isEs ? 'Inglés y Español' : 'English & Spanish'}
                     </div>
                   </div>
                 </ScrollReveal>
@@ -443,7 +443,7 @@ export default function App() {
                   <div className="border-l-2 border-white/30 pl-4">
                     <div className="font-mono-tabular text-2xl sm:text-3xl font-bold text-white">ITF · ITPA</div>
                     <div className="font-mono text-[11px] uppercase tracking-wider text-white/65 mt-0.5">
-                      {isEs ? 'Marcos de Ciencia Deportiva' : 'Sport Science Frameworks'}
+                      {isEs ? 'Respaldado por Ciencia' : 'Science-Backed'}
                     </div>
                   </div>
                 </ScrollReveal>
@@ -489,8 +489,8 @@ export default function App() {
                         </h3>
                         <p className="text-xs sm:text-sm text-[#5A6065] leading-relaxed">
                           {isEs
-                            ? 'Pre-activación neuromuscular, ciclo de estiramiento-acortamiento y eficiencia en el split-step.'
-                            : 'Neuromuscular pre-activation, stretch-shortening mechanics, and asymmetric split-step efficiency.'}
+                            ? 'Cómo funciona el split-step, el primer paso y el equilibrio en peloteos rápidos.'
+                            : 'How the split step, first-step reaction, and balance work during fast rallies.'}
                         </p>
                       </div>
                     </div>
@@ -503,12 +503,12 @@ export default function App() {
                       </div>
                       <div>
                         <h3 className="font-serif text-lg text-[#111315] mb-1.5">
-                          {isEs ? 'Escalado Técnico' : 'Skill Scaling'}
+                          {isEs ? 'Progresión por Nivel' : 'Skill Progression'}
                         </h3>
                         <p className="text-xs sm:text-sm text-[#5A6065] leading-relaxed">
                           {isEs
-                            ? 'Progresión por compresión de pelota y dimensiones de cancha basada en control y no en edad.'
-                            : 'Ball compression and court-grid progressions anchored to technical control rather than age.'}
+                            ? 'Usar el tamaño de cancha y la pelota adecuada según el control del jugador, no su edad.'
+                            : 'Matching court size and ball speed to a player’s control rather than their age.'}
                         </p>
                       </div>
                     </div>
@@ -525,8 +525,8 @@ export default function App() {
                         </h3>
                         <p className="text-xs sm:text-sm text-[#5A6065] leading-relaxed">
                           {isEs
-                            ? 'Aplicaciones web ligeras para arbitraje, telemetría de partido, cuadros de torneos y academias.'
-                            : 'Lightweight web applications for live umpiring, match telemetry, tournament draws, and academy ops.'}
+                            ? 'Aplicaciones web rápidas para marcadores, estadísticas de partido, torneos y academias.'
+                            : 'Fast web apps for live match scoring, shot stats, tournament draws, and academy scheduling.'}
                         </p>
                       </div>
                     </div>
@@ -758,8 +758,8 @@ export default function App() {
                     [
                       { id: 'all', label: t.blogAllTopics },
                       { id: 'biomechanics', label: isEs ? 'Biomecánica' : 'Biomechanics' },
-                      { id: 'scaling', label: isEs ? 'Escalado de Equipamiento' : 'Equipment Scaling' },
-                      { id: 'development', label: isEs ? 'Aprendizaje Motor' : 'Motor Learning' }
+                      { id: 'scaling', label: isEs ? 'Progresión de Pelotas' : 'Ball Progression' },
+                      { id: 'development', label: isEs ? 'Desarrollo de Jugadores' : 'Player Development' }
                     ] as const
                   ).map((cat) => (
                     <button
@@ -876,7 +876,7 @@ export default function App() {
               <ScrollReveal step={0} duration={900}>
                 <div className="border-b border-[#E2E2DC] pb-6 sm:pb-8 mb-8 sm:mb-10">
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0051FF] font-semibold mb-2">
-                    {isEs ? 'SUITE INTERACTIVA DE CANCHA' : 'ON-COURT INTERACTIVE SUITE'}
+                    {isEs ? 'HERRAMIENTAS PARA CANCHA' : 'ON-COURT TOOLS'}
                   </p>
                   <h1 className="font-serif text-3xl sm:text-5xl text-[#111315] tracking-tight mb-3">
                     {t.toolsTitle}
@@ -975,16 +975,16 @@ export default function App() {
                           <span className="font-mono font-bold text-[#0051FF]">01.</span>
                           <span>
                             {isEs
-                              ? 'Eliminación directa con BYEs automáticos o liga Round-Robin.'
-                              : 'Single-elimination draws with automatic BYEs or Round-Robin leagues.'}
+                              ? 'Cuadros de eliminación directa con BYEs automáticos o ligas todos contra todos.'
+                              : 'Knockout brackets with automatic BYEs or round-robin leagues.'}
                           </span>
                         </div>
                         <div className="flex items-start gap-2">
                           <span className="font-mono font-bold text-[#0051FF]">02.</span>
                           <span>
                             {isEs
-                              ? 'Verificación de marcadores con PIN de 4 dígitos y avance automático.'
-                              : '4-digit match PIN certification with instant bracket progression & standings.'}
+                              ? 'Confirmación de resultados con PIN de 4 dígitos y tablas actualizadas al instante.'
+                              : '4-digit match PIN to confirm scores, with automatic bracket and table updates.'}
                           </span>
                         </div>
                       </div>
@@ -1028,16 +1028,16 @@ export default function App() {
                           <span className="font-mono font-bold text-[#0051FF]">01.</span>
                           <span>
                             {isEs
-                              ? 'Asignación de canchas, asistencia en vivo y directorio de alumnos.'
-                              : 'Court assignments, live player check-in logs, and searchable roster directory.'}
+                              ? 'Asignación de canchas, lista de asistencia en vivo y directorio de alumnos.'
+                              : 'Court schedules, live player check-in, and student directory.'}
                           </span>
                         </div>
                         <div className="flex items-start gap-2">
                           <span className="font-mono font-bold text-[#0051FF]">02.</span>
                           <span>
                             {isEs
-                              ? 'Registro de nuevos atletas y evaluación técnica por habilidades.'
-                              : 'New athlete intake form and interactive 1–10 biomechanical skill sliders.'}
+                              ? 'Formulario para nuevos alumnos y evaluaciones de habilidades del 1 al 10.'
+                              : 'New student registration form and simple 1–10 skill rating sliders.'}
                           </span>
                         </div>
                       </div>

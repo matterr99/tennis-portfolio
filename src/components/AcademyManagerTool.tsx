@@ -131,10 +131,10 @@ export const AcademyManagerTool: React.FC = () => {
       <div className="p-5 bg-[#FAFAFA] border-b border-black/10 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-1 p-1 bg-[#E8E9EC] rounded-lg">
           {[
-            { id: 'operations', label: 'Live Court Operations' },
-            { id: 'roster', label: `Student Directory (${Object.keys(students).length})` },
-            { id: 'intake', label: 'Registration & Intake' },
-            { id: 'evaluations', label: 'Technical Evaluations' }
+            { id: 'operations', label: 'Court Schedule' },
+            { id: 'roster', label: `Students (${Object.keys(students).length})` },
+            { id: 'intake', label: 'Add Student' },
+            { id: 'evaluations', label: 'Skill Ratings' }
           ].map((tab) => (
             <button
               key={tab.id}
@@ -167,10 +167,10 @@ export const AcademyManagerTool: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-display text-2xl text-[#111315]">
-                  Master Court Allocation Schedule
+                  Court Schedule
                 </h3>
                 <p className="text-xs text-[#525866]">
-                  Select an active court to load its on-court attendance clipboard.
+                  Click a court to take attendance.
                 </p>
               </div>
               <span className="text-xs font-mono-tabular text-[#525866]">
@@ -261,10 +261,10 @@ export const AcademyManagerTool: React.FC = () => {
             </div>
 
             <button
-              onClick={() => setSyncNotice(`Attendance synchronized for ${currentCourt.title}`)}
+              onClick={() => setSyncNotice(`Attendance saved for ${currentCourt.title}`)}
               className="w-full py-2.5 rounded-lg bg-[#0051FF] text-white text-xs font-semibold hover:bg-[#0040CC] transition-colors cursor-pointer"
             >
-              Synchronize Court Attendance
+              Save Attendance
             </button>
 
             {syncNotice && (
@@ -325,10 +325,10 @@ export const AcademyManagerTool: React.FC = () => {
           <form onSubmit={handleIntakeSubmit} className="lg:col-span-6 space-y-4 bg-[#FAFAFA] p-5 rounded-xl border border-black/10">
             <div>
               <h3 className="font-display text-2xl text-[#111315]">
-                New Athlete Intake Registration
+                Add a New Student
               </h3>
               <p className="text-xs text-[#525866]">
-                Enroll an athlete into the master directory and assign their court group.
+                Add a student to the roster and assign them to a court.
               </p>
             </div>
 
@@ -399,13 +399,13 @@ export const AcademyManagerTool: React.FC = () => {
               className="w-full py-2.5 rounded-lg bg-[#0051FF] text-white text-xs font-semibold hover:bg-[#0040CC] transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <UserPlus className="w-4 h-4" />
-              Complete Athlete Registration
+              Add Student
             </button>
           </form>
 
           <div className="lg:col-span-6 space-y-4">
             <h4 className="font-display text-2xl text-[#111315]">
-              Academy Curriculum Framework
+              Weekly Training Tracks
             </h4>
             <div className="space-y-3">
               <div className="p-4 rounded-xl bg-[#FAFAFA] border border-black/10 space-y-1.5">
@@ -413,10 +413,10 @@ export const AcademyManagerTool: React.FC = () => {
                   Junior High-Performance Track · Mon / Tue / Thu 16:00
                 </div>
                 <div className="text-sm font-semibold text-[#111315]">
-                  Biomechanical & Tactical Pattern Simulation
+                  Live-Ball Drills & Match Patterns
                 </div>
                 <p className="text-xs text-[#525866] leading-relaxed">
-                  High-tempo live-ball drilling emphasizing split-step pre-activation, recovery geometry, and deep neutral rally tolerance.
+                  Fast-paced live-ball drills focused on split-step timing, court recovery, and deep neutral rallies.
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-[#FAFAFA] border border-black/10 space-y-1.5">
@@ -424,10 +424,10 @@ export const AcademyManagerTool: React.FC = () => {
                   Adult Development Track · Wed / Fri 16:00
                 </div>
                 <div className="text-sm font-semibold text-[#111315]">
-                  Scaled Compression & Doubles Positioning
+                  Ball Progression & Doubles Positioning
                 </div>
                 <p className="text-xs text-[#525866] leading-relaxed">
-                  Progressive compression drills (Green Dot to Standard Yellow) designed to maximize touch volume and eliminate defensive swing deceleration.
+                  Green Dot and Yellow ball drills designed for longer rallies, clean contact, and smarter doubles positioning.
                 </p>
               </div>
             </div>
@@ -440,7 +440,7 @@ export const AcademyManagerTool: React.FC = () => {
         <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4 space-y-3 bg-[#FAFAFA] p-5 rounded-xl border border-black/10">
             <label className="text-xs font-semibold text-[#525866] block">
-              Select Athlete File
+              Select Student
             </label>
             <select
               value={evalStudentId}
@@ -454,7 +454,7 @@ export const AcademyManagerTool: React.FC = () => {
               ))}
             </select>
             <p className="text-xs text-[#525866] pt-2 leading-relaxed">
-              Adjust any slider on the right to update the athlete’s live technical evaluation benchmark.
+              Move any slider on the right to update this player’s skill ratings.
             </p>
           </div>
 
@@ -467,16 +467,16 @@ export const AcademyManagerTool: React.FC = () => {
                 </div>
               </div>
               <span className="text-xs font-mono-tabular font-semibold text-[#0051FF]">
-                Active Evaluation
+                Skill Rating
               </span>
             </div>
 
             <div className="space-y-5">
               {[
-                { key: 'fh' as const, label: 'Forehand Rally Depth & Spin Control' },
-                { key: 'bh' as const, label: 'Backhand Kinetic Stability' },
-                { key: 'srv' as const, label: 'First-Serve Placement & Pronation' },
-                { key: 'ft' as const, label: 'Split-Step Pre-Activation & Recovery' }
+                { key: 'fh' as const, label: 'Forehand Depth & Spin Control' },
+                { key: 'bh' as const, label: 'Backhand Consistency & Balance' },
+                { key: 'srv' as const, label: 'First-Serve Placement & Power' },
+                { key: 'ft' as const, label: 'Split-Step Timing & Footwork' }
               ].map((metric) => {
                 const val = evalStudent.skills[metric.key];
                 return (

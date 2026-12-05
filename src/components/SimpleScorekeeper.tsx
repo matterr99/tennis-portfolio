@@ -818,7 +818,7 @@ export const SimpleScorekeeper: React.FC<SimpleScorekeeperProps> = ({ lang, onBa
           >
             <div className="flex items-center justify-between border-b border-[#E2E2DC] pb-3 mb-4">
               <h3 className="font-serif text-2xl text-[#111315]">
-                {isEs ? '📊 Reporte de Rendimiento y Momentum' : '📊 Performance & Momentum Report'}
+                {isEs ? '📊 Resumen del Partido' : '📊 Match Summary'}
               </h3>
               <button
                 onClick={() => setShowReportModal(false)}
@@ -834,7 +834,7 @@ export const SimpleScorekeeper: React.FC<SimpleScorekeeperProps> = ({ lang, onBa
                 <strong className="uppercase">{matchMode}</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5A6065]">{isEs ? 'Regla:' : 'Protocol:'}</span>
+                <span className="text-[#5A6065]">{isEs ? 'Regla:' : 'Scoring:'}</span>
                 <strong>{noAd ? 'No-Ad' : 'Advantage'}</strong>
               </div>
               <div className="flex justify-between">
@@ -853,7 +853,7 @@ export const SimpleScorekeeper: React.FC<SimpleScorekeeperProps> = ({ lang, onBa
 
             <div className="border border-[#E2E2DC] p-4 mb-4 space-y-4">
               <div className="font-mono text-xs uppercase tracking-wider text-[#0051FF] font-bold">
-                {isEs ? 'Comparación de Totales Acumulados' : 'Accumulated Stat Totals Comparison'}
+                {isEs ? 'Totales del Partido' : 'Match Totals'}
               </div>
 
               <div>

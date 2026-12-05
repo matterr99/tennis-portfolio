@@ -30,16 +30,16 @@ export const UI_TEXT = {
   en: {
     brandName: 'Gabriel Vasquez',
     underConstruction: 'Website is still under construction',
-    heroKicker: 'Tennis Performance · Biomechanics · Software',
+    heroKicker: 'Tennis Coaching · Biomechanics · Web Tools',
     heroTitlePrefix: 'Welcome to my ',
     heroTitleAccent: 'Tennis Portfolio',
     heroSubtitle:
-      'Serving up peer-referenced biomechanics research, player development essays, and interactive on-court telemetry & tournament tools.',
+      'Articles on tennis movement and player development, along with practical web tools I built for scoring matches, running tournaments, and managing courts.',
     aboutMeBtn: 'LinkedIn',
     readBlogBtn: 'Read Blog',
     tennisToolsBtn: 'Tennis Tools',
     galleryBtn: 'Gallery',
-    exploreBelow: 'Explore Portfolio',
+    exploreBelow: 'Explore Below',
     backToPortfolio: '← Back to Portfolio',
     returnToPortfolio: 'Return to Portfolio',
     backToBlog: '← Back to Blog',
@@ -47,29 +47,29 @@ export const UI_TEXT = {
     blogBannerTitle: 'Tennis Articles',
     blogSearchPlaceholder: 'Search articles by topic or keyword...',
     blogAllTopics: 'All Topics',
-    blogNoResults: 'No articles match your current filter.',
+    blogNoResults: 'No articles match your search.',
     readTimeSuffix: 'min read',
     copyLink: 'Copy Link',
-    linkCopied: 'Link Copied',
+    linkCopied: 'Copied',
     previousArticle: 'Previous Article',
     nextArticle: 'Next Article',
-    continueReading: 'Continue Reading',
-    toolsTitle: 'Tennis Tools Hub',
+    continueReading: 'More Articles',
+    toolsTitle: 'Tennis Tools',
     toolsSubtitle:
-      'Interactive web tools built to track live match telemetry, run tournament draws and league standings, and coordinate academy operations.',
+      'Web tools I built to score matches, organize brackets and leagues, and keep track of academy schedules and players.',
     scorekeeperTitle: 'Scorekeeper Pro',
     scorekeeperDesc:
-      'Umpire-side match tracking app with live momentum charts and CSV export. Choose between 1-tap MVP logging or full stroke telemetry.',
+      'Live match scoring app with momentum charts and downloadable reports. Pick quick 1-tap scoring or detailed shot tracking.',
     simpleMvpBtn: 'Simple MVP',
     advancedStatsBtn: 'Advanced Stats',
-    leagueOrganizerTitle: 'League & Tournament Engine',
+    leagueOrganizerTitle: 'League & Tournament Organizer',
     leagueOrganizerDesc:
-      'Generate single-elimination brackets or round-robin leagues, manage 4-digit match verification PINs, and compute live standings.',
-    launchLeagueBtn: 'Launch Engine',
-    academyManagerTitle: 'Academy Operations Manager',
+      'Build knockout brackets or round-robin leagues, verify scores with a 4-digit PIN, and keep standings updated automatically.',
+    launchLeagueBtn: 'Open Organizer',
+    academyManagerTitle: 'Academy Manager',
     academyManagerDesc:
-      'Coordinate court assignments, live player check-in rosters, student intake forms, and interactive 1–10 technical skill evaluations.',
-    launchAcademyBtn: 'Launch Manager',
+      'Keep track of court assignments, player attendance, new student sign-ups, and 1–10 skill ratings in one place.',
+    launchAcademyBtn: 'Open Manager',
     underDevelopmentBtn: 'Under Construction',
     referencesHeading: 'References',
     copyright: '© 2026 Gabriel Vasquez. All rights reserved.',
@@ -78,37 +78,37 @@ export const UI_TEXT = {
     navBlog: 'Blog',
     navTools: 'Tools',
     navGallery: 'Gallery',
-    galleryTitle: 'Visual Archives & Photography',
+    galleryTitle: 'Photo Gallery',
     gallerySubtitle:
-      'A curated visual index capturing premier tennis arenas, iconic match atmospheres, and moments from across the tour.',
+      'A collection of tennis photos from major stadiums, practice courts, and memorable moments around the tour.',
     allPhotos: 'All Photos',
     galleryReturnBtn: 'Return to Portfolio',
-    // Home page editorial sections
-    aboutKicker: 'ABOUT & PHILOSOPHY',
-    aboutHeading: 'Bridging on-court biomechanics with practical engineering.',
+    // Home page sections
+    aboutKicker: 'ABOUT ME',
+    aboutHeading: 'Combining on-court coaching with simple, useful software.',
     aboutBody:
-      'I study how athletes move, learn, and make decisions under match speed—translating peer-reviewed sport science into actionable coaching frameworks and lightweight web applications that work courtside.',
+      'I study how tennis players move, learn, and make decisions during a match. Here I share practical coaching articles backed by sport science, plus lightweight web tools you can actually use on court.',
     aboutLinkedInCta: 'Connect on LinkedIn',
-    featuredResearchKicker: 'FEATURED RESEARCH',
-    featuredResearchHeading: 'Latest Publications & Analysis',
+    featuredResearchKicker: 'LATEST WRITING',
+    featuredResearchHeading: 'Recent Articles',
     viewAllArticles: 'View All Articles',
-    toolsPreviewKicker: 'INTERACTIVE SUITE',
-    toolsPreviewHeading: 'Built for Courtside Execution',
-    viewToolsHub: 'Open Tools Hub'
+    toolsPreviewKicker: 'TENNIS TOOLS',
+    toolsPreviewHeading: 'Made for the Court',
+    viewToolsHub: 'See All Tools'
   },
   es: {
     brandName: 'Gabriel Vasquez',
     underConstruction: 'El sitio web sigue en construcción',
-    heroKicker: 'Rendimiento en Tenis · Biomecánica · Software',
+    heroKicker: 'Entrenamiento · Biomecánica · Herramientas Web',
     heroTitlePrefix: 'Bienvenido a mi ',
     heroTitleAccent: 'Portafolio de Tenis',
     heroSubtitle:
-      'Artículos de biomecánica respaldados por ciencia del deporte, desarrollo de jugadores y herramientas interactivas para cancha y torneos.',
+      'Artículos sobre movimiento y desarrollo de jugadores, junto con herramientas web prácticas para llevar marcadores, organizar torneos y gestionar canchas.',
     aboutMeBtn: 'LinkedIn',
     readBlogBtn: 'Leer Blog',
     tennisToolsBtn: 'Herramientas',
     galleryBtn: 'Galería',
-    exploreBelow: 'Explorar Portafolio',
+    exploreBelow: 'Explorar',
     backToPortfolio: '← Volver al Portafolio',
     returnToPortfolio: 'Volver al Portafolio',
     backToBlog: '← Volver al Blog',
@@ -116,28 +116,28 @@ export const UI_TEXT = {
     blogBannerTitle: 'Artículos de Tenis',
     blogSearchPlaceholder: 'Buscar artículos por tema o palabra clave...',
     blogAllTopics: 'Todos los Temas',
-    blogNoResults: 'Ningún artículo coincide con tu búsqueda actual.',
+    blogNoResults: 'No se encontraron artículos con esa búsqueda.',
     readTimeSuffix: 'min de lectura',
     copyLink: 'Copiar Enlace',
-    linkCopied: 'Enlace Copiado',
+    linkCopied: 'Copiado',
     previousArticle: 'Artículo Anterior',
     nextArticle: 'Siguiente Artículo',
-    continueReading: 'Seguir Leyendo',
-    toolsTitle: 'Centro de Herramientas de Tenis',
+    continueReading: 'Más Artículos',
+    toolsTitle: 'Herramientas de Tenis',
     toolsSubtitle:
-      'Herramientas web interactivas diseñadas para registrar telemetría en vivo, organizar cuadros de torneos y coordinar operaciones de academia.',
+      'Herramientas web que creé para llevar marcadores en vivo, armar cuadros y ligas, y organizar horarios y alumnos de academia.',
     scorekeeperTitle: 'Scorekeeper Pro',
     scorekeeperDesc:
-      'Aplicación arbitral punto por punto con gráficos de momentum y exportación CSV. Elige entre registro directo MVP o telemetría avanzada.',
+      'Aplicación para llevar el marcador punto por punto con gráficos y reportes descargables. Elige entre modo rápido o estadísticas detalladas.',
     simpleMvpBtn: 'MVP Simple',
     advancedStatsBtn: 'Estadísticas Avanzadas',
-    leagueOrganizerTitle: 'Motor de Ligas y Torneos',
+    leagueOrganizerTitle: 'Organizador de Ligas y Torneos',
     leagueOrganizerDesc:
-      'Genera cuadros de eliminación directa o ligas round-robin, valida marcadores con PIN de 4 dígitos y calcula tablas de posiciones en vivo.',
-    launchLeagueBtn: 'Abrir Motor',
+      'Crea cuadros de eliminación directa o ligas todos contra todos, confirma marcadores con un PIN de 4 dígitos y actualiza tablas al instante.',
+    launchLeagueBtn: 'Abrir Organizador',
     academyManagerTitle: 'Gestor de Academia',
     academyManagerDesc:
-      'Coordina asignaciones de canchas, asistencia en vivo, formularios de ingreso de alumnos y evaluaciones técnicas interactivas del 1 al 10.',
+      'Organiza canchas, toma asistencia en vivo, registra nuevos alumnos y evalúa habilidades del 1 al 10 desde un solo lugar.',
     launchAcademyBtn: 'Abrir Gestor',
     underDevelopmentBtn: 'En Construcción',
     referencesHeading: 'Referencias',
@@ -147,23 +147,23 @@ export const UI_TEXT = {
     navBlog: 'Artículos',
     navTools: 'Herramientas',
     navGallery: 'Galería',
-    galleryTitle: 'Archivos Visuales y Fotografía',
+    galleryTitle: 'Galería de Fotos',
     gallerySubtitle:
-      'Un índice visual curado que captura estadios emblemáticos, atmósferas de torneo y momentos destacados del circuito.',
+      'Fotos de estadios de tenis, sesiones de práctica y momentos especiales del circuito.',
     allPhotos: 'Todas las Fotos',
     galleryReturnBtn: 'Volver al Portafolio',
-    // Home page editorial sections
-    aboutKicker: 'SOBRE MÍ Y FILOSOFÍA',
-    aboutHeading: 'Conectando la biomecánica en cancha con ingeniería práctica.',
+    // Home page sections
+    aboutKicker: 'SOBRE MÍ',
+    aboutHeading: 'Uniendo el entrenamiento en cancha con software práctico.',
     aboutBody:
-      'Estudio cómo los atletas se mueven, aprenden y toman decisiones bajo la velocidad real de partido—traduciendo ciencia del deporte en marcos de entrenamiento accionables y aplicaciones web listas para usar en cancha.',
+      'Estudio cómo se mueven, aprenden y deciden los jugadores durante un partido. Aquí comparto artículos prácticos respaldados por ciencia del deporte y herramientas web simples pensadas para usar en cancha.',
     aboutLinkedInCta: 'Conectar en LinkedIn',
-    featuredResearchKicker: 'INVESTIGACIÓN DESTACADA',
-    featuredResearchHeading: 'Últimas Publicaciones y Análisis',
+    featuredResearchKicker: 'LO MÁS RECIENTE',
+    featuredResearchHeading: 'Artículos Recientes',
     viewAllArticles: 'Ver Todos los Artículos',
-    toolsPreviewKicker: 'SUITE INTERACTIVA',
-    toolsPreviewHeading: 'Construido para Ejecutar en Cancha',
-    viewToolsHub: 'Abrir Herramientas'
+    toolsPreviewKicker: 'HERRAMIENTAS DE TENIS',
+    toolsPreviewHeading: 'Hechas para la Cancha',
+    viewToolsHub: 'Ver Herramientas'
   }
 };
 
@@ -179,7 +179,7 @@ export const ARTICLES: ArticleData[] = [
     readTimeMinutes: 5,
     title: {
       en: 'Beyond the Metronome: Why Modern Tennis Has Outgrown the "Bounce-Hit" Drill',
-      es: 'Más Allá del Metrónomo: Por Qué el Tenis Moderno Ha Superado el Ejercicio "Bote-Golpe"'
+      es: 'Más Allá del Metrónomo: Por Qué el Tenis Moderno Superó el Ejercicio "Bote-Golpe"'
     },
     date: {
       en: 'June 26, 2026',
@@ -190,8 +190,8 @@ export const ARTICLES: ArticleData[] = [
       es: 'Por Gabriel Vasquez · Publicado el 26 de junio de 2026'
     },
     excerpt: {
-      en: 'For decades, tennis coaches have relied on the "Bounce-Hit" drill to teach tracking and timing. But as baseline ball speeds have skyrocketed, sport science reveals why treating the game like a steady metronome might be holding your footwork back...',
-      es: 'Durante décadas, los entrenadores de tenis han confiado en el ejercicio "Bote-Golpe" para enseñar seguimiento visual y ritmo. Pero a medida que la velocidad de bola desde el fondo se ha disparado, la ciencia del deporte revela por qué tratar el juego como un metrónomo fijo puede estar frenando tu juego de pies...'
+      en: 'For decades, coaches have used the "Bounce-Hit" drill to teach tracking and rhythm. With how fast the ball travels today, sport science shows why treating footwork like a fixed metronome can actually slow you down.',
+      es: 'Durante años, los entrenadores han usado el ejercicio "Bote-Golpe" para enseñar ritmo y seguimiento visual. Con la velocidad actual del juego, la ciencia del deporte muestra por qué moverse como un metrónomo fijo puede frenarte.'
     },
     references: [
       {
@@ -212,8 +212,8 @@ export const ARTICLES: ArticleData[] = [
     slug: 'slower-tennis-balls',
     category: 'scaling',
     categoryLabel: {
-      en: 'Equipment Scaling',
-      es: 'Escalado de Equipamiento'
+      en: 'Ball Progression',
+      es: 'Progresión de Pelotas'
     },
     readTimeMinutes: 6,
     title: {
@@ -229,8 +229,8 @@ export const ARTICLES: ArticleData[] = [
       es: 'Por Gabriel Vasquez · Publicado el 21 de junio de 2026'
     },
     excerpt: {
-      en: 'When people see slower tennis balls—red, orange, or green dot—they often think those balls are only for kids. But this is one of the biggest misconceptions in tennis development...',
-      es: 'Cuando la gente ve pelotas de tenis más lentas —rojas, naranjas o de punto verde—, suele pensar que son solo para niños. Sin embargo, este es uno de los mayores mitos en el desarrollo del tenis...'
+      en: 'When players see red, orange, or green dot balls, most assume they are only for kids. In reality, slower balls are one of the best ways for adults and developing players to build cleaner strokes.',
+      es: 'Cuando muchos ven pelotas rojas, naranjas o verdes, piensan que son solo para niños. En realidad, las pelotas más lentas son una de las mejores formas de mejorar la técnica a cualquier edad.'
     },
     references: [
       {
@@ -252,13 +252,13 @@ export const ARTICLES: ArticleData[] = [
     slug: 'faster-tennis-balls',
     category: 'scaling',
     categoryLabel: {
-      en: 'Equipment Scaling',
-      es: 'Escalado de Equipamiento'
+      en: 'Ball Progression',
+      es: 'Progresión de Pelotas'
     },
     readTimeMinutes: 6,
     title: {
       en: 'When Is a Player Ready to Use Faster Tennis Balls?',
-      es: '¿Cuándo Está Listo un Jugador para Usar Pelotas de Tenis Más Rápidas?'
+      es: '¿Cuándo Está Listo un Jugador para Usar Pelotas Más Rápidas?'
     },
     date: {
       en: 'June 3, 2026',
@@ -269,8 +269,8 @@ export const ARTICLES: ArticleData[] = [
       es: 'Por Gabriel Vasquez · Publicado el 3 de junio de 2026'
     },
     excerpt: {
-      en: 'Many players think they should move to faster tennis balls based on age. But the truth is, players should move forward based on skill and comfort, not age...',
-      es: 'Muchos jugadores creen que deben avanzar a pelotas más rápidas según la edad. Pero la realidad es que la progresión debe basarse en la habilidad técnica y el control, nunca en la edad cronológica...'
+      en: 'Many players move up to faster balls just because they hit a certain age. A better approach is looking at control, balance, and comfort in real rallies.',
+      es: 'Muchos jugadores pasan a pelotas más rápidas solo por cumplir cierta edad. Lo correcto es fijarse en el control, el equilibrio y la comodidad en peloteos reales.'
     },
     references: [
       {
@@ -292,8 +292,8 @@ export const ARTICLES: ArticleData[] = [
     slug: 'importance-of-repetition',
     category: 'development',
     categoryLabel: {
-      en: 'Motor Learning',
-      es: 'Aprendizaje Motor'
+      en: 'Player Development',
+      es: 'Desarrollo de Jugadores'
     },
     readTimeMinutes: 5,
     title: {
@@ -309,8 +309,8 @@ export const ARTICLES: ArticleData[] = [
       es: 'Por Gabriel Vasquez · Publicado el 28 de abril de 2026'
     },
     excerpt: {
-      en: 'Repetition is one of the most important elements of improvement, both in sports and in academics. It is through repeating actions that true progress happens...',
-      es: 'La repetición es uno de los elementos más importantes de la mejora, tanto en el deporte como en el ámbito académico. Es a través de la repetición deliberada que ocurre el verdadero progreso...'
+      en: 'Repetition is at the heart of getting better, both on the court and in school. Here is why consistent, focused practice builds skills that hold up under pressure.',
+      es: 'La repetición es la base para mejorar, tanto en la cancha como en los estudios. Aquí explico por qué practicar con constancia y enfoque construye habilidades sólidas bajo presión.'
     },
     references: [
       {
@@ -332,13 +332,13 @@ export const ARTICLES: ArticleData[] = [
     slug: 'color-of-competition',
     category: 'scaling',
     categoryLabel: {
-      en: 'Equipment Scaling',
-      es: 'Escalado de Equipamiento'
+      en: 'Ball Progression',
+      es: 'Progresión de Pelotas'
     },
     readTimeMinutes: 7,
     title: {
-      en: 'The Colors of Competition: Mapping Court Sizes, Ball Progressions, and True Skill Mastery',
-      es: 'Los Colores de la Competición: Mapeo de Tamaños de Cancha, Progresión de Pelotas y Dominio Técnico'
+      en: 'The Colors of Competition: Court Sizes, Ball Progressions, and Real Skill Growth',
+      es: 'Los Colores de la Competición: Tamaños de Cancha, Pelotas y Progreso Real'
     },
     date: {
       en: 'February 11, 2026',
@@ -349,8 +349,8 @@ export const ARTICLES: ArticleData[] = [
       es: 'Por Gabriel Vasquez · Publicado el 11 de febrero de 2026'
     },
     excerpt: {
-      en: 'To the untrained eye, youth tennis looks like a chaotic, multi-colored festival. Discover the biomechanics and spatial mathematics behind court scaling, and why ball colors depend on skill rather than age...',
-      es: 'Para el ojo no entrenado, el tenis juvenil parece un festival caótico y multicolor. Descubre la biomecánica y la matemática espacial detrás del escalado de canchas, y por qué el color de la pelota depende de la habilidad y no de la edad...'
+      en: 'At first glance, red, orange, and green courts can look confusing. Here is how court sizes and ball speeds fit together—and why progression should follow skill, not age.',
+      es: 'A primera vista, las canchas rojas, naranjas y verdes pueden parecer confusas. Aquí te muestro cómo encajan el tamaño de cancha y la velocidad de la pelota, y por qué avanzar depende del nivel y no de la edad.'
     },
     references: [
       {

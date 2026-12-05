@@ -571,7 +571,7 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
 </head>
 <body>
   <div class="card">
-    <h1>${isEs ? 'Reporte de Rendimiento del Partido' : 'Comprehensive Performance Match Report'}</h1>
+    <h1>${isEs ? 'Resumen del Partido' : 'Match Summary Report'}</h1>
     <div class="meta">${getTeamLabel(1)} (${t1.sets} Sets / ${t1.games} Games) vs ${getTeamLabel(2)} (${t2.sets} Sets / ${t2.games} Games)</div>
     <div class="row"><strong>${t1.totalWon} (${t1Pct}%)</strong><span>${isEs ? 'Total de Puntos Ganados' : 'Total Points Won'}</span><strong>${t2.totalWon} (${t2Pct}%)</strong></div>
     <div class="row"><strong>${t1.winners}</strong><span>Winners</span><strong>${t2.winners}</strong></div>
@@ -1017,7 +1017,7 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
           {activeBottomTab === 'shot-stats' && (
             <div className="bg-white border border-[#E2E2DC] p-4">
               <div className="font-mono text-xs uppercase tracking-widest text-[#0051FF] font-bold mb-3">
-                {isEs ? 'Rendimiento de Métricas de Golpeo' : 'Shot Metric Performance'}
+                {isEs ? 'Estadísticas de Golpes' : 'Shot Stats'}
               </div>
               <div className="divide-y divide-[#E2E2DC] text-sm font-mono-tabular">
                 <div className="flex justify-between items-center py-2.5">
@@ -1051,7 +1051,7 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
           {activeBottomTab === 'match-log' && (
             <div className="bg-white border border-[#E2E2DC] p-4">
               <div className="font-mono text-xs uppercase tracking-widest text-[#0051FF] font-bold mb-3">
-                {isEs ? 'Historial de Puntos' : 'Point Ledger Chronicle'}
+                {isEs ? 'Historial Punto por Punto' : 'Point-by-Point Log'}
               </div>
               <div className="divide-y divide-[#E2E2DC]">
                 {pointHistory.length === 0 ? (
@@ -1369,7 +1369,7 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
           >
             <div className="flex items-center justify-between border-b border-[#E2E2DC] pb-3 mb-4">
               <h3 className="font-serif text-2xl text-[#111315]">
-                {isEs ? '📊 Reporte de Rendimiento y Momentum' : '📊 Performance & Momentum Report'}
+                {isEs ? '📊 Resumen del Partido y Momentum' : '📊 Match Summary & Momentum'}
               </h3>
               <button
                 onClick={() => setShowReportModal(false)}
@@ -1385,7 +1385,7 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
                 <strong className="uppercase">{matchMode}</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5A6065]">{isEs ? 'Regla:' : 'Protocol:'}</span>
+                <span className="text-[#5A6065]">{isEs ? 'Regla:' : 'Scoring:'}</span>
                 <strong>{ruleNoAd ? 'No-Ad' : 'Advantage'}</strong>
               </div>
               <div className="flex justify-between">
@@ -1405,7 +1405,7 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
             {/* Comparative Bars */}
             <div className="border border-[#E2E2DC] p-4 mb-4 space-y-3">
               <div className="font-mono text-xs uppercase tracking-wider text-[#0051FF] font-bold">
-                {isEs ? 'Comparación de Totales Acumulados' : 'Accumulated Stat Totals Comparison'}
+                {isEs ? 'Totales del Partido' : 'Match Totals'}
               </div>
               {[
                 { label: isEs ? 'Total de Puntos Ganados' : 'Total Points Won', v1: t1.totalWon, v2: t2.totalWon },
@@ -1441,12 +1441,12 @@ export const ScorekeeperTool: React.FC<ScorekeeperToolProps> = ({
             {/* Momentum Graph */}
             <div className="border border-[#E2E2DC] bg-[#F4F4F0]/50 p-4 mb-4">
               <div className="font-mono text-xs uppercase tracking-wider text-[#0051FF] font-bold mb-1">
-                {isEs ? 'Gráfico de Flujo de Momentum del Partido' : 'Match Momentum Flow Chart'}
+                {isEs ? 'Gráfico de Momentum' : 'Match Momentum Chart'}
               </div>
               <div className="text-[11px] text-[#5A6065] mb-2.5">
                 {isEs
-                  ? 'La línea central indica empate. Hacia arriba favorece al Equipo 1 | Hacia abajo favorece al Equipo 2.'
-                  : 'Baseline indicates center tie. Upward tracking favors Side 1 | Downward tracking favors Side 2.'}
+                  ? 'La línea central es empate. Arriba favorece al Equipo 1 | Abajo favorece al Equipo 2.'
+                  : 'Center line is even. Up favors Side 1 | Down favors Side 2.'}
               </div>
               <div className="bg-white border border-[#E2E2DC] p-2 overflow-hidden">
                 <canvas

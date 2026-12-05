@@ -72,7 +72,7 @@ export const TournamentEngineTool: React.FC = () => {
 
   const launchTournament = () => {
     if (players.length < 2) {
-      setFeedback({ type: 'error', text: 'Register at least 2 competitors to launch draw.' });
+      setFeedback({ type: 'error', text: 'Add at least 2 players to start a draw.' });
       return;
     }
 
@@ -324,10 +324,10 @@ export const TournamentEngineTool: React.FC = () => {
           <div className="lg:col-span-5 space-y-5">
             <div>
               <h3 className="font-display text-2xl text-[#111315]">
-                1. Competitor Intake & Format
+                1. Players & Format
               </h3>
               <p className="text-xs text-[#525866] mt-0.5">
-                Paste a roster list or load a seeded ATP/WTA academy simulation field.
+                Paste a list of player names or load a sample draw on the right.
               </p>
             </div>
 
@@ -336,26 +336,26 @@ export const TournamentEngineTool: React.FC = () => {
                 rows={3}
                 value={rawInput}
                 onChange={(e) => setRawInput(e.target.value)}
-                placeholder="Paste names separated by commas or newlines..."
+                placeholder="Paste names separated by commas or new lines..."
                 className="w-full rounded-xl bg-[#F4F4F0] border border-black/10 p-3 text-xs font-mono-tabular text-[#111315] outline-none focus:border-[#0051FF]"
               />
               <button
                 onClick={handleAddPlayers}
                 className="w-full py-2.5 rounded-lg bg-[#111315] text-white text-xs font-semibold hover:bg-black/85 transition-colors cursor-pointer"
               >
-                + Parse & Add Competitors
+                + Add Players
               </button>
             </div>
 
             <div className="pt-4 border-t border-black/10 space-y-3">
               <div className="text-xs font-semibold text-[#111315]">
-                2. Tournament Draw Structure
+                2. Tournament Format
               </div>
               <div className="grid grid-cols-1 gap-2">
                 {[
-                  { id: 'bracket', label: 'Single-Elimination Knockout Bracket', desc: 'Power-of-two tree with automatic BYE advancement' },
-                  { id: 'league-winloss', label: 'Round Robin League (Win / Loss)', desc: 'Circle-method fixture generator ranked by wins' },
-                  { id: 'league-points', label: 'Grand Prix Points League (3-2-1-0 Scale)', desc: '2–0 win = 3 pts · 2–1 win = 2 pts · 1–2 loss = 1 pt' }
+                  { id: 'bracket', label: 'Single-Elimination Bracket', desc: 'Knockout bracket with automatic BYEs' },
+                  { id: 'league-winloss', label: 'Round Robin League (Win / Loss)', desc: 'Everyone plays everyone, ranked by wins' },
+                  { id: 'league-points', label: 'Points League (3-2-1-0)', desc: '2–0 win = 3 pts · 2–1 win = 2 pts · 1–2 loss = 1 pt' }
                 ].map((opt) => (
                   <button
                     key={opt.id}
@@ -417,10 +417,10 @@ export const TournamentEngineTool: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-black/10">
                 <div>
                   <span className="text-xs font-semibold text-[#111315]">
-                    Registered Competitor Field
+                    Player List
                   </span>
                   <span className="ml-2 text-xs font-mono-tabular text-[#0051FF] font-semibold">
-                    ({players.length} Active)
+                    ({players.length} Players)
                   </span>
                 </div>
                 <div className="flex items-center gap-3 text-xs">
@@ -745,7 +745,7 @@ export const TournamentEngineTool: React.FC = () => {
                     onClick={handleVerifyAndSubmit}
                     className="w-full py-2.5 rounded-lg bg-[#0051FF] text-white text-xs font-semibold hover:bg-[#0040CC] transition-colors cursor-pointer"
                   >
-                    Certify & Advance Winner
+                    Save Score & Advance Winner
                   </button>
                 </div>
               ) : (
